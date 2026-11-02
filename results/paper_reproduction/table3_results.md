@@ -55,7 +55,11 @@ utilization was 43-48% for ResNet18 and 95-96% for the LSTM, with 2.5-4.2 GB of 
    Communication volume, not wall-clock speed, is the part of the result that transfers to a modern
    cluster; the `scaling` experiment (Gloo backend, 1-16 GPUs) tests the bandwidth-limited regime.
 5. **A full run is fast:** 300 CIFAR-10 epochs take about 7-8 minutes and 90 LSTM epochs about
-   3 minutes on 16 A100s, versus roughly 45 minutes and 0.5 hours in the paper's Figure 4.
+   3 minutes on 16 A100s.
+6. **How test accuracy is averaged:** the original `CifarTask.test` averages per-batch accuracies with
+   equal weight (each GPU tests 625 images in batches of 250, 250 and 125), so reported accuracies move
+   in steps of 1/12,000 rather than 1/10,000. CIFAR-10 SGD seeds end at 94.075, 94.075 and 94.083;
+   seeds 1 and 2 are different runs (epoch-1 train accuracy 12.3% vs 14.7%) that land on the same step.
 
 Note: the "running-average model" perplexity in `summary.md` is not meaningful for the LSTM. The
 original `LanguageModelingTask.test` evaluates `self._model` (in training mode, with dropout) instead
