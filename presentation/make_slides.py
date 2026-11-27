@@ -186,7 +186,7 @@ slide = new_slide(
 bullets(slide, 0.6, 1.9, 12.0, 4.8, [
     "**Data parallelism: **each GPU computes a gradient on its share of the batch; all GPUs then "
     "average their gradients (all-reduce) before updating the model.",
-    "**The message is the whole model: **43 MB per step for ResNet18 and 110 MB for the 3-layer "
+    "**The message is the whole model: **45 MB per step for ResNet18 and 116 MB for the 3-layer "
     "LSTM used in the paper.",
     "**As models and GPU counts grow, **communication can dominate the time per step.",
     "**Earlier compressors **(sign-based, top-K) either lose accuracy or cannot be summed with "

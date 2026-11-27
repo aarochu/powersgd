@@ -8,7 +8,10 @@ Generated with `./perlmutter/submit_paper.sh table3` and `paper-code/analyze_res
 
     mkdir -p raw && tar xzf powersgd_raw_runs.tgz -C raw && python ../../paper-code/analyze_results.py raw
 
-All runs used 36.9 GPU-hours in total (24 jobs x 16 A100s, from `sacct`). Slurm's average GPU
+All runs used 36.9 GPU-hours in total: elapsed time x allocated GPUs for the 24 jobs (16 A100s each),
+from `sacct` `ElapsedRaw` and `AllocTRES`. These are not charged hours, which NERSC computes per node with
+its own charge factors. Gradient size per step (bits logged / steps): 44.7 MB for ResNet-18 (11.17M
+parameters) and 115.9 MB for the LSTM (28.98M parameters). Slurm's average GPU
 utilization was 43-48% for ResNet18 and 95-96% for the LSTM, with 2.5-4.2 GB of GPU memory in use
 (per-job values in `gpu_usage.txt`).
 
