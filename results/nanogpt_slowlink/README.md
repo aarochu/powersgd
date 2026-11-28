@@ -27,10 +27,12 @@ Compare methods on the same modeled link.
 
 On the modeled link PowerSGD steps are about a third faster than DDP's.
 
-The trainer records the delay it added (`sim_link.modeled_delay_s_total`): 51.8 ms per step for DDP, 0.8 ms for rank 2
-and 1.1 ms for rank 4. The rest of each "added" figure (2.3 ms for DDP, 2.8 ms for rank 2, 0.4 ms for rank 4) is the
-cost of the wait itself (it removes overlap) plus run-to-run variation between separate runs; these runs cannot separate
-the two. Rank 2's extra is not a one-off: the smoke-test rerun, a separate job, measured +3.8 ms (83.9 to 87.7 ms;
+The trainer records the delay it added (`sim_link.modeled_delay_s_total`): 51.8 ms per step for DDP, and for PowerSGD
+0.52 ms (rank 2) and 0.89 ms (rank 4) per compressed step. (The first 10 steps use a full all-reduce,
+`start_powerSGD_iter` = 10, so the PowerSGD totals also include 10 x 51.8 ms: 1.545 s = 10 x 51.82 ms + 1990 x 0.516 ms
+for rank 2, 2.279 s = 10 x 51.82 ms + 1990 x 0.885 ms for rank 4.) The median step time covers compressed steps only.
+The rest of each "added" figure (2.3 ms for DDP, 3.0 ms for rank 2, 0.7 ms for rank 4) is the cost of the wait itself
+(it removes overlap) plus run-to-run variation between separate runs; these runs cannot separate the two. Rank 2's extra is not a one-off: the smoke-test rerun, a separate job, measured +3.8 ms (83.9 to 87.7 ms;
 `results/smoke_tests/smoke_next2.txt`).
 
 ## Validation loss against training time
