@@ -11,7 +11,7 @@ so each worker all-reduces r(n + m) numbers instead of n x m.
 | Part | Who | What | Where |
 |---|---|---|---|
 | Paper reproduction | Nayan Yadav | Table 3: ResNet-18 on CIFAR-10 and a 3-layer LSTM on WikiText-2; SGD and PowerSGD rank 1, 2, 4; 16 GPUs; 3 seeds | [`paper-code/`](paper-code), [`perlmutter/`](perlmutter), [`results/paper_reproduction/`](results/paper_reproduction) |
-| NanoGPT extension | Aaron Chu | NanoGPT on Shakespeare (char-level), DDP vs PowerSGD rank 1, 2, 4, on 1 node (4 GPUs) and 2 nodes (8 GPUs) | [`train_ddp.py`](train_ddp.py), [`models.py`](models.py), [`scripts/`](scripts), [`results/`](results) |
+| NanoGPT extension | Aaron Chu | NanoGPT on Shakespeare (char-level), DDP vs PowerSGD rank 1, 2, 4, 1 to 4 nodes; then seeds, gradient precision, a modeled slow link, larger models with a profiled step, ResNet-18 in our trainer, tensor parallelism, and the paper code under Gloo | [`train_ddp.py`](train_ddp.py), [`train_tensor.py`](train_tensor.py), [`models.py`](models.py), [`scripts/`](scripts), [`results/`](results) |
 
 ## Results
 
@@ -43,16 +43,38 @@ Full tables, per-run values and curves: [`results/paper_reproduction/table3_resu
 - DDP's best validation loss is 1.481 at step 750; it then overfits (2.209 at step 2000).
 - Rank 4 needs about 2500 steps (6000-step run) to reach 1.475, then overfits too (2.135 at step 6000). Rank 2 reaches 1.503 at step 4500.
   So PowerSGD slows convergence per step and does not improve the best loss here.
-- Everything above is a **single seed**; differences of a few hundredths in loss are not established. Repeat runs of the same seed agree within about 0.01.
+- The table above is a **single seed**. Seeds 2 and 3 (below) confirm the ranking: DDP 1.481 [1.475, 1.488], rank 4 1.509, rank 2 1.765, rank 1 2.307 (best validation loss, mean [min, max] over 3 seeds, 1 node).
 
 Details, caveats and the full run table: [`results/README.md`](results/README.md), [`results/MANIFEST.md`](results/MANIFEST.md), [`docs/RUNS.md`](docs/RUNS.md).
+
+### Follow-up experiments (Nov 2026)
+
+Index of every folder, its jobs and cost: [`results/EXPERIMENTS.md`](results/EXPERIMENTS.md). Each folder's README has the
+exact script, commit, Slurm jobs and caveats. Single seed unless stated.
+
+| Experiment | Result | Caveat | Folder |
+|---|---|---|---|
+| Seeds (3 per config) | The ranking above holds: DDP 1.481 [1.475, 1.488], rank 4 1.509, rank 2 1.765, rank 1 2.307 | DDP overfits after step 750; PowerSGD still improving at step 2000 | [`nanogpt_seeds/`](results/nanogpt_seeds) |
+| Gradient precision | fp16 and bf16 halve the bytes with no loss change; rank 4 on fp16 sends 117x less than DDP fp32 | fp8 is emulated, its bytes are computed, not measured | [`nanogpt_precision/`](results/nanogpt_precision) |
+| Modeled 10 Gbit/s link | PowerSGD steps are 32-34% faster than DDP's, but DDP still reaches its best loss sooner (101 s vs 185 s for rank 4) | a model of a slow link, not a measured network | [`nanogpt_slowlink/`](results/nanogpt_slowlink) |
+| Larger models, 4-16 GPUs | Rank 4's overhead falls from +12% (10.8M) to +7.3% (25M) and +3.7% (85M); at 16 GPUs the gradient all-reduce is 2.5% of GPU kernel time | the models overfit Shakespeare; the profile is one step on one rank | [`nanogpt_large/`](results/nanogpt_large) |
+| ResNet-18 in `train_ddp.py` | DDP 92.54%, rank 4 91.88%, rank 2 91.09%, rank 1 87.33%; PowerSGD 15-46% slower per step; rank 2 sends 135.8x less, as in Table 3 | 30 epochs, not comparable with Table 3 | [`resnet18_ddp/`](results/resnet18_ddp) |
+| Tensor parallelism | Splitting the model 2 or 4 ways moves 28x to 56x more data than data parallelism; PowerSGD only shrinks the gradient part | activation traffic stays on NVLink inside a node; tp 4 uses 12 heads | [`nanogpt_tp/`](results/nanogpt_tp) |
+| Paper code under Gloo | Rank 2 takes about half the time per batch of SGD (-50% at 8 GPUs, -47% at 16) | 10 epochs; a slower software backend, not a slow link; no matched NCCL baseline | [`gloo_scaling/`](results/gloo_scaling) |
+
+### Takeaway
+
+PowerSGD cuts gradient traffic by 59-243x in every setting we ran. On Perlmutter's fast network, communication is a small
+share of each step, so PowerSGD is slower per step, and even on a modeled 10 Gbit/s link DDP reaches its best loss sooner
+for this model. Where compression would pay off (slower networks, larger models, more traffic between nodes) is the
+outlook, not a measured result.
 
 ### Caveats
 
 - `comm_bytes_per_step` is the logical payload given to `dist.all_reduce` on each rank, not bytes on the wire.
 - 1-node NanoGPT jobs ran on A100-80GB and 2-node jobs on A100-40GB, so compare step times only within one setup.
 - The NanoGPT learning rate is not scaled with world size, so 1-node (global batch 256) and 2-node (512) losses are not comparable.
-- Not run: ResNet-18 through `train_ddp.py`, real FP8 (A100 has none), tensor parallelism.
+- Not run: real FP8 (A100 has none; fp8 above is emulated), a matched NCCL baseline and the rest of the scaling grid for the Gloo runs, 300-epoch runs under Gloo (time to accuracy), and a test of the LSTM tokenizer.
 
 ## Repository layout
 
@@ -60,11 +82,12 @@ Details, caveats and the full run table: [`results/README.md`](results/README.md
 |---|---|
 | `powersgd/` | upstream PowerSGD library (PyTorch) |
 | `paper-code/` | upstream research code for the paper, ported to run on Perlmutter; `run_experiment.py` launches one run, `analyze_results.py` builds the tables |
-| `perlmutter/` | `env.sh`, `setup.sh`, `run.sbatch`, `submit_paper.sh` for the paper reproduction |
+| `perlmutter/` | `env.sh`, `setup.sh`, `run.sbatch`, `submit_paper.sh` for the paper reproduction; `submit_scaling.sh` (Gloo and scaling runs); `bundle_results.sh` (copies and redacts outputs) |
 | `train_ddp.py`, `models.py`, `common/` | DDP and PowerSGD trainer (PyTorch DDP communication hooks), NanoGPT and ResNet-18 models, run logger |
+| `train_tensor.py` | tensor-parallel NanoGPT trainer (Megatron-style split inside a node, data parallelism across groups); see `docs/tensor_parallelism.md` |
 | `scripts/` | `common.sh` (torchrun launcher, GPU monitor) and the sbatch/shell scripts for the NanoGPT runs |
-| `tools/` | `prepare_data.py`, `make_results.py`, `organize_results.py`, `update_budget.py` |
-| `results/` | run outputs, `MANIFEST.md`, `RESULTS.md`, and `paper_reproduction/` |
+| `tools/` | `prepare_data.py`, `make_results.py`, `organize_results.py`, `update_budget.py`, `summarize_experiments.py`, `plot_experiments.py` |
+| `results/` | `EXPERIMENTS.md` (index), one folder per experiment, the first NanoGPT round (`MANIFEST.md`, `RESULTS.md`, `organized/`), and `paper_reproduction/` |
 | `figures/`, `presentation/` | plots and the slide deck |
 | `docs/`, `NOTES.md` | run documentation, risks, running log |
 
@@ -98,7 +121,8 @@ stop_gpu_monitor
 ```
 
 `--rank` is the PowerSGD rank, not the distributed process rank. Error feedback and warm start are always on in `--mode powersgd`.
-The exact batch scripts that produced the reported results are `scripts/nanogpt_1node_long.sbatch` and `scripts/nanogpt_2node.sbatch`.
+The exact batch scripts that produced the first NanoGPT results are `scripts/nanogpt_1node_long.sbatch` and `scripts/nanogpt_2node.sbatch`.
+The follow-up experiments, their costs and the smoke tests to run first are in [`docs/NEXT_EXPERIMENTS.md`](docs/NEXT_EXPERIMENTS.md).
 
 ---
 
