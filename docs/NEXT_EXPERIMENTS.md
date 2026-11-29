@@ -1,8 +1,31 @@
 # Next experiments: what they answer and how to run them
 
-Code for the deck's next steps and the gaps in the current results. **None of these have been run yet.** Costs are
-estimates from earlier jobs or time-limit caps, labeled as such. Anything that could exceed 2 node-hours is marked:
-agree on it before submitting.
+Code for the deck's next steps and the gaps in the current results. Costs in the plan below are the estimates made
+before running, from earlier jobs or time-limit caps. Anything that could exceed 2 node-hours is marked: agree on it
+before submitting.
+
+## Status (2026-11-28)
+
+| # | Status | Results | Used (node-hours, elapsed) |
+|---|---|---|---|
+| 1 | done, 1 and 2 nodes | [`results/nanogpt_seeds/`](../results/nanogpt_seeds) | 1.31 |
+| 2 | done | [`results/nanogpt_precision/`](../results/nanogpt_precision) | 0.37 |
+| 3 | done (10 Gbit/s only) | [`results/nanogpt_slowlink/`](../results/nanogpt_slowlink) | 0.36 |
+| 4 | done: medium and large on 1 node, large on 2 and 4 nodes, step 100 profiled at 16 GPUs | [`results/nanogpt_large/`](../results/nanogpt_large) | 4.18 |
+| 5 | **not run** (issue #16) | - | - |
+| 6 | **not run** (issue #16) | - | - |
+| 7 | **not run** (issue #16) | - | - |
+| 8 | **not run** (issue #17; about 3.6 node-hours, needs agreement) | - | - |
+| 9 | done (write-up, with the measured numbers from 11) | [`tensor_parallelism.md`](tensor_parallelism.md) | - |
+| 10 | done (30 epochs, 1 node) | [`results/resnet18_ddp/`](../results/resnet18_ddp) | 0.14 |
+| 11 | done (tp 2 on 1 node, tp 4 with 12 heads on 2 nodes) | [`results/nanogpt_tp/`](../results/nanogpt_tp) | 0.81 |
+
+The smoke tests ran first (job 62006046, 0.49 node-hours) and found two bugs, both fixed before the batch jobs:
+[`results/smoke_tests/`](../results/smoke_tests). Every job and its cost is in
+[`results/EXPERIMENTS.md`](../results/EXPERIMENTS.md). What is left, and who owns it, is in
+[`FINAL_CHECKLIST.md`](FINAL_CHECKLIST.md).
+
+## Plan
 
 | # | Question | How | Nodes | Cap (time limit) | Expected use |
 |---|---|---|---|---|---|
@@ -34,8 +57,8 @@ export NERSC_ACCOUNT=<your project>      # read by perlmutter/submit_scaling.sh
 Data is already in `$SCRATCH/powersgd/data` if `python tools/prepare_data.py` and `bash perlmutter/setup.sh` were run
 once. Submit everything from `$SCRATCH/powersgd` (the scripts write `logs/` relative to it).
 
-**Run the smoke test first.** The trainer patch (`best_step`, `lr_eff` logging) and the new `--sim-bandwidth-gbps` flag
-have only been checked on a laptop without a GPU, and the fp16/bf16/fp8 hooks have not run on Perlmutter:
+**Run the smoke test first** after any change to the trainer. It passed on Perlmutter for the code that produced the
+results (`results/smoke_tests/`):
 
 ```bash
 salloc -N 1 -C gpu -G 4 -q interactive -t 00:20:00 -A $SBATCH_ACCOUNT
@@ -255,22 +278,5 @@ communication share of a batch against GPU count, one line per method and backen
 
 ## Closing checklist
 
-The project is closed when every row of the deck's status slide is either done, with its numbers in committed files,
-or marked "not run" with the reason.
-
-1. **Merge the code.** PR #7 (README, `.gitignore`, redaction), #8 (Gloo results), #9 (experiment scripts) and #10
-   (tensor parallelism, built on #9). Until they are merged, run from the `experiments/tensor-parallel` branch, which
-   has everything in #9 and #10.
-2. **Smoke tests on one GPU node:** `scripts/smoke_next.sh` (every row `ok`), then `scripts/smoke_tp.sh` (every line
-   `PASS`). Fix anything that fails before submitting jobs.
-3. **Run, cheapest first:** 1, 2, 3 and 11; then 5, 6 and 7; then 10 (time an epoch first) and 4 (timing check first).
-   **Agree before submitting** anything over 2 node-hours: experiment 8 (about 3.6) and the 16-GPU run of 4.
-4. **After each job:** `bundle_results.sh`, copy to the laptop, check the redaction line, summarize, plot, and commit
-   the results with a short README per experiment (as in `results/gloo_scaling/`).
-5. **Update the deliverables:** the repository README's results section, the deck's status, scorecard and next-steps
-   slides, and the final report. Every number should trace to a committed file; label single-seed, emulated (fp8) and
-   modeled (slow link) results as such.
-6. **Not code:** the LSTM tokenizer test (paper code; Nayan's call), charged hours and the remaining allocation (`sacct`
-   or Iris), and asking the professor for more allocation if the runs need it.
-7. **Out of scope unless the final report needs it:** a real slow network (no root on Perlmutter), real fp8 hardware
-   (A100 has none), and the paper's other compressors (Top-K, Signum and the rest in `submit_paper.sh`).
+Superseded by [`FINAL_CHECKLIST.md`](FINAL_CHECKLIST.md), which tracks the merges, the experiments still open
+(5-8 above, and the LSTM tokenizer), the documents to update and the deck fixes.
