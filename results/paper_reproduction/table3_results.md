@@ -26,6 +26,24 @@ utilization was 43-48% for ResNet18 and 95-96% for the LSTM, with 2.5-4.2 GB of 
 
 ![CIFAR-10 curves](curves_cifar16_cifar.png)
 
+### Time to accuracy (NCCL reference for the Gloo runs)
+
+First epoch at which test accuracy (`last_accuracy`, `split` test, in each run's `metrics.jsonl`) reaches 93% and
+94%, and the wall-clock time to it, measured from the run's first record (the clock `analyze_results.py` uses;
+evaluation included). Seeds 1, 2, 3.
+
+| Algorithm | 93%: epoch | 93%: seconds | vs SGD | 94%: epoch | 94%: seconds | vs SGD |
+|---|---|---|---|---|---|---|
+| SGD | 152, 152, 153 | 214 [205, 226] | 1.00x | 192, 216, 195 | 280 [267, 292] | 1.00x |
+| Rank 1 | 181, 256, 184 | 295 [258, 361] | 1.38x | never (final 93.06-93.40%) | - | - |
+| Rank 2 | 154, 154, 153 | 222 [220, 227] | 1.04x | 168, 183, 167 | 250 [240, 261] | 0.89x |
+| Rank 4 | 153, 151, 153 | 240 [235, 251] | 1.12x | 168, 155, 166 | 257 [241, 275] | 0.92x |
+
+SGD, Rank 2 and Rank 4 reach 93% right after the learning-rate drop at epoch 150 (`optimizer_decay_at_epochs`
+[150, 250]), so time to 93% is mostly 150 epochs times the time per epoch. 94% is just below SGD's final accuracy
+(94.075-94.083%), so SGD crosses it late; Rank 2 reaches 94% first even though it is 13% slower per batch. That
+difference comes from accuracy, not communication, so 93% is the threshold to compare against the Gloo runs.
+
 ## Language modeling: 3-layer LSTM on WikiText-2 (90 epochs)
 
 | Algorithm | Test perplexity (ours) | Paper | MB/epoch (ours) | Paper | ms/batch (ours) | vs SGD | Paper vs SGD |
