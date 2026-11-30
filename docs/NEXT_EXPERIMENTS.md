@@ -1,8 +1,31 @@
 # Next experiments: what they answer and how to run them
 
-Code for the deck's next steps and the gaps in the current results. **None of these have been run yet.** Costs are
-estimates from earlier jobs or time-limit caps, labeled as such. Anything that could exceed 2 node-hours is marked:
-agree on it before submitting.
+Code for the deck's next steps and the gaps in the current results. Costs in the plan below are the estimates made
+before running, from earlier jobs or time-limit caps. Anything that could exceed 2 node-hours is marked: agree on it
+before submitting.
+
+## Status (2026-11-28)
+
+| # | Status | Results | Used (node-hours, elapsed) |
+|---|---|---|---|
+| 1 | done, 1 and 2 nodes | [`results/nanogpt_seeds/`](../results/nanogpt_seeds) | 1.31 |
+| 2 | done | [`results/nanogpt_precision/`](../results/nanogpt_precision) | 0.37 |
+| 3 | done (10 Gbit/s only) | [`results/nanogpt_slowlink/`](../results/nanogpt_slowlink) | 0.36 |
+| 4 | done: medium and large on 1 node, large on 2 and 4 nodes, step 100 profiled at 16 GPUs | [`results/nanogpt_large/`](../results/nanogpt_large) | 4.18 |
+| 5 | **not run** (issue #16) | - | - |
+| 6 | **not run** (issue #16) | - | - |
+| 7 | **not run** (issue #16) | - | - |
+| 8 | **not run** (issue #17; about 3.6 node-hours, needs agreement) | - | - |
+| 9 | done (write-up, with the measured numbers from 11) | [`tensor_parallelism.md`](tensor_parallelism.md) | - |
+| 10 | done (30 epochs, 1 node) | [`results/resnet18_ddp/`](../results/resnet18_ddp) | 0.14 |
+| 11 | done (tp 2 on 1 node, tp 4 with 12 heads on 2 nodes) | [`results/nanogpt_tp/`](../results/nanogpt_tp) | 0.81 |
+
+The smoke tests ran first (job 62006046, 0.49 node-hours) and found two bugs, both fixed before the batch jobs:
+[`results/smoke_tests/`](../results/smoke_tests). Every job and its cost is in
+[`results/EXPERIMENTS.md`](../results/EXPERIMENTS.md). What is left, and who owns it, is in
+[`FINAL_CHECKLIST.md`](FINAL_CHECKLIST.md).
+
+## Plan
 
 | # | Question | How | Nodes | Cap (time limit) | Expected use |
 |---|---|---|---|---|---|
@@ -16,8 +39,9 @@ agree on it before submitting.
 | 8 | Time to accuracy under Gloo (full 300 epochs) | `perlmutter/submit_scaling.sh` | 4 | 12 node-h | **about 3.6, over 2: agree first** |
 | 9 | Data vs tensor parallelism | [`docs/tensor_parallelism.md`](tensor_parallelism.md) | - | - | write-up, no compute |
 | 10 | ResNet-18 trained with our own DDP trainer | `scripts/time_epoch_1node.sh`, then `scripts/tier1_resnet18_1node.sbatch` | 1 | 0.33 (timing) + 1.0 (placeholder) | not measured; timing first |
+| 11 | Tensor vs data parallelism, measured | `scripts/smoke_tp.sh`, then `scripts/nanogpt_tp.sbatch` | 1 (or 2) | 0.33 (smoke) + 0.75 (1.5) | not measured; roughly 0.3-0.5 |
 
-Experiments 1-4 and 10 use `train_ddp.py` (NanoGPT, and ResNet-18 for 10). 5-8 use the paper code
+Experiments 1-4 and 10 use `train_ddp.py` (NanoGPT, and ResNet-18 for 10); 11 uses `train_tensor.py`. 5-8 use the paper code
 (`paper-code/run_experiment.py`, CIFAR-10 ResNet-18), the same code as Table 3 and `results/gloo_scaling/`.
 
 ## 0. Before anything
@@ -33,8 +57,8 @@ export NERSC_ACCOUNT=<your project>      # read by perlmutter/submit_scaling.sh
 Data is already in `$SCRATCH/powersgd/data` if `python tools/prepare_data.py` and `bash perlmutter/setup.sh` were run
 once. Submit everything from `$SCRATCH/powersgd` (the scripts write `logs/` relative to it).
 
-**Run the smoke test first.** The trainer patch (`best_step`, `lr_eff` logging) and the new `--sim-bandwidth-gbps` flag
-have only been checked on a laptop without a GPU, and the fp16/bf16/fp8 hooks have not run on Perlmutter:
+**Run the smoke test first** after any change to the trainer. It passed on Perlmutter for the code that produced the
+results (`results/smoke_tests/`):
 
 ```bash
 salloc -N 1 -C gpu -G 4 -q interactive -t 00:20:00 -A $SBATCH_ACCOUNT
@@ -160,6 +184,44 @@ This trainer uses a 30-epoch cosine schedule with batch 128 per GPU, not the pap
 accuracy is not comparable with Table 3. What it adds is the same comparison as NanoGPT (same hooks, byte counting and
 timing) on a CNN: compare DDP and PowerSGD within the job with `summarize_experiments.py runs --match resnet18`.
 
+## 11. Tensor parallelism
+
+`train_tensor.py` splits the unchanged NanoGPT across 2 or 4 GPUs of a node (Megatron-style: attention and MLP split
+by columns then rows, two activation all-reduces per block each way) and uses data parallelism across the
+tensor-parallel groups. `train_ddp.py` and `models.py` are not touched; the trainer imports the same NanoGPT task, so
+`--tp-size 1` is plain data parallelism. See [`tensor_parallelism.md`](tensor_parallelism.md) for the design.
+
+**Correctness first.** On an interactive node:
+
+```bash
+bash scripts/smoke_tp.sh
+```
+
+It prints PASS / FAIL for: tp 1 reproduces `train_ddp.py`; the validation loss before training matches the unsplit
+model at tp 2 and 4 (the split forward pass is exact); with dropout off, tp 2 and 4 train like the unsplit model (the
+backward pass), and the loss really dropped; and the counted tensor- and data-parallel bytes equal their formulas
+exactly. Do not run the batch job unless all of them pass.
+
+The loss checks use the real Shakespeare data, and each split run is compared with an unsplit run with the same number
+of data-parallel replicas and the same per-replica batch (tp 2 on 4 GPUs against tp 1 on 2 GPUs; tp 4 on 4 GPUs against
+tp 1 on 1 GPU), so both see identical batches. The first version of this test (job 62006046) did neither: on random
+tokens every run ends at the loss floor ln 65 = 4.174, so matching final losses proved nothing, and tp 1 and tp 2 were
+scored on different validation batches.
+
+**tp must divide the number of attention heads.** The 6-head model in `results/` splits 2 ways, not 4. tp 4 runs use
+12 heads (`N_HEAD=12`: same parameter count, head width 32) with their own 12-head tp 1 baseline.
+
+```bash
+sbatch scripts/nanogpt_tp.sbatch              # tp1 ddp, tp1 r4, tp2 ddp, tp2 r4 (6 heads); 2000 steps each
+sbatch -N 2 scripts/nanogpt_tp.sbatch         # the same on 2 nodes: data parallelism crosses the nodes
+N_HEAD=12 sbatch scripts/nanogpt_tp.sbatch    # tp1 ddp, tp1 r4, tp4 ddp with 12 heads (adds tp4 r4 on 2 nodes)
+```
+
+Every config gets the same global batch (64 sequences per GPU; per tensor-parallel group that is 64 x tp). Expected,
+computed from the model shapes, per GPU per step: tp 1 sends 43.2 MB of gradients; tp 2 sends 21.9 MB of gradients
+(each GPU holds about half the parameters) plus 1.21 GB of activations (4 x 6 layers x 128 x 256 x 384 x 4 bytes).
+PowerSGD shrinks only the gradient part. The `runs` summary and the `bars` plot show both parts.
+
 ## After the runs: copy, then summarize
 
 `perlmutter/bundle_results.sh` copies the outputs (never moves them), adds `sacct` job and GPU accounting files, redacts
@@ -183,11 +245,25 @@ python tools/summarize_experiments.py paper <extracted>/results/scaling/*
 python tools/summarize_experiments.py gpu <extracted>/logs/gpu_<jobid>_*.csv
 ```
 
-`runs` compares each run with the DDP / fp32 run on the same modeled link (or none) in the same job, with the same seed,
-model size and step count; the full table above it has every run's absolute step time, including DDP with and without
-the link.
+`runs` compares each run with the data-parallel DDP / fp32 run on the same modeled link (or none) in the same job, with
+the same seed, model size and step count; the full table above it has every run's absolute step time and its
+data-parallel and tensor-parallel bytes, including DDP with and without the link.
 `paper` compares each method with SGD in the same task, backend, GPU count, seed and epoch count, and gives
 mean [min, max] wherever a setting has more than one seed.
+
+Figures (needs matplotlib; on Perlmutter run them after `module load pytorch`):
+
+```bash
+python tools/plot_experiments.py curves  --runs-dir <extracted>/results/runs --match '_<jobid>$' --out figures/<name>_curves.png
+python tools/plot_experiments.py curves  --runs-dir <extracted>/results/runs --match '_<jobid>$' --x time --out figures/<name>_vs_time.png
+python tools/plot_experiments.py bars    --jsonl <extracted>/results/runs.jsonl --match '_<jobid>$' --out figures/<name>_bars.png
+python tools/plot_experiments.py seeds   --jsonl <extracted>/results/runs.jsonl --match 'gpt_.*_s[123]_1node' --out figures/seeds.png
+python tools/plot_experiments.py scaling <extracted>/results/scaling/* --out figures/scaling.png
+```
+
+`curves --x time` is the time-to-accuracy view; `bars` shows step time and bytes per step (tensor-parallel bytes stacked
+on gradient bytes); `seeds` shows each seed and the mean per configuration; `scaling` shows time per batch and the
+communication share of a batch against GPU count, one line per method and backend (dashed = Gloo).
 
 ## Reporting rules
 
@@ -197,3 +273,10 @@ mean [min, max] wherever a setting has more than one seed.
 - Gloo on Perlmutter is a slower software path on a fast network, not the paper's 10 Gbit/s Ethernet.
 - Compare step times within a job. 1-node and 2-node jobs have run on different A100 models (80 GB and 40 GB).
 - A faster batch is not faster training: use experiment 8 (or best validation loss against wall time) for that claim.
+- Tensor-parallel bytes are activation traffic inside a node; do not add them to the gradient bytes when talking about
+  what PowerSGD compresses.
+
+## Closing checklist
+
+Superseded by [`FINAL_CHECKLIST.md`](FINAL_CHECKLIST.md), which tracks the merges, the experiments still open
+(5-8 above, and the LSTM tokenizer), the documents to update and the deck fixes.
