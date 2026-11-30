@@ -164,6 +164,26 @@ include the epoch count.
 
 `PRESETS` takes a `;`-separated list (`PRESETS="SGD;Rank 2;Rank 4"`), and `TASK=lm` runs the WikiText-2 LSTM instead.
 
+## LSTM tokenizer (issue #20)
+
+The Table 3 LSTM runs tokenize WikiText-2 by whitespace (vocabulary 28,913); the original code used spaCy through
+torchtext's legacy `Field` (28,869). `LM_TOKENIZER=spacy` restores the original tokenization; the default is unchanged.
+On a laptop, spaCy 3.8's English tokenizer applied this way gives exactly 28,869 tokens. One SGD run, otherwise identical
+to Table 3 (16 GPUs, NCCL, 90 epochs, seed 1):
+
+```bash
+module load pytorch
+export PYTHONUSERBASE=$SCRATCH/powersgd/pyuser_spacy        # keeps spaCy out of ~/.local; sbatch passes it on
+pip install --user spacy "numpy==$(python -c 'import numpy; print(numpy.__version__)')"   # don't upgrade numpy
+(cd paper-code && LM_TOKENIZER=spacy python -c "import os; from tasks.language_modeling import _get_dataset; \
+  t = _get_dataset('wikitext2', os.path.join(os.environ['DATA'], 'data', 'wikitext2'))[0]; \
+  print(len(set(t) - {'<unk>', '<pad>'}) + 2)")             # must print 28869
+DRY_RUN=1 GROUP=lm16_spacy TASK=lm PRESETS=SGD BACKENDS=nccl WORKERS=16 EPOCHS=90 TIME=00:15:00 ./perlmutter/submit_scaling.sh
+LM_TOKENIZER=spacy GROUP=lm16_spacy TASK=lm PRESETS=SGD BACKENDS=nccl WORKERS=16 EPOCHS=90 TIME=00:15:00 ./perlmutter/submit_scaling.sh
+```
+
+The job log prints `LM tokenizer: spacy` and `LM vocabulary: 28869 tokens` once per rank; check both.
+
 ## 10. ResNet-18 with our own trainer
 
 The scripts already exist (`scripts/time_epoch_1node.sh`, `scripts/tier1_resnet18_1node.sbatch`,
