@@ -1,7 +1,14 @@
 # results/
 
+**The later experiments (seeds, precision, slow link, larger models, ResNet-18, tensor parallelism, Gloo) each have their own folder; see [`EXPERIMENTS.md`](EXPERIMENTS.md).** This file covers the first NanoGPT round.
+
 Raw Perlmutter outputs and an organized copy of them. **Start with [`MANIFEST.md`](MANIFEST.md)**: one row per run with its job, nodes, world size, seed, GPU model,
 metrics and a validity label. Everything in it is computed from the files, not from run names.
+
+**Identifiers were redacted in the committed copies.** The cluster user name in paths is written as `$SCRATCH`, and the Slurm account is `<redacted>` in
+`runs.jsonl`, `runs/` and the `_provenance.json` files. The `#SBATCH -A` line in the committed `scripts/*.sbatch` is a comment (set `SBATCH_ACCOUNT`).
+No metric, timing or count was changed. `raw_file_md5` in `_provenance.json` is the md5 of the original raw file, so it will not match the redacted `config.json` copy.
+Re-running `tools/organize_results.py` on the raw folders regenerates the unredacted text; do not commit that output.
 
 ## Layout
 
@@ -34,11 +41,11 @@ Scripts: `scripts/nanogpt_2node.sbatch` and `scripts/nanogpt_1node_long.sbatch` 
 
 ## Caveats (read before using any number)
 
-- **Single seed per configuration** (seed 1). The only repeats are `rerun_ddp_s1` / `rerun_r4_s1` (vs the sweep) and the two 2-node jobs; MANIFEST shows how close they land.
+- **Single seed per configuration** (seed 1) in this round. The only repeats are `rerun_ddp_s1` / `rerun_r4_s1` (vs the sweep) and the two 2-node jobs; MANIFEST shows how close they land. Seeds 2 and 3 are in [`nanogpt_seeds/`](nanogpt_seeds).
 - **Do not use final val loss as the headline.** DDP overfits (best val loss at step 500 to 750, then rising while train loss keeps falling). The long PowerSGD runs overfit later
   (rank 4: best at step 2500, then rises; rank 2: best at 4500, rises mildly). Use best val loss and its step.
 - **Global batch is 512 (world size 8) on 2 nodes vs 256 on 1 node.** The NanoGPT learning rate is **not** scaled with world size: `lr_eff` is 0.001 at both. Only global batch differs,
-  so losses are not comparable between 1-node and 2-node runs. (Only ResNet-18, not run here, scales its LR with batch.)
+  so losses are not comparable between 1-node and 2-node runs. (Only ResNet-18 scales its LR with batch; it was run later, in [`resnet18_ddp/`](resnet18_ddp).)
 - **Different GPU models:** the 2-node jobs report `A100-SXM4-40GB`; every 1-node run reports `A100-SXM4-80GB`. Step-time differences between 1-node and 2-node are confounded by the GPU model
   and must not be read as the cost of crossing nodes. Compare PowerSGD to DDP **within** a job, where hardware is the same.
 - **Run names reused by two jobs:** `gpt_ddp_2node`, `gpt_r2_2node`, `gpt_r4_2node` were written by both 60627319 and 60623329 into the same folders, so each raw `metrics.jsonl` holds two runs.
@@ -46,9 +53,10 @@ Scripts: `scripts/nanogpt_2node.sbatch` and `scripts/nanogpt_1node_long.sbatch` 
   the other job's file is recovered from an earlier snapshot where one exists, and is not recoverable for `gpt_ddp_2node` of job 60627319.
 - The cosine LR schedule depends on the planned step count, so runs with different `max_steps` (1000, 2000, 6000) are different trajectories, not truncations of each other.
 - `comm_bytes_per_step` is the logical payload given to `dist.all_reduce` per rank, not wire bytes. `GPU-h` in the run table is training wall-clock x GPUs. Charged hours (see MANIFEST, "Hours") may differ.
-- **GPU utilization from the two interactive CSVs (60622124, 60626982) is provisional:** their end of file is not verified. Job 60623330's elapsed time (19:58) comes from `squeue` at COMPLETING until confirmed with `sacct`.
+- **GPU utilization from the two interactive CSVs (60622124, 60626982) is provisional:** their end of file is not verified. Job 60623330's elapsed time (0:19:58, COMPLETED) is confirmed by `sacct`.
 - `config.json` `rank` is a CLI default (2) for DDP runs, not a PowerSGD rank. `lr`/`batch_size` there are `null` (defaults); the values used are in the `start` line of `metrics.jsonl`.
 
 ## Not run
 
-ResNet-18/CIFAR-10 with `train_ddp.py`, FP8 (A100 has no native FP8), tensor parallelism, LSTM in `train_ddp.py`. No files exist for any of these.
+In this round: ResNet-18/CIFAR-10 with `train_ddp.py`, gradient precision, tensor parallelism. All three were run later: see [`EXPERIMENTS.md`](EXPERIMENTS.md).
+Not run at all: real FP8 (A100 has no native FP8; the precision experiment emulates it) and the LSTM in `train_ddp.py`.
