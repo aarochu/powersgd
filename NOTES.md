@@ -1,5 +1,16 @@
 # NOTES (running log; newest first)
 
+## 2026-11-30 (Mon)
+**Current state.** Everything below this entry is a dated snapshot and is out of date where it says "queued", "not run" or
+"not yet tested". All of Aaron's experiments are merged (PRs #7-#10, #24) with Nayan's fact-check (#25); the index is
+`results/EXPERIMENTS.md` and the README has the follow-up results and the takeaway. The trainer was tested on GPU nodes
+(`results/smoke_tests/`, two bugs found and fixed before the batch jobs); jobs 60623329 and 60623330 completed (see
+`results/MANIFEST.md`). ResNet-18 with `train_ddp.py`, emulated fp8 and tensor parallelism were run
+(`results/resnet18_ddp/`, `results/nanogpt_precision/`, `results/nanogpt_tp/`).
+**Open (Nayan, see `docs/FINAL_CHECKLIST.md`):** #16 scaling grid, #17 300-epoch Gloo runs (approved by Aaron, about
+3.6 node-hours), #20 LSTM tokenizer test, #21 charged hours, then `presentation/FINAL_FACTS.md` for the final deck.
+**Never run:** real fp8 (A100 has none), the LSTM in `train_ddp.py`.
+
 ## 2026-10-31 (Sat)
 **First real GPU results (1 node, NanoGPT):** see `results/RESULTS.md`, `docs/RUNS.md`, `figures/`. Job 60622124, 4x A100, DDP vs PowerSGD r1/r2/r4, 2000 steps, seed 1.
 Headline: use *best* val loss, not final (DDP overfits after step 750; PowerSGD runs were still improving); PowerSGD costs 4-13% step time on one node and sends 59-156x fewer logical bytes. 96.7% GPU util while active, 38.7% over the allocation.

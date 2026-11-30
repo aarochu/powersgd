@@ -1,5 +1,9 @@
 # What was run, and how (NanoGPT, 1 node, Sat 2026-10-31)
 
+> **Snapshot from 2026-10-31.** The two queued jobs below have since completed (`results/MANIFEST.md`), and the later
+> experiments (seeds, precision, slow link, larger models, ResNet-18, tensor parallelism, Gloo) are indexed in
+> [`results/EXPERIMENTS.md`](../results/EXPERIMENTS.md).
+
 Everything here was run by Aaron on NERSC Perlmutter (course allocation). Results are in `results/`, summarized in `results/RESULTS.md`.
 Anything not listed under "Completed" has **not** produced results.
 
@@ -54,7 +58,9 @@ Regenerate the tables and figures with `python tools/make_results.py` (needs mat
 - GPU utilization: 96.7% while a run was active, 38.7% over the whole 30-minute allocation. The difference is idle time between hand-launched
   commands, which is an argument for `sbatch` over interactive allocations.
 
-## Submitted, pending in the queue (NO results; do not report)
+## Submitted 2026-10-31, since completed
+
+Both jobs finished (60623330: COMPLETED, 0:19:58 by `sacct`); their results are in `results/organized/` and `results/MANIFEST.md`. The text below is the original note from when they were queued.
 
 Both were submitted with `sbatch` from Perlmutter and were still PENDING (Priority) at 16:19 on 2026-10-31. The sbatch files were written on
 Perlmutter and are added here (re-created from their description: diff against the Perlmutter copies).
@@ -66,10 +72,10 @@ Perlmutter and are added here (re-created from their description: diff against t
 
 These run whatever `train_ddp.py` is on Perlmutter when they start. Keep that file unchanged until they finish (see the trainer note in the PR).
 
-## Not run
+## Not run in this session (as of 2026-10-31)
 
-- ResNet-18/CIFAR-10 with `train_ddp.py` (`scripts/time_epoch_1node.sh`, tier1 and tier3 sbatch files were not run).
-- FP8. A100 has no native FP8, so anything here would be emulated.
-- Tensor parallelism: design only.
+- ResNet-18/CIFAR-10 with `train_ddp.py`: run later, `results/resnet18_ddp/` (tier3, the 2-node ResNet-18 job, was never run).
+- FP8. A100 has no native FP8; emulated fp8 was run later, `results/nanogpt_precision/`.
+- Tensor parallelism: implemented and measured later, `results/nanogpt_tp/`.
 - Nayan separately ran the authors' `paper-code` (his scripts are not on this branch). His reported numbers (CIFAR-10 smoke tests, a failed LSTM/WikiText-2
-  smoke test) are secondhand and unverified here.
+  smoke test) are secondhand and unverified here. His full Table 3 reproduction is now in `results/paper_reproduction/`.
