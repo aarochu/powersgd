@@ -175,6 +175,8 @@ to Table 3 (16 GPUs, NCCL, 90 epochs, seed 1):
 module load pytorch
 export PYTHONUSERBASE=$SCRATCH/powersgd/pyuser_spacy        # keeps spaCy out of ~/.local; sbatch passes it on
 pip install --user spacy "numpy==$(python -c 'import numpy; print(numpy.__version__)')"   # don't upgrade numpy
+source perlmutter/env.sh                                    # what every job runs; also sets DATA, which the check reads
+echo $PYTHONUSERBASE                                        # must still end in pyuser_spacy, or the job won't see spaCy
 (cd paper-code && LM_TOKENIZER=spacy python -c "import os; from tasks.language_modeling import _get_dataset; \
   t = _get_dataset('wikitext2', os.path.join(os.environ['DATA'], 'data', 'wikitext2'))[0]; \
   print(len(set(t) - {'<unk>', '<pad>'}) + 2)")             # must print 28869
@@ -182,7 +184,9 @@ DRY_RUN=1 GROUP=lm16_spacy TASK=lm PRESETS=SGD BACKENDS=nccl WORKERS=16 EPOCHS=9
 LM_TOKENIZER=spacy GROUP=lm16_spacy TASK=lm PRESETS=SGD BACKENDS=nccl WORKERS=16 EPOCHS=90 TIME=00:15:00 ./perlmutter/submit_scaling.sh
 ```
 
-The job log prints `LM tokenizer: spacy` and `LM vocabulary: 28869 tokens` once per rank; check both.
+The job log prints `LM tokenizer: spacy` and `LM vocabulary: 28869 tokens` once per rank; check both, and `scancel` the
+job if either is wrong. Run this from `$SCRATCH/powersgd`, and submit any other jobs (the scaling runs) from a shell where
+`PYTHONUSERBASE` and `LM_TOKENIZER` are not set.
 
 ## 10. ResNet-18 with our own trainer
 
