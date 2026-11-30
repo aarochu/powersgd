@@ -186,7 +186,7 @@ slide = new_slide(
 bullets(slide, 0.6, 1.9, 12.0, 4.8, [
     "**Data parallelism: **each GPU computes a gradient on its share of the batch; all GPUs then "
     "average their gradients (all-reduce) before updating the model.",
-    "**The message is the whole model: **43 MB per step for ResNet18 and 110 MB for the 3-layer "
+    "**The message is the whole model: **45 MB per step for ResNet18 and 116 MB for the 3-layer "
     "LSTM used in the paper.",
     "**As models and GPU counts grow, **communication can dominate the time per step.",
     "**Earlier compressors **(sign-based, top-K) either lose accuracy or cannot be summed with "
@@ -250,7 +250,8 @@ table(slide, 0.6, 1.8, 12.1, [
     ["Network", "10 Gbit/s Ethernet", "NVLink within a node, Slingshot-11 between nodes"],
     ["Software", "PyTorch 1.1, NCCL", "PyTorch 2.13, NCCL"],
     ["Tasks", "ResNet18 / CIFAR-10 (300 epochs), LSTM / WikiText-2 (90 epochs)", "Same"],
-    ["Hyperparameters", "Tuned for SGD, reused unchanged for PowerSGD", "Identical"],
+    ["Hyperparameters", "Tuned for SGD, reused unchanged for PowerSGD",
+     "Identical (incl. LR ×16 over 5 warmup epochs, same batch sizes)"],
     ["Repetitions", "3 seeds", "3 seeds per method: 24 runs"],
     ["Compute used", "Not reported", "36.9 GPU-hours (from Slurm accounting)"],
 ], col_widths=[2.2, 4.9, 5.0], size=15, row_height=0.5)
@@ -280,12 +281,12 @@ slide = new_slide(
     "CIFAR-10 training curves",
     "Rank 2 and Rank 4 track SGD; Rank 1 levels off about 1 point lower, as in the paper.",
     "These are the counterpart of the paper's Figure 4. The jump at epoch 150 is the learning-rate "
-    "decay. Training took about 8 minutes on 16 A100s versus about 45 minutes in the paper.",
+    "decay. A full 300-epoch run took about 8 minutes on 16 A100s.",
 )
 bottom = picture(slide, os.path.join(RESULTS, "curves_cifar16_cifar.png"), 1.7, 12.2, 4.6)
 text_box(slide, 0.6, bottom + 0.1, 12.0, 0.6,
          "Jump at epoch 150 = learning-rate decay. Shaded = min-max over 3 seeds. "
-         "Full run: ~8 minutes on 16 A100s (paper: ~45 minutes).",
+         "Full run: ~8 minutes on 16 A100s.",
          size=15, color=GRAY)
 
 # 8. LSTM curves
@@ -311,8 +312,8 @@ slide = new_slide(
 )
 bottom = picture(slide, os.path.join(FIG, "fig3_gap_to_sgd.png"), 1.7, 12.0, 4.3)
 bullets(slide, 0.6, bottom + 0.1, 12.0, 1.1, [
-    "**The LSTM's +8-9 perplexity offset also affects SGD, **so it comes from the data pipeline "
-    "(the original spaCy tokenizer had to be replaced), not from PowerSGD.",
+    "**The LSTM's +8-9 perplexity offset also affects SGD, **so it most likely comes from the data "
+    "pipeline (we replaced the original spaCy tokenizer; not tested directly), not from PowerSGD.",
 ], size=16)
 
 # 10. Claim 2
@@ -452,10 +453,11 @@ table(slide, 0.6, 1.75, 12.1, [
     ["", "Rank 2", "101.4 [100.9, 102.1]", "93", "39", "38", "27.1", "141"],
     ["", "Rank 4", "98.9 [98.3, 99.3]", "91", "65", "64", "28.1", "134"],
 ], col_widths=[2.0, 1.1, 2.4, 1.1, 1.6, 1.2, 1.6, 1.1], size=14, row_height=0.5)
-text_box(slide, 0.6, 6.45, 12.1, 0.5,
-         "CIFAR-10 SGD seeds: 94.075, 94.075, 94.083 (different training runs that happen to end "
-         "equal). Raw ms/batch is not comparable across hardware; compare the change vs SGD.",
-         size=14, color=GRAY, italic=True)
+text_box(slide, 0.6, 6.3, 12.1, 0.6,
+         "CIFAR-10 SGD seeds: 94.075, 94.075, 94.083. Accuracy is the mean of 48 per-batch test "
+         "accuracies (original code), so it moves in steps of 1/12,000; seeds 1 and 2 are different "
+         "runs (epoch-1 train accuracy 12.3% vs 14.7%). Raw ms/batch is not comparable across hardware.",
+         size=12, color=GRAY, italic=True)
 
 prs.save(OUT)
 print("saved", OUT, f"({len(prs.slides)} slides)")
