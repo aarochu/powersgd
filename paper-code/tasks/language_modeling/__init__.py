@@ -237,12 +237,14 @@ def define_dataset(
 ):
     # Replaces the torchtext.legacy Field/BPTTIterator pipeline (removed from torchtext)
     # with an equivalent one: lowercased whitespace tokens, <eos> per line, BPTT batches.
+    # LM_TOKENIZER=spacy tokenizes with spaCy instead, as the original code did (needs spaCy installed).
     assert not rnn_use_pretrained_emb, "Pretrained embeddings are not supported"
     train, valid, test = _get_dataset(dataset_name, dataset_path)
 
     n_workers = torch.distributed.get_world_size() if torch.distributed.is_available() else 1
 
     TEXT = SimpleNamespace(vocab=Vocab(train))
+    print(f"LM vocabulary: {len(TEXT.vocab)} tokens, {len(train)} training tokens", flush=True)
 
     train_loader = BPTTIterator(
         TEXT.vocab.numericalize(train), batch_size * n_workers, rnn_bptt_len, device
@@ -320,11 +322,23 @@ def define_model(TEXT, rnn_n_hidden=650, rnn_n_layers=3, rnn_tie_weights=True, d
     return model
 
 
-def _read_tokens(path):
+def _spacy_tokenizer():
+    # The original pipeline: torchtext's legacy Field(lower=True, tokenize=spacy_tok) tokenizes
+    # each line (trailing newline stripped) with spaCy's English tokenizer, then lowercases.
+    import spacy
+    from spacy.symbols import ORTH
+
+    nlp = spacy.blank("en")
+    for special in ("<eos>", "<bos>", "<unk>"):
+        nlp.tokenizer.add_special_case(special, [{ORTH: special}])
+    return lambda line: [tok.text.lower() for tok in nlp.tokenizer(line.rstrip("\n"))]
+
+
+def _read_tokens(path, tokenize=None):
     tokens = []
     with open(path, encoding="utf-8") as fp:
         for line in fp:
-            tokens.extend(line.lower().split() + ["<eos>"])
+            tokens.extend((tokenize(line) if tokenize else line.lower().split()) + ["<eos>"])
     return tokens
 
 
@@ -337,7 +351,12 @@ def _get_dataset(name, datasets_path):
             f"{directory} not found. Download https://wikitext.smerity.com/wikitext-2-v1.zip "
             f"and unzip it into {datasets_path}."
         )
+    tokenizer = os.environ.get("LM_TOKENIZER", "whitespace")
+    if tokenizer not in ("whitespace", "spacy"):
+        raise ValueError(f"LM_TOKENIZER must be 'whitespace' or 'spacy', not {tokenizer!r}")
+    tokenize = _spacy_tokenizer() if tokenizer == "spacy" else None
+    print(f"LM tokenizer: {tokenizer}", flush=True)
     return tuple(
-        _read_tokens(os.path.join(directory, f"wiki.{split}.tokens"))
+        _read_tokens(os.path.join(directory, f"wiki.{split}.tokens"), tokenize)
         for split in ("train", "valid", "test")
     )
