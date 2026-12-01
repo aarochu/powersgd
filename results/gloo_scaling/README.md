@@ -51,7 +51,8 @@ At 8 GPUs the totals are double (171.6e9 and 1.26e9) because the run takes twice
 
 - `last_*` is the model after the final step. `runavg_*` is the running-average model; `config.json` shows `average_reset_epoch_interval` 30, so at epoch 10 it averages weights from the start of training and is a poor indicator. This reading of `runavg` is mine, from the config.
 - At 8 GPUs, Rank 2 is 8.0 points behind SGD. At 16 GPUs it is 1.4 points ahead. These are 10-epoch runs from a 300-epoch schedule, with a single seed, so neither gap is established.
-- A faster batch is not faster training. Time to a target accuracy was not measured.
+- A faster batch is not faster training. Time to accuracy was measured later with full 300-epoch runs:
+  [`results/gloo_full/`](../gloo_full/) (Rank 2 reaches 93% in 0.72x SGD's time under Gloo).
 
 ## GPU usage
 
@@ -71,7 +72,9 @@ These jobs have no `nvidia-smi` samples (`run.sbatch` does not start a monitor).
 ## Notes
 
 - The logs contain many repeats of a PyTorch `UserWarning` from `paper-code/gradient_reducers.py` ("An output with one or more elements was resized ..."). It is a deprecation warning, not an error; the runs completed and wrote `DONE`.
-- Single seed, 10 epochs. No NCCL run was made at these sizes in this experiment, so there is no matched baseline.
+- Single seed, 10 epochs. No NCCL run was made at these sizes in this experiment. The matched NCCL baseline, the rest of
+  the curve and seeds 2 and 3 were run later: [`results/scaling_grid/`](../scaling_grid/), which also contains copies of
+  these four runs.
 - Identifiers were redacted: the cluster scratch path in the logs reads `$SCRATCH`. Nothing else was changed.
 
 ## Files

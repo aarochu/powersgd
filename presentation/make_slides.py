@@ -3,10 +3,15 @@
 Build the PowerSGD reproduction slide deck (PowerPoint, 16:9).
 
     python presentation/make_figures.py   # first, regenerates figures/
-    python presentation/make_slides.py    # writes presentation/PowerSGD_reproduction.pptx
+    python presentation/make_slides.py    # writes presentation/PowerSGD_reproduction.pptx (midterm deck)
+    python presentation/make_slides.py --final
+                                          # writes presentation/PowerSGD_final_draft.pptx: the reproduction slides
+                                          # with the deck fixes, plus the extension slides. Every number in the
+                                          # --final slides is in presentation/FINAL_FACTS.md.
 """
 
 import os
+import sys
 
 from PIL import Image
 from pptx import Presentation
@@ -18,7 +23,9 @@ from pptx.util import Inches, Pt
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(HERE, "figures")
 RESULTS = os.path.join(HERE, "..", "results", "paper_reproduction")
-OUT = os.path.join(HERE, "PowerSGD_reproduction.pptx")
+REPO = os.path.join(HERE, "..")
+FINAL = "--final" in sys.argv[1:]
+OUT = os.path.join(HERE, "PowerSGD_final_draft.pptx" if FINAL else "PowerSGD_reproduction.pptx")
 
 NAVY = RGBColor(0x1B, 0x2A, 0x41)
 ACCENT = RGBColor(0x2E, 0x86, 0xAB)
@@ -140,7 +147,9 @@ def new_slide(title, takeaway=None, notes=None):
         text_box(slide, 0.6, 1.0, 12.2, 0.6, takeaway, size=19, color=ACCENT, bold=True)
     number = len(prs.slides)
     text_box(slide, 11.9, 7.0, 1.1, 0.4, str(number), size=12, color=GRAY, align=PP_ALIGN.RIGHT)
-    text_box(slide, 0.6, 7.0, 8, 0.4, "Reproducing PowerSGD on Perlmutter", size=12, color=GRAY)
+    text_box(slide, 0.6, 7.0, 8, 0.4,
+             "PowerSGD on Perlmutter: reproduction and extensions" if FINAL else "Reproducing PowerSGD on Perlmutter",
+             size=12, color=GRAY)
     if notes:
         slide.notes_slide.notes_text_frame.text = notes
     return slide
@@ -168,7 +177,8 @@ text_box(
     "for Distributed Optimization”, NeurIPS 2019",
     size=16, color=RGBColor(0xC9, 0xD6, 0xE3), italic=True,
 )
-text_box(slide, 0.9, 5.6, 11.5, 0.5, "Nayan Yadav", size=22, color=WHITE, bold=True)
+text_box(slide, 0.9, 5.6, 11.5, 0.5, "Nayan Yadav and Aaron Chu" if FINAL else "Nayan Yadav",
+         size=22, color=WHITE, bold=True)
 text_box(slide, 0.9, 6.1, 11.5, 0.5, "Deep Learning course project  ·  November 2026",
          size=16, color=RGBColor(0xC9, 0xD6, 0xE3))
 slide.notes_slide.notes_text_frame.text = (
@@ -222,7 +232,8 @@ claims = [
      "CIFAR-10: Rank 2 reaches 94.4% vs 94.3% for SGD.\n\nWikiText-2: Rank 4 matches SGD's "
      "perplexity (91 vs 91)."),
     ("2", "100× or more less communication",
-     "136× less data with Rank 2 on ResNet18.\n\n120× less with Rank 4 on the LSTM."),
+     ("135.8× less data with Rank 2 on ResNet18.\n\nAbout 120× less with Rank 4 on the LSTM." if FINAL else
+      "136× less data with Rank 2 on ResNet18.\n\n120× less with Rank 4 on the LSTM.")),
     ("3", "Faster training",
      "On 16 GPUs, time per batch drops by 23% (ResNet18, Rank 2) and 55% (LSTM, Rank 4)."),
 ]
@@ -312,6 +323,9 @@ slide = new_slide(
 )
 bottom = picture(slide, os.path.join(FIG, "fig3_gap_to_sgd.png"), 1.7, 12.0, 4.3)
 bullets(slide, 0.6, bottom + 0.1, 12.0, 1.1, [
+    "**The LSTM's +8-9 perplexity offset also affects SGD, **so it does not come from PowerSGD. With the original "
+    "spaCy tokenizer, SGD reaches 93.9 (1 seed): the gap to the paper falls from 8.6 to 2.9 points."
+    if FINAL else
     "**The LSTM's +8-9 perplexity offset also affects SGD, **so it most likely comes from the data "
     "pipeline (we replaced the original spaCy tokenizer; not tested directly), not from PowerSGD.",
 ], size=16)
@@ -325,6 +339,8 @@ slide = new_slide(
 )
 bottom = picture(slide, os.path.join(FIG, "fig4_communication.png"), 1.7, 12.0, 4.3)
 bullets(slide, 0.6, bottom + 0.1, 12.0, 1.1, [
+    ("**ResNet18: **Rank 2 sends 135.8× less than SGD.   **LSTM: **Rank 1 sends 310× less, "
+     "Rank 4 about 120× less.   (MB = 10⁶ bytes handed to all-reduce, not wire traffic.)") if FINAL else
     "**ResNet18: **Rank 2 sends 136× less than SGD.   **LSTM: **Rank 1 sends 310× less, "
     "Rank 4 sends 120× less.",
 ], size=16)
@@ -409,31 +425,224 @@ table(slide, 0.6, 1.85, 12.1, [
     ["Communication reduction", "136× (Rank 2, ResNet18)", "Same MB per epoch", "✓ Yes"],
     ["Speedup, ResNet18", "−23% per batch (Rank 2)", "+13% per batch", "✗ No"],
     ["Speedup, LSTM", "−55% per batch (Rank 4)", "−3% per batch", "✗ Mostly not"],
-], col_widths=[3.9, 3.0, 3.1, 2.1], size=16, row_height=0.58)
+] + ([["Speedup with slow communication (Gloo)", "−23% per batch (Rank 2)",
+       "−42% per batch; 0.72× SGD's time to 93%", "✓ Qualitatively (Gloo, not the paper's network)"]]
+      if FINAL else []),
+    col_widths=[3.9, 3.0, 3.1, 2.1], size=16 if not FINAL else 15, row_height=0.58 if not FINAL else 0.52)
 
-# 14. Takeaways and next steps
-slide = new_slide(
+# 14. Takeaways and next steps (midterm deck only; the final deck has its own summary)
+slide = None if FINAL else new_slide(
     "Takeaways and next steps",
     notes="PowerSGD's speedup depends on the communication-to-compute ratio. Larger models such as "
           "GPT-style transformers send much bigger gradients, which is where we expect compression to "
           "pay off on modern hardware. That is the next part of the project.",
 )
-text_box(slide, 0.6, 1.2, 5.8, 0.5, "What we found", size=22, color=ACCENT, bold=True)
-bullets(slide, 0.6, 1.8, 5.9, 4.8, [
+if not FINAL:
+  text_box(slide, 0.6, 1.2, 5.8, 0.5, "What we found", size=22, color=ACCENT, bold=True)
+  bullets(slide, 0.6, 1.8, 5.9, 4.8, [
     "The paper's accuracy and compression results reproduce from the authors' code, with no "
     "retuning: 24/24 runs, 3 seeds each.",
     "Its speedups do not: on a fast interconnect, communication is too small a part of each step "
     "for compression to pay off on these models.",
     "Fair comparisons across hardware use changes relative to SGD, not raw times.",
-], size=18)
-text_box(slide, 6.9, 1.2, 5.8, 0.5, "Next steps", size=22, color=ACCENT, bold=True)
-bullets(slide, 6.9, 1.8, 5.9, 4.8, [
+  ], size=18)
+  text_box(slide, 6.9, 1.2, 5.8, 0.5, "Next steps", size=22, color=ACCENT, bold=True)
+  bullets(slide, 6.9, 1.8, 5.9, 4.8, [
     "**nanoGPT and larger models: **much bigger gradients, so communication matters more.",
     "**Data vs tensor parallelism: **where gradient compression applies, and where it does not.",
     "**Low-precision gradients (fp32 → fp8): **an alternative or complement to low-rank "
     "compression.",
     "**Slow-network runs **(Gloo backend, 1-16 GPUs) to recreate the paper's setting.",
-], size=18)
+  ], size=18)
+
+if FINAL:
+    # ---------------- Part 2: extensions. Every number below is in presentation/FINAL_FACTS.md.
+    R = os.path.join(REPO, "results")
+
+    slide = new_slide(
+        "Part 2: when does compression pay off?",
+        "We kept PowerSGD and changed the conditions: model, precision, network, parallelism, backend.",
+        "The reproduction showed that PowerSGD's speedup did not carry over to Perlmutter. The extensions ask "
+        "which conditions would make it pay off.",
+    )
+    bullets(slide, 0.6, 1.9, 12.0, 4.8, [
+        "**Our own trainer: **NanoGPT (10.8M parameters, Shakespeare) and ResNet-18 with PyTorch DDP "
+        "communication hooks: DDP vs PowerSGD rank 1, 2, 4.",
+        "**Conditions varied: **seeds, gradient precision, a modeled 10 Gbit/s link, larger models up to 16 GPUs, "
+        "tensor parallelism.",
+        "**Back to the paper code: **the slower Gloo backend on 1-16 GPUs, and full 300-epoch runs under Gloo for "
+        "time to accuracy.",
+        "**And the LSTM gap: **one run with the original spaCy tokenizer.",
+    ], size=20)
+
+    slide = new_slide(
+        "NanoGPT on one node: less data, slower steps",
+        "PowerSGD sends 59-156× fewer bytes but is 4-13% slower per step inside an NVLink node.",
+        "DDP sends 43.18 MB per step per GPU, about the same as ResNet-18's 44.70 MB. Seed 1, one node of four "
+        "A100-80GB.",
+    )
+    bottom = picture(slide, os.path.join(REPO, "figures", "step_time_and_comm.png"), 1.7, 11.5, 3.9)
+    bullets(slide, 0.6, bottom + 0.1, 12.2, 1.4, [
+        "**Step time vs DDP: **rank 1 +4.0%, rank 2 +6.8%, rank 4 +12.6%.   **Data: **156× / 100× / 59× less "
+        "(DDP 43.18 MB per step, about the same as ResNet-18's 45 MB).",
+        "1 seed; 1 node of 4 A100-80GB.",
+    ], size=15)
+
+    slide = new_slide(
+        "Seeds: the ranking is not noise",
+        "Over 3 seeds, DDP's best loss is 1.481 [1.475, 1.488]; rank 4 1.509, rank 2 1.765, rank 1 2.307.",
+        "Best validation loss, mean [min, max] over seeds 1-3, one node. DDP overfits after step 750.",
+    )
+    bottom = picture(slide, os.path.join(R, "nanogpt_seeds", "figures", "seeds_spread.png"), 1.7, 11.5, 4.3)
+    bullets(slide, 0.6, bottom + 0.1, 12.2, 1.0, [
+        "DDP overfits after step 750. Seed 1 ran on 80 GB A100s, seeds 2-3 on 40 GB, so step times are not pooled.",
+    ], size=15)
+
+    slide = new_slide(
+        "Lower-precision gradients",
+        "fp16 and bf16 halve the payload with no change in loss; rank 4 on fp16 sends 117× less than DDP fp32.",
+        "fp8 is emulated: A100 has no fp8, so the gradient is quantized to fp8 and sent as fp32.",
+    )
+    bottom = picture(slide, os.path.join(R, "nanogpt_precision", "figures", "precision_bars.png"), 1.7, 11.5, 4.2)
+    bullets(slide, 0.6, bottom + 0.1, 12.2, 1.0, [
+        "**Best loss: **fp32 1.483, fp16 1.479, bf16 1.480.   fp8 is **emulated** (A100 has no fp8).   1 seed.",
+    ], size=15)
+
+    slide = new_slide(
+        "A modeled 10 Gbit/s link",
+        "PowerSGD's steps get 32-34% faster than DDP's, but DDP still reaches its best loss sooner.",
+        "The link is modeled: after each all-reduce the trainer waits for the time the bytes would take at "
+        "10 Gbit/s. It is not a measured network.",
+    )
+    bottom = picture(slide, os.path.join(R, "nanogpt_slowlink", "figures", "slowlink_vs_time.png"), 1.7, 11.5, 4.1)
+    bullets(slide, 0.6, bottom + 0.1, 12.2, 1.2, [
+        "**Per step vs DDP: **rank 2 −33.9%, rank 4 −32.0%.   **Best loss: **DDP 1.476 after 101 s, rank 4 1.503 "
+        "after 185 s.",
+        "**Modeled 10 Gbit/s link, **not a measured network. 1 seed.",
+    ], size=15)
+
+    slide = new_slide(
+        "Larger models: the overhead shrinks",
+        "Rank 4's extra time per step falls from +12% (10.8M) to +7.3% (25M) and +3.7% (85M).",
+        "At 16 GPUs the 85M model's gradient all-reduce is 13.3 ms, 2.5% of GPU kernel time in the profiled step, "
+        "so there is little left to save.",
+    )
+    bottom = picture(slide, os.path.join(R, "nanogpt_large", "figures", "large_bars.png"), 1.7, 11.5, 4.0)
+    bullets(slide, 0.6, bottom + 0.1, 12.2, 1.2, [
+        "**85M on 16 GPUs: **rank 2 +2.5%, rank 4 +4.1% per step; all-reduce 13.3 ms = 2.5% of GPU kernel time.",
+        "1 seed; the models overfit Shakespeare; the profile is one step on one rank.",
+    ], size=15)
+
+    slide = new_slide(
+        "ResNet-18 with our trainer",
+        "Same picture on a CNN: inside one node PowerSGD is 15-46% slower per step.",
+        "30 epochs with a cosine schedule, so accuracies are not comparable with Table 3.",
+    )
+    bottom = picture(slide, os.path.join(R, "resnet18_ddp", "figures", "resnet18_bars.png"), 1.7, 11.5, 4.0)
+    bullets(slide, 0.6, bottom + 0.1, 12.2, 1.2, [
+        "**Accuracy: **DDP 92.54%, rank 4 91.88%, rank 2 91.09%, rank 1 87.33%.   **Per step: **+15.0% / +29.5% / "
+        "+46.1% (ranks 1/2/4).   Rank 2 sends 135.8× less.",
+        "1 seed; 30 epochs, not comparable with Table 3.",
+    ], size=15)
+
+    slide = new_slide(
+        "Tensor parallelism: compression does not reach most of the traffic",
+        "Splitting the model 2 or 4 ways moves 28-56× more data than data parallelism.",
+        "Tensor parallelism sends activations, which PowerSGD does not compress; only the gradient part shrinks.",
+    )
+    bottom = picture(slide, os.path.join(R, "nanogpt_tp", "figures", "tp_bars.png"), 1.7, 11.5, 4.0)
+    bullets(slide, 0.6, bottom + 0.1, 12.2, 1.2, [
+        "**tp 2: **1.21 GB of activations + 21.9 MB of gradients per GPU per step, against 43.2 MB for data "
+        "parallelism (28×); tp 4: 56×.",
+        "1 seed; tp 4 uses 12 heads; activation traffic stays on NVLink inside a node.",
+    ], size=15)
+
+    slide = new_slide(
+        "Slower communication: NCCL vs Gloo, 1-16 GPUs",
+        "With NCCL, Rank 2 is slower per batch at every size; with Gloo it is 41-50% faster from 2 GPUs up.",
+        "Same paper code and model, only the communication backend changes. Gloo is a slower software backend on "
+        "the same fast network, not the paper's 10 Gbit/s Ethernet. 10 epochs.",
+    )
+    bottom = picture(slide, os.path.join(R, "scaling_grid", "scaling_grid.png"), 1.6, 11.0, 3.4)
+    table(slide, 0.6, bottom + 0.05, 12.1, [
+        ["Rank 2 vs SGD, ms per batch", "1 GPU", "2", "4", "8", "16"],
+        ["NCCL", "+34%", "+20%", "+19%", "+16%", "+4.5%"],
+        ["Gloo", "+28%", "−41%", "−46%", "−50%", "−48%"],
+    ], col_widths=[3.6, 1.7, 1.7, 1.7, 1.7, 1.7], size=13, row_height=0.36)
+    text_box(slide, 0.6, 6.4, 12.1, 0.4,
+             "10 epochs; 1 seed except Gloo at 8 and 16 GPUs (3 seeds). For NCCL at 16 GPUs, Table 3 (3 seeds, "
+             "300 epochs) gives +13%. Gloo: slower software backend, not a slow link.",
+             size=12, color=GRAY, italic=True)
+
+    slide = new_slide(
+        "Under Gloo, compression pays off in time to accuracy",
+        "Rank 2 reaches 93% in 0.72× SGD's time under Gloo, in all 3 seeds; on NCCL it takes 1.04×.",
+        "Full 300-epoch runs, 16 GPUs, 3 seeds, same as Table 3 except the backend. Both methods reach 93% at epochs "
+        "151-154, right after the learning-rate drop, so the difference is time per epoch.",
+    )
+    bottom = picture(slide, os.path.join(R, "gloo_full", "curves_gloo16_full_cifar.png"), 1.6, 11.0, 3.0)
+    table(slide, 0.6, bottom + 0.05, 12.1, [
+        ["Time to 93%", "SGD", "Rank 2", "Rank 2 / SGD", "ms per batch, SGD → Rank 2"],
+        ["NCCL (Table 3)", "214 s [205, 226]", "222 s [220, 227]", "1.04×", "26.2 → 29.6 (+13%)"],
+        ["Gloo", "329 s [313, 352]", "236 s [214, 278]", "0.72×", "66.5 → 38.2 (−42%)"],
+    ], col_widths=[2.4, 2.4, 2.4, 1.9, 3.0], size=13, row_height=0.38)
+    text_box(slide, 0.6, 6.4, 12.1, 0.4,
+             "3 seeds, mean [min, max]; per seed 0.86, 0.68, 0.62. Final accuracy: Gloo SGD 94.3%, Rank 2 94.2%. "
+             "Gloo is a slower software backend on a fast network, not a slow link.",
+             size=12, color=GRAY, italic=True)
+
+    slide = new_slide(
+        "The LSTM gap: mostly the tokenizer",
+        "With the original spaCy tokenizer, SGD's perplexity is 93.9 instead of 99.6 (paper: 91).",
+        "We had replaced the original spaCy tokenization with whitespace splitting. Restoring it gives the original "
+        "vocabulary of 28,869 tokens and cuts the gap to the paper from 8.6 to 2.9 points.",
+    )
+    table(slide, 0.6, 1.9, 12.1, [
+        ["SGD, 16 GPUs, 90 epochs", "Vocabulary", "Test perplexity", "Seeds"],
+        ["Whitespace tokenizer (Table 3)", "28,913", "99.6 [99.4, 99.9]", "3"],
+        ["Original spaCy tokenizer", "28,869", "93.9", "1"],
+        ["Paper", "-", "91", "-"],
+    ], col_widths=[4.6, 2.3, 3.2, 2.0], size=17, row_height=0.55)
+    bullets(slide, 0.6, 4.4, 12.0, 2.2, [
+        "**The gap to the paper falls from 8.6 to 2.9 points, **about two thirds; the remaining 2.9 are unexplained.",
+        "**1 seed, SGD only. **The other methods were not rerun with spaCy.",
+    ], size=17)
+
+    slide = new_slide(
+        "Summary",
+        notes="This is the README's Takeaway paragraph, verbatim.",
+    )
+    bullets(slide, 0.6, 1.2, 12.1, 4.8, [
+        "**PowerSGD cuts gradient traffic by 59-310× **in every data-parallel setting we ran.",
+        "**On Perlmutter's fast network (NCCL), **communication is a small share of each step, so PowerSGD is slower "
+        "per step and no faster to accuracy: on CIFAR-10 with 16 GPUs, Rank 2 reaches 93% in 1.04× SGD's time.",
+        "**When communication is slow, compression pays off: **with the slower Gloo backend on the same 16 GPUs, "
+        "Rank 2 takes 42% less time per batch and reaches 93% in 0.72× SGD's time, in all 3 seeds.",
+        "**For NanoGPT on a modeled 10 Gbit/s link, **PowerSGD's steps are faster but DDP still reaches its best "
+        "loss sooner, because this small model needs more PowerSGD steps.",
+        "**Gloo on Perlmutter is a slower software backend, not a slow network; **a real slow network and larger "
+        "models remain the outlook.",
+    ], size=18)
+    text_box(slide, 0.6, 6.4, 12.1, 0.5,
+             "Not run: real fp8 (A100 has none), the spaCy LSTM for methods other than SGD, a real slow network.",
+             size=14, color=GRAY, italic=True)
+
+    slide = new_slide(
+        "Compute used",
+        "About 24 node-hours of elapsed time for everything in the repository.",
+        "Elapsed time from Slurm accounting, not charged hours. NERSC charges per node with its own factors.",
+    )
+    table(slide, 0.6, 1.9, 12.1, [
+        ["Batch", "Jobs", "Elapsed"],
+        ["Table 3 reproduction", "24", "36.9 GPU-hours (about 9.2 node-hours)"],
+        ["First NanoGPT round", "5", "7.2 GPU-hours (about 1.8 node-hours)"],
+        ["Gloo, 10 epochs", "5", "0.21 node-hours"],
+        ["Nov 25-26 batch (seeds, precision, slow link, larger models, ResNet-18, tensor parallelism)", "13",
+         "about 7.7 node-hours"],
+        ["Nov 30 batch (scaling grid, Gloo 300 epochs, spaCy LSTM)", "31", "5.27 node-hours"],
+    ], col_widths=[7.6, 1.2, 3.3], size=15, row_height=0.55)
+    text_box(slide, 0.6, 5.6, 12.1, 0.5, "Elapsed, not charged. Source: results/EXPERIMENTS.md, “Compute used”.",
+             size=13, color=GRAY, italic=True)
 
 # 15. Appendix
 slide = new_slide(

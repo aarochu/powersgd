@@ -1,0 +1,35 @@
+# GPU usage per job step from Slurm accounting (TRESUsageInAve). gpuutil = average % of time a GPU kernel ran;
+# gpumem = average GPU memory used. The .batch step is the launcher and reports 0. Jobs started by
+# perlmutter/run.sbatch with GPU_MONITOR=1 have the monitor as step .0 and training as step .1.
+# Coarse sampling makes this unreliable for jobs of a minute or two; prefer the nvidia-smi CSVs when present.
+# Rows below: jobs in this folder only (split from the bundle's combined file).
+62320971|gloo16_full_cifar_sgd_w16_gloo_s1|
+62320971.batch|batch|cpu=00:00:01,energy=479772,fs/disk=4351494,gres/gpumem=0,gres/gpuutil=0,mem=45968K,pages=12,vmem=0
+62320971.extern|extern|energy=466490
+62320971.0|bash|cpu=00:00:00,energy=446304,fs/disk=346676,gres/gpumem=0,gres/gpuutil=0,mem=19269K,pages=1,vmem=0
+62320971.1|python|cpu=00:14:17,energy=111586,fs/disk=1373007172,gres/gpumem=2468M,gres/gpuutil=25,mem=1972652K,pages=490,vmem=0
+62320972|gloo16_full_cifar_sgd_w16_gloo_s2|
+62320972.batch|batch|cpu=00:00:01,energy=439408,fs/disk=4351494,gres/gpumem=0,gres/gpuutil=0,mem=50272K,pages=13,vmem=0
+62320972.extern|extern|energy=475615
+62320972.0|python|cpu=00:14:26,energy=119239,fs/disk=1376429817,gres/gpumem=2468M,gres/gpuutil=24,mem=1972231.50K,pages=486,vmem=0
+62320972.1|bash|cpu=00:00:00,energy=476947,fs/disk=346679,gres/gpumem=0,gres/gpuutil=0,mem=19356K,pages=1,vmem=0
+62320973|gloo16_full_cifar_sgd_w16_gloo_s3|
+62320973.batch|batch|cpu=00:00:01,energy=519148,fs/disk=4351577,gres/gpumem=0,gres/gpuutil=0,mem=46216K,pages=12,vmem=0
+62320973.extern|extern|energy=525477
+62320973.0|bash|cpu=00:00:00,energy=526701,fs/disk=346680,gres/gpumem=0,gres/gpuutil=0,mem=19155K,pages=1,vmem=0
+62320973.1|python|cpu=00:14:36,energy=131678,fs/disk=1378749038,gres/gpumem=2468M,gres/gpuutil=25,mem=2018813184,pages=455,vmem=0
+62320974|gloo16_full_cifar_rank-2_w16_gloo_s1|
+62320974.batch|batch|cpu=00:00:01,energy=422284,fs/disk=4351548,gres/gpumem=0,gres/gpuutil=0,mem=46368K,pages=14,vmem=0
+62320974.extern|extern|energy=400437
+62320974.0|bash|cpu=00:00:00,energy=401758,fs/disk=346686,gres/gpumem=0,gres/gpuutil=0,mem=18853K,pages=1,vmem=0
+62320974.1|python|cpu=00:11:04,energy=100453,fs/disk=1241674274,gres/gpumem=2468M,gres/gpuutil=34,mem=1971636K,pages=459,vmem=0
+62320975|gloo16_full_cifar_rank-2_w16_gloo_s2|
+62320975.batch|batch|cpu=00:00:01,energy=355923,fs/disk=4351327,gres/gpumem=0,gres/gpuutil=0,mem=48280K,pages=13,vmem=0
+62320975.extern|extern|energy=346916
+62320975.0|bash|cpu=00:00:00,energy=347262,fs/disk=346686,gres/gpumem=0,gres/gpuutil=0,mem=18809K,pages=1,vmem=0
+62320975.1|python|cpu=00:11:19,energy=86832,fs/disk=1246746437,gres/gpumem=2468M,gres/gpuutil=35,mem=1973861.50K,pages=621,vmem=0
+62320976|gloo16_full_cifar_rank-2_w16_gloo_s3|
+62320976.batch|batch|cpu=00:00:01,energy=335147,fs/disk=4351328,gres/gpumem=0,gres/gpuutil=0,mem=43372K,pages=13,vmem=0
+62320976.extern|extern|energy=342185
+62320976.0|bash|cpu=00:00:00,energy=343061,fs/disk=346692,gres/gpumem=0,gres/gpuutil=0,mem=19263K,pages=1,vmem=0
+62320976.1|python|cpu=00:11:15,energy=85765,fs/disk=1245218656,gres/gpumem=2468M,gres/gpuutil=35,mem=2019675392,pages=486,vmem=0

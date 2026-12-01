@@ -1,0 +1,980 @@
+{"name": "effective_lr", "time": 1796091475.5136564, "epoch": 0.0, "value": 0.0014435857279071012, "weight": "rnn.weight_hh_l0"}
+{"name": "grad_norm", "time": 1796091475.5150087, "epoch": 0.0, "value": 0.002915135817602277, "weight": "rnn.weight_hh_l0"}
+{"name": "timer", "time": 1796091475.8882668, "epoch": 1.0, "value": 0.0077822208404541016, "event": "batch.forward"}
+{"name": "timer", "time": 1796091475.9034824, "epoch": 1.0, "value": 0.015140533447265625, "event": "batch.backward"}
+{"name": "timer", "time": 1796091475.9041462, "epoch": 1.0, "value": 0.0006186962127685547, "event": "batch.evaluate"}
+{"name": "timer", "time": 1796091475.9053345, "epoch": -1.0, "value": 0.00023889541625976562, "event": "reduce.mean.pack"}
+{"name": "timer", "time": 1796091475.909682, "epoch": -1.0, "value": 0.004301548004150391, "event": "reduce.mean.allreduce"}
+{"name": "timer", "time": 1796091475.9099827, "epoch": 0.014285714285714285, "value": 0.005012989044189453, "event": "batch.reduce"}
+{"name": "timer", "time": 1796091475.911812, "epoch": 0.014285714285714285, "value": 0.03139448165893555, "event": "batch"}
+{"name": "timer", "time": 1796091475.9187152, "epoch": 1.0, "value": 0.0067157745361328125, "event": "batch.forward"}
+{"name": "timer", "time": 1796091475.9348907, "epoch": -1.0, "value": 0.00022530555725097656, "event": "reduce.mean.pack"}
+{"name": "timer", "time": 1796091475.9386733, "epoch": -1.0, "value": 0.0037386417388916016, "event": "reduce.mean.allreduce"}
+{"name": "timer", "time": 1796091475.938976, "epoch": 0.02857142857142857, "value": 0.004434823989868164, "event": "batch.reduce"}
+{"name": "timer", "time": 1796091475.9408014, "epoch": 0.02857142857142857, "value": 0.02884817123413086, "event": "batch"}
+{"name": "timer", "time": 1796091475.9621832, "epoch": 1.0, "value": 0.014532089233398438, "event": "batch.backward"}
+{"name": "timer", "time": 1796091475.9677064, "epoch": 0.04285714285714286, "value": 0.004173994064331055, "event": "batch.reduce"}
+{"name": "timer", "time": 1796091475.9966352, "epoch": -1.0, "value": 0.0035257339477539062, "event": "reduce.mean.allreduce"}
+{"name": "timer", "time": 1796091476.0055861, "epoch": 1.0, "value": 0.006698131561279297, "event": "batch.forward"}
+{"name": "timer", "time": 1796091476.099103, "epoch": 1.0, "value": 0.006703376770019531, "event": "batch.forward"}
+{"name": "timer", "time": 1796091476.1137092, "epoch": 1.0, "value": 0.014554262161254883, "event": "batch.backward"}
+{"name": "timer", "time": 1796091476.1143775, "epoch": 1.0, "value": 0.0006206035614013672, "event": "batch.evaluate"}
+{"name": "timer", "time": 1796091476.1428556, "epoch": 1.0, "value": 0.014763355255126953, "event": "batch.backward"}
+{"name": "timer", "time": 1796091476.143527, "epoch": 1.0, "value": 0.0006201267242431641, "event": "batch.evaluate"}
+{"name": "timer", "time": 1796091476.1734354, "epoch": -1.0, "value": 0.00023031234741210938, "event": "reduce.mean.pack"}
+{"name": "timer", "time": 1796091476.2004797, "epoch": 1.0, "value": 0.014540433883666992, "event": "batch.backward"}
+{"name": "timer", "time": 1796091476.4011686, "epoch": 1.0, "value": 0.014470100402832031, "event": "batch.backward"}
+{"name": "effective_lr", "time": 1796091476.4024105, "epoch": 0.17142857142857143, "value": 0.002185961855142175, "weight": "rnn.weight_hh_l0"}
+{"name": "grad_norm", "time": 1796091476.402539, "epoch": 0.17142857142857143, "value": 0.0010113556636497378, "weight": "rnn.weight_hh_l0"}
+{"name": "timer", "time": 1796091476.52421, "epoch": 0.22857142857142856, "value": 0.029310226440429688, "event": "batch"}
+{"name": "timer", "time": 1796091476.5595202, "epoch": 1.0, "value": 0.006659269332885742, "event": "batch.forward"}
+{"name": "timer", "time": 1796091476.6032493, "epoch": 1.0, "value": 0.014795541763305664, "event": "batch.backward"}
+{"name": "timer", "time": 1796091476.696931, "epoch": 0.3142857142857143, "value": 0.02936530113220215, "event": "batch"}
+{"name": "timer", "time": 1796091476.7190888, "epoch": 1.0, "value": 0.0006160736083984375, "event": "batch.evaluate"}
+{"name": "timer", "time": 1796091476.7837942, "epoch": 0.35714285714285715, "value": 0.028757333755493164, "event": "batch"}
+{"name": "timer", "time": 1796091476.819929, "epoch": 1.0, "value": 0.006622314453125, "event": "batch.forward"}
+{"name": "timer", "time": 1796091476.8658016, "epoch": -1.0, "value": 0.00023031234741210938, "event": "reduce.mean.pack"}
+{"name": "timer", "time": 1796091477.3768978, "epoch": 0.5428571428571428, "value": 0.0040740966796875, "event": "batch.reduce"}
+{"name": "timer", "time": 1796091477.77627, "epoch": -1.0, "value": 0.00023031234741210938, "event": "reduce.mean.pack"}
+{"name": "effective_lr", "time": 1796091477.9777226, "epoch": 0.8428571428571429, "value": 3.149026395558252, "weight": "rnn.bias_hh_l0"}
+{"name": "grad_norm", "time": 1796091477.977827, "epoch": 0.8428571428571429, "value": 0.002465412486344576, "weight": "rnn.bias_hh_l0"}
+{"name": "timer", "time": 1796091478.266618, "epoch": 0.9571428571428572, "value": 0.0290377140045166, "event": "batch"}
+{"name": "cross_entropy", "time": 1796091478.3870432, "value": 8.2696533203125, "epoch": 1.0, "bits": 64846474560, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091478.3871083, "value": 8.2696533203125, "epoch": 1.0, "bits": 64846474560, "split": "train"}
+{"name": "perplexity", "time": 1796091478.38715, "value": 6018.88037109375, "epoch": 1.0, "bits": 64846474560, "split": "train"}
+{"name": "last_perplexity", "time": 1796091478.3871846, "value": 6018.88037109375, "epoch": 1.0, "bits": 64846474560, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091478.4347634, "value": 7.3369832038879395, "epoch": 1.0, "bits": 64846474560, "split": "test"}
+{"name": "last_perplexity", "time": 1796091478.4348216, "value": 1545.2955322265625, "epoch": 1.0, "bits": 64846474560, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091478.484379, "value": 7.35410213470459, "epoch": 1.0, "bits": 64846474560, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091478.484431, "value": 1572.05029296875, "epoch": 1.0, "bits": 64846474560, "split": "test"}
+{"name": "timer", "time": 1796091478.4934351, "epoch": 2.0, "value": 0.00677943229675293, "event": "batch.forward"}
+{"name": "timer", "time": 1796091478.5965466, "epoch": -1.0, "value": 0.0002243518829345703, "event": "reduce.mean.pack"}
+{"name": "timer", "time": 1796091479.4101255, "epoch": -1.0, "value": 0.004125833511352539, "event": "reduce.mean.allreduce"}
+{"name": "timer", "time": 1796091479.4478283, "epoch": 2.0, "value": 0.006710052490234375, "event": "batch.forward"}
+{"name": "timer", "time": 1796091480.1208625, "epoch": 2.0, "value": 0.0006134510040283203, "event": "batch.evaluate"}
+{"name": "timer", "time": 1796091480.4458928, "epoch": 1.9285714285714286, "value": 0.029041051864624023, "event": "batch"}
+{"name": "timer", "time": 1796091480.5320463, "epoch": 1.9714285714285715, "value": 0.028537273406982422, "event": "batch"}
+{"name": "cross_entropy", "time": 1796091480.5458686, "value": 7.660981178283691, "epoch": 2.0, "bits": 129692949120, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091480.5459335, "value": 7.660981178283691, "epoch": 2.0, "bits": 129692949120, "split": "train"}
+{"name": "perplexity", "time": 1796091480.5459735, "value": 2177.71435546875, "epoch": 2.0, "bits": 129692949120, "split": "train"}
+{"name": "last_perplexity", "time": 1796091480.5460074, "value": 2177.71435546875, "epoch": 2.0, "bits": 129692949120, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091480.5954661, "value": 7.408542156219482, "epoch": 2.0, "bits": 129692949120, "split": "test"}
+{"name": "last_perplexity", "time": 1796091480.595519, "value": 1661.4249267578125, "epoch": 2.0, "bits": 129692949120, "split": "test"}
+{"name": "timer", "time": 1796091480.5955727, "epoch": 1.0, "value": 0.049509286880493164, "event": "test.last"}
+{"name": "runavg_cross_entropy", "time": 1796091480.6448848, "value": 7.420082092285156, "epoch": 2.0, "bits": 129692949120, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091480.6449373, "value": 1680.71826171875, "epoch": 2.0, "bits": 129692949120, "split": "test"}
+{"name": "timer", "time": 1796091480.645036, "epoch": 1.0, "value": 0.04942512512207031, "event": "test.runavg"}
+{"name": "timer", "time": 1796091480.7841802, "epoch": 3.0, "value": 0.014534473419189453, "event": "batch.backward"}
+{"name": "effective_lr", "time": 1796091481.2977936, "epoch": 2.2857142857142856, "value": 1.231634882533725, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091481.2979093, "epoch": 2.2857142857142856, "value": 0.010583649389445782, "weight": "rnn.bias_ih_l0"}
+{"name": "effective_lr", "time": 1796091481.667229, "epoch": 2.442857142857143, "value": 0.009171327873585926, "weight": "rnn.weight_hh_l2"}
+{"name": "grad_norm", "time": 1796091481.667344, "epoch": 2.442857142857143, "value": 0.053663913160562515, "weight": "rnn.weight_hh_l2"}
+{"name": "timer", "time": 1796091481.7295678, "epoch": -1.0, "value": 0.004029750823974609, "event": "reduce.mean.allreduce"}
+{"name": "timer", "time": 1796091482.0483785, "epoch": 2.6285714285714286, "value": 0.004175424575805664, "event": "batch.reduce"}
+{"name": "timer", "time": 1796091482.166734, "epoch": 2.685714285714286, "value": 0.0063402652740478516, "event": "batch.reduce"}
+{"name": "cross_entropy", "time": 1796091482.8607771, "value": 7.477193832397461, "epoch": 3.0, "bits": 194539423680, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091482.8608394, "value": 7.477193832397461, "epoch": 3.0, "bits": 194539423680, "split": "train"}
+{"name": "perplexity", "time": 1796091482.8608794, "value": 1840.721435546875, "epoch": 3.0, "bits": 194539423680, "split": "train"}
+{"name": "last_perplexity", "time": 1796091482.860913, "value": 1840.721435546875, "epoch": 3.0, "bits": 194539423680, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091482.90834, "value": 7.064550399780273, "epoch": 3.0, "bits": 194539423680, "split": "test"}
+{"name": "last_perplexity", "time": 1796091482.908392, "value": 1179.307861328125, "epoch": 3.0, "bits": 194539423680, "split": "test"}
+{"name": "timer", "time": 1796091482.9084451, "epoch": 2.0, "value": 0.04747724533081055, "event": "test.last"}
+{"name": "runavg_cross_entropy", "time": 1796091482.9581342, "value": 7.075630187988281, "epoch": 3.0, "bits": 194539423680, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091482.9581916, "value": 1192.3037109375, "epoch": 3.0, "bits": 194539423680, "split": "test"}
+{"name": "timer", "time": 1796091482.958251, "epoch": 2.0, "value": 0.049768686294555664, "event": "test.runavg"}
+{"name": "effective_lr", "time": 1796091483.531292, "epoch": 3.2714285714285714, "value": 0.014138822246615022, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091483.5314174, "epoch": 3.2714285714285714, "value": 0.05813208967447281, "weight": "rnn.weight_ih_l2"}
+{"name": "effective_lr", "time": 1796091483.7042058, "epoch": 3.357142857142857, "value": 0.18647158148092385, "weight": "rnn.bias_ih_l2"}
+{"name": "grad_norm", "time": 1796091483.7043104, "epoch": 3.357142857142857, "value": 0.0179351344704628, "weight": "rnn.bias_ih_l2"}
+{"name": "timer", "time": 1796091483.7333415, "epoch": -1.0, "value": 0.00022673606872558594, "event": "reduce.mean.pack"}
+{"name": "timer", "time": 1796091483.9127314, "epoch": 3.4571428571428573, "value": 0.003921985626220703, "event": "batch.reduce"}
+{"name": "timer", "time": 1796091484.311715, "epoch": 4.0, "value": 0.01480865478515625, "event": "batch.backward"}
+{"name": "timer", "time": 1796091484.8181865, "epoch": 4.0, "value": 0.0066678524017333984, "event": "batch.forward"}
+{"name": "cross_entropy", "time": 1796091484.9700828, "value": 7.249170780181885, "epoch": 4.0, "bits": 259385898240, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091484.970142, "value": 7.249170780181885, "epoch": 4.0, "bits": 259385898240, "split": "train"}
+{"name": "perplexity", "time": 1796091484.9701807, "value": 1471.193359375, "epoch": 4.0, "bits": 259385898240, "split": "train"}
+{"name": "last_perplexity", "time": 1796091484.9702146, "value": 1471.193359375, "epoch": 4.0, "bits": 259385898240, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091485.0177252, "value": 6.761751651763916, "epoch": 4.0, "bits": 259385898240, "split": "test"}
+{"name": "last_perplexity", "time": 1796091485.0177822, "value": 872.76416015625, "epoch": 4.0, "bits": 259385898240, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091485.0810902, "value": 6.770674228668213, "epoch": 4.0, "bits": 259385898240, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091485.0811415, "value": 880.5250244140625, "epoch": 4.0, "bits": 259385898240, "split": "test"}
+{"name": "timer", "time": 1796091485.0811937, "epoch": 3.0, "value": 0.06332826614379883, "event": "test.runavg"}
+{"name": "timer", "time": 1796091485.2060003, "epoch": 5.0, "value": 0.0066375732421875, "event": "batch.forward"}
+{"name": "cross_entropy", "time": 1796091487.0924096, "value": 7.089954853057861, "epoch": 5.0, "bits": 324232372800, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091487.0925255, "value": 7.089954853057861, "epoch": 5.0, "bits": 324232372800, "split": "train"}
+{"name": "perplexity", "time": 1796091487.092562, "value": 1250.4779052734375, "epoch": 5.0, "bits": 324232372800, "split": "train"}
+{"name": "last_perplexity", "time": 1796091487.0925922, "value": 1250.4779052734375, "epoch": 5.0, "bits": 324232372800, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091487.1399474, "value": 6.581366539001465, "epoch": 5.0, "bits": 324232372800, "split": "test"}
+{"name": "last_perplexity", "time": 1796091487.140003, "value": 728.8204956054688, "epoch": 5.0, "bits": 324232372800, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091487.1893353, "value": 6.591647148132324, "epoch": 5.0, "bits": 324232372800, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091487.1893868, "value": 736.3370971679688, "epoch": 5.0, "bits": 324232372800, "split": "test"}
+{"name": "timer", "time": 1796091487.969647, "epoch": -1.0, "value": 0.0034818649291992188, "event": "reduce.mean.allreduce"}
+{"name": "cross_entropy", "time": 1796091489.2009523, "value": 6.818018436431885, "epoch": 6.0, "bits": 389078847360, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091489.2010157, "value": 6.818018436431885, "epoch": 6.0, "bits": 389078847360, "split": "train"}
+{"name": "perplexity", "time": 1796091489.2010622, "value": 936.8524780273438, "epoch": 6.0, "bits": 389078847360, "split": "train"}
+{"name": "last_perplexity", "time": 1796091489.2010987, "value": 936.8524780273438, "epoch": 6.0, "bits": 389078847360, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091489.2485185, "value": 6.355823993682861, "epoch": 6.0, "bits": 389078847360, "split": "test"}
+{"name": "last_perplexity", "time": 1796091489.24857, "value": 582.2002563476562, "epoch": 6.0, "bits": 389078847360, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091489.2979114, "value": 6.376297950744629, "epoch": 6.0, "bits": 389078847360, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091489.2979634, "value": 594.2520751953125, "epoch": 6.0, "bits": 389078847360, "split": "test"}
+{"name": "timer", "time": 1796091489.959221, "epoch": -1.0, "value": 0.00022459030151367188, "event": "reduce.mean.pack"}
+{"name": "effective_lr", "time": 1796091490.7382298, "epoch": 6.7, "value": 0.9035029867987459, "weight": "rnn.bias_ih_l1"}
+{"name": "grad_norm", "time": 1796091490.738347, "epoch": 6.7, "value": 0.016083035618066788, "weight": "rnn.bias_ih_l1"}
+{"name": "cross_entropy", "time": 1796091491.3069327, "value": 6.575944900512695, "epoch": 7.0, "bits": 453925321920, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091491.3069932, "value": 6.575944900512695, "epoch": 7.0, "bits": 453925321920, "split": "train"}
+{"name": "perplexity", "time": 1796091491.3070292, "value": 730.4557495117188, "epoch": 7.0, "bits": 453925321920, "split": "train"}
+{"name": "last_perplexity", "time": 1796091491.3070607, "value": 730.4557495117188, "epoch": 7.0, "bits": 453925321920, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091491.3544858, "value": 6.49363899230957, "epoch": 7.0, "bits": 453925321920, "split": "test"}
+{"name": "last_perplexity", "time": 1796091491.354579, "value": 668.7841796875, "epoch": 7.0, "bits": 453925321920, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091491.4037774, "value": 6.520080089569092, "epoch": 7.0, "bits": 453925321920, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091491.403829, "value": 686.5568237304688, "epoch": 7.0, "bits": 453925321920, "split": "test"}
+{"name": "effective_lr", "time": 1796091492.469342, "epoch": 7.514285714285714, "value": 0.013038967084035099, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091492.4694822, "epoch": 7.514285714285714, "value": 0.055125679820775986, "weight": "rnn.weight_ih_l2"}
+{"name": "timer", "time": 1796091492.5041683, "epoch": 7.5285714285714285, "value": 0.028588294982910156, "event": "batch"}
+{"name": "timer", "time": 1796091492.9073007, "epoch": 7.728571428571429, "value": 0.0038459300994873047, "event": "batch.reduce"}
+{"name": "cross_entropy", "time": 1796091493.414233, "value": 6.387403964996338, "epoch": 8.0, "bits": 518771796480, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091493.414296, "value": 6.387403964996338, "epoch": 8.0, "bits": 518771796480, "split": "train"}
+{"name": "perplexity", "time": 1796091493.4143355, "value": 602.0029296875, "epoch": 8.0, "bits": 518771796480, "split": "train"}
+{"name": "last_perplexity", "time": 1796091493.4143698, "value": 602.0029296875, "epoch": 8.0, "bits": 518771796480, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091493.4617794, "value": 6.042298316955566, "epoch": 8.0, "bits": 518771796480, "split": "test"}
+{"name": "last_perplexity", "time": 1796091493.4618306, "value": 425.3226013183594, "epoch": 8.0, "bits": 518771796480, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091493.5110612, "value": 6.079613208770752, "epoch": 8.0, "bits": 518771796480, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091493.5111127, "value": 441.5447998046875, "epoch": 8.0, "bits": 518771796480, "split": "test"}
+{"name": "timer", "time": 1796091493.5111654, "epoch": 7.0, "value": 0.04925966262817383, "event": "test.runavg"}
+{"name": "effective_lr", "time": 1796091493.6209264, "epoch": 8.042857142857143, "value": 0.005794097153958437, "weight": "decoder.bias"}
+{"name": "grad_norm", "time": 1796091493.6210282, "epoch": 8.042857142857143, "value": 0.10229877382516861, "weight": "decoder.bias"}
+{"name": "cross_entropy", "time": 1796091495.518197, "value": 6.201840400695801, "epoch": 9.0, "bits": 583618271040, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091495.5182636, "value": 6.201840400695801, "epoch": 9.0, "bits": 583618271040, "split": "train"}
+{"name": "perplexity", "time": 1796091495.5183024, "value": 499.00439453125, "epoch": 9.0, "bits": 583618271040, "split": "train"}
+{"name": "last_perplexity", "time": 1796091495.518336, "value": 499.00439453125, "epoch": 9.0, "bits": 583618271040, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091495.565806, "value": 6.061405181884766, "epoch": 9.0, "bits": 583618271040, "split": "test"}
+{"name": "last_perplexity", "time": 1796091495.5658572, "value": 433.5954284667969, "epoch": 9.0, "bits": 583618271040, "split": "test"}
+{"name": "timer", "time": 1796091495.5659108, "epoch": 8.0, "value": 0.04752039909362793, "event": "test.last"}
+{"name": "runavg_cross_entropy", "time": 1796091495.6150482, "value": 6.111913204193115, "epoch": 9.0, "bits": 583618271040, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091495.6150994, "value": 455.9490966796875, "epoch": 9.0, "bits": 583618271040, "split": "test"}
+{"name": "timer", "time": 1796091496.4821966, "epoch": 9.414285714285715, "value": 0.003983259201049805, "event": "batch.reduce"}
+{"name": "effective_lr", "time": 1796091497.0564795, "epoch": 9.7, "value": 0.010074073535491177, "weight": "rnn.weight_ih_l0"}
+{"name": "grad_norm", "time": 1796091497.0565958, "epoch": 9.7, "value": 0.023406142368912697, "weight": "rnn.weight_ih_l0"}
+{"name": "cross_entropy", "time": 1796091497.6236153, "value": 6.201794624328613, "epoch": 10.0, "bits": 648464745600, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091497.623671, "value": 6.201794624328613, "epoch": 10.0, "bits": 648464745600, "split": "train"}
+{"name": "perplexity", "time": 1796091497.6237068, "value": 512.4112548828125, "epoch": 10.0, "bits": 648464745600, "split": "train"}
+{"name": "last_perplexity", "time": 1796091497.6237378, "value": 512.4112548828125, "epoch": 10.0, "bits": 648464745600, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091497.6711764, "value": 5.849747657775879, "epoch": 10.0, "bits": 648464745600, "split": "test"}
+{"name": "last_perplexity", "time": 1796091497.6712284, "value": 351.03399658203125, "epoch": 10.0, "bits": 648464745600, "split": "test"}
+{"name": "timer", "time": 1796091497.6712818, "epoch": 9.0, "value": 0.047493934631347656, "event": "test.last"}
+{"name": "runavg_cross_entropy", "time": 1796091497.720466, "value": 5.9098920822143555, "epoch": 10.0, "bits": 648464745600, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091497.7205188, "value": 372.7802734375, "epoch": 10.0, "bits": 648464745600, "split": "test"}
+{"name": "effective_lr", "time": 1796091497.8606114, "epoch": 10.057142857142857, "value": 0.011022449313020826, "weight": "rnn.weight_hh_l2"}
+{"name": "grad_norm", "time": 1796091497.8607218, "epoch": 10.057142857142857, "value": 0.02823786437511444, "weight": "rnn.weight_hh_l2"}
+{"name": "cross_entropy", "time": 1796091499.726036, "value": 5.982279300689697, "epoch": 11.0, "bits": 713311220160, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091499.726105, "value": 5.982279300689697, "epoch": 11.0, "bits": 713311220160, "split": "train"}
+{"name": "perplexity", "time": 1796091499.7261446, "value": 400.1019592285156, "epoch": 11.0, "bits": 713311220160, "split": "train"}
+{"name": "last_perplexity", "time": 1796091499.7261791, "value": 400.1019592285156, "epoch": 11.0, "bits": 713311220160, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091499.7736337, "value": 5.898011684417725, "epoch": 11.0, "bits": 713311220160, "split": "test"}
+{"name": "last_perplexity", "time": 1796091499.7736855, "value": 368.5238037109375, "epoch": 11.0, "bits": 713311220160, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091499.8230531, "value": 5.9704437255859375, "epoch": 11.0, "bits": 713311220160, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091499.8231046, "value": 396.2906494140625, "epoch": 11.0, "bits": 713311220160, "split": "test"}
+{"name": "timer", "time": 1796091501.2929442, "epoch": 11.714285714285714, "value": 0.003783702850341797, "event": "batch.reduce"}
+{"name": "cross_entropy", "time": 1796091501.8273277, "value": 5.884920597076416, "epoch": 12.0, "bits": 778157694720, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091501.827392, "value": 5.884920597076416, "epoch": 12.0, "bits": 778157694720, "split": "train"}
+{"name": "perplexity", "time": 1796091501.8274312, "value": 362.6806335449219, "epoch": 12.0, "bits": 778157694720, "split": "train"}
+{"name": "last_perplexity", "time": 1796091501.827465, "value": 362.6806335449219, "epoch": 12.0, "bits": 778157694720, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091501.8748572, "value": 5.654646873474121, "epoch": 12.0, "bits": 778157694720, "split": "test"}
+{"name": "last_perplexity", "time": 1796091501.874908, "value": 288.57000732421875, "epoch": 12.0, "bits": 778157694720, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091501.9241843, "value": 5.733161926269531, "epoch": 12.0, "bits": 778157694720, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091501.9242368, "value": 312.1752014160156, "epoch": 12.0, "bits": 778157694720, "split": "test"}
+{"name": "timer", "time": 1796091501.9756322, "epoch": 13.0, "value": 0.014463663101196289, "event": "batch.backward"}
+{"name": "effective_lr", "time": 1796091502.6149535, "epoch": 12.32857142857143, "value": 0.7670700849909134, "weight": "rnn.bias_hh_l0"}
+{"name": "grad_norm", "time": 1796091502.6151056, "epoch": 12.32857142857143, "value": 0.009432191029191017, "weight": "rnn.bias_hh_l0"}
+{"name": "effective_lr", "time": 1796091502.615235, "epoch": 12.32857142857143, "value": 0.010367664292455772, "weight": "rnn.weight_hh_l2"}
+{"name": "grad_norm", "time": 1796091502.6153426, "epoch": 12.32857142857143, "value": 0.032987844198942184, "weight": "rnn.weight_hh_l2"}
+{"name": "cross_entropy", "time": 1796091503.9323528, "value": 5.792257308959961, "epoch": 13.0, "bits": 843004169280, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091503.9324133, "value": 5.792257308959961, "epoch": 13.0, "bits": 843004169280, "split": "train"}
+{"name": "perplexity", "time": 1796091503.932449, "value": 330.7401123046875, "epoch": 13.0, "bits": 843004169280, "split": "train"}
+{"name": "last_perplexity", "time": 1796091503.9324799, "value": 330.7401123046875, "epoch": 13.0, "bits": 843004169280, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091503.9799533, "value": 5.737554550170898, "epoch": 13.0, "bits": 843004169280, "split": "test"}
+{"name": "last_perplexity", "time": 1796091503.9800048, "value": 313.75286865234375, "epoch": 13.0, "bits": 843004169280, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091504.029681, "value": 5.823434829711914, "epoch": 13.0, "bits": 843004169280, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091504.0297382, "value": 341.87640380859375, "epoch": 13.0, "bits": 843004169280, "split": "test"}
+{"name": "effective_lr", "time": 1796091504.2563674, "epoch": 13.1, "value": 0.7033078030356811, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091504.2565074, "epoch": 13.1, "value": 0.011832601390779018, "weight": "rnn.bias_ih_l0"}
+{"name": "effective_lr", "time": 1796091505.0925183, "epoch": 13.514285714285714, "value": 0.33430227392398376, "weight": "rnn.bias_ih_l1"}
+{"name": "grad_norm", "time": 1796091505.0926354, "epoch": 13.514285714285714, "value": 0.008155331015586853, "weight": "rnn.bias_ih_l1"}
+{"name": "cross_entropy", "time": 1796091506.0356524, "value": 5.717827320098877, "epoch": 14.0, "bits": 907850643840, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091506.0357196, "value": 5.717827320098877, "epoch": 14.0, "bits": 907850643840, "split": "train"}
+{"name": "perplexity", "time": 1796091506.0357594, "value": 307.1207580566406, "epoch": 14.0, "bits": 907850643840, "split": "train"}
+{"name": "last_perplexity", "time": 1796091506.0357952, "value": 307.1207580566406, "epoch": 14.0, "bits": 907850643840, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091506.0832005, "value": 5.578126907348633, "epoch": 14.0, "bits": 907850643840, "split": "test"}
+{"name": "last_perplexity", "time": 1796091506.083254, "value": 267.34478759765625, "epoch": 14.0, "bits": 907850643840, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091506.1325142, "value": 5.67717170715332, "epoch": 14.0, "bits": 907850643840, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091506.1326065, "value": 295.12713623046875, "epoch": 14.0, "bits": 907850643840, "split": "test"}
+{"name": "effective_lr", "time": 1796091507.510945, "epoch": 14.67142857142857, "value": 0.011208778730504274, "weight": "rnn.weight_hh_l1"}
+{"name": "grad_norm", "time": 1796091507.5110757, "epoch": 14.67142857142857, "value": 0.050412844866514206, "weight": "rnn.weight_hh_l1"}
+{"name": "cross_entropy", "time": 1796091508.1390517, "value": 5.657189846038818, "epoch": 15.0, "bits": 972697118400, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091508.1391098, "value": 5.657189846038818, "epoch": 15.0, "bits": 972697118400, "split": "train"}
+{"name": "perplexity", "time": 1796091508.1391463, "value": 289.3555908203125, "epoch": 15.0, "bits": 972697118400, "split": "train"}
+{"name": "last_perplexity", "time": 1796091508.1391776, "value": 289.3555908203125, "epoch": 15.0, "bits": 972697118400, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091508.1866462, "value": 5.6953535079956055, "epoch": 15.0, "bits": 972697118400, "split": "test"}
+{"name": "last_perplexity", "time": 1796091508.1867476, "value": 300.7825927734375, "epoch": 15.0, "bits": 972697118400, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091508.236017, "value": 5.787274360656738, "epoch": 15.0, "bits": 972697118400, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091508.2360692, "value": 329.6687927246094, "epoch": 15.0, "bits": 972697118400, "split": "test"}
+{"name": "cross_entropy", "time": 1796091510.243819, "value": 5.56217098236084, "epoch": 16.0, "bits": 1037543592960, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091510.2438893, "value": 5.56217098236084, "epoch": 16.0, "bits": 1037543592960, "split": "train"}
+{"name": "perplexity", "time": 1796091510.243929, "value": 262.6778869628906, "epoch": 16.0, "bits": 1037543592960, "split": "train"}
+{"name": "last_perplexity", "time": 1796091510.2439635, "value": 262.6778869628906, "epoch": 16.0, "bits": 1037543592960, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091510.2913878, "value": 5.430045127868652, "epoch": 16.0, "bits": 1037543592960, "split": "test"}
+{"name": "last_perplexity", "time": 1796091510.291443, "value": 230.67800903320312, "epoch": 16.0, "bits": 1037543592960, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091510.3407, "value": 5.545852184295654, "epoch": 16.0, "bits": 1037543592960, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091510.3407524, "value": 258.91064453125, "epoch": 16.0, "bits": 1037543592960, "split": "test"}
+{"name": "effective_lr", "time": 1796091511.4605935, "epoch": 16.542857142857144, "value": 0.48998088511548044, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091511.4607718, "epoch": 16.542857142857144, "value": 0.017340831458568573, "weight": "rnn.bias_ih_l0"}
+{"name": "effective_lr", "time": 1796091511.7480223, "epoch": 16.685714285714287, "value": 0.0032068112561982457, "weight": "decoder.bias"}
+{"name": "grad_norm", "time": 1796091511.7481365, "epoch": 16.685714285714287, "value": 0.06585826724767685, "weight": "decoder.bias"}
+{"name": "cross_entropy", "time": 1796091512.3452873, "value": 5.534910678863525, "epoch": 17.0, "bits": 1102390067520, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091512.3453493, "value": 5.534910678863525, "epoch": 17.0, "bits": 1102390067520, "split": "train"}
+{"name": "perplexity", "time": 1796091512.3453891, "value": 256.7282409667969, "epoch": 17.0, "bits": 1102390067520, "split": "train"}
+{"name": "last_perplexity", "time": 1796091512.3454232, "value": 256.7282409667969, "epoch": 17.0, "bits": 1102390067520, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091512.392825, "value": 5.383206367492676, "epoch": 17.0, "bits": 1102390067520, "split": "test"}
+{"name": "last_perplexity", "time": 1796091512.392877, "value": 220.1508331298828, "epoch": 17.0, "bits": 1102390067520, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091512.4420946, "value": 5.500863075256348, "epoch": 17.0, "bits": 1102390067520, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091512.4421473, "value": 247.67111206054688, "epoch": 17.0, "bits": 1102390067520, "split": "test"}
+{"name": "effective_lr", "time": 1796091513.1307695, "epoch": 17.32857142857143, "value": 0.009567073707398911, "weight": "rnn.weight_hh_l1"}
+{"name": "grad_norm", "time": 1796091513.1308851, "epoch": 17.32857142857143, "value": 0.049278512597084045, "weight": "rnn.weight_hh_l1"}
+{"name": "effective_lr", "time": 1796091514.1116984, "epoch": 17.814285714285713, "value": 0.04341219402298059, "weight": "rnn.bias_hh_l2"}
+{"name": "grad_norm", "time": 1796091514.1118202, "epoch": 17.814285714285713, "value": 0.013552701100707054, "weight": "rnn.bias_hh_l2"}
+{"name": "cross_entropy", "time": 1796091514.4497452, "value": 5.438784122467041, "epoch": 18.0, "bits": 1167236542080, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091514.4498007, "value": 5.438784122467041, "epoch": 18.0, "bits": 1167236542080, "split": "train"}
+{"name": "perplexity", "time": 1796091514.44989, "value": 232.26309204101562, "epoch": 18.0, "bits": 1167236542080, "split": "train"}
+{"name": "last_perplexity", "time": 1796091514.4499273, "value": 232.26309204101562, "epoch": 18.0, "bits": 1167236542080, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091514.4973047, "value": 5.4142937660217285, "epoch": 18.0, "bits": 1167236542080, "split": "test"}
+{"name": "last_perplexity", "time": 1796091514.497358, "value": 227.08697509765625, "epoch": 18.0, "bits": 1167236542080, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091514.5466866, "value": 5.535505294799805, "epoch": 18.0, "bits": 1167236542080, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091514.5467384, "value": 256.2080078125, "epoch": 18.0, "bits": 1167236542080, "split": "test"}
+{"name": "timer", "time": 1796091515.6412349, "epoch": -1.0, "value": 0.000225067138671875, "event": "reduce.mean.pack"}
+{"name": "cross_entropy", "time": 1796091516.5556648, "value": 5.379976749420166, "epoch": 19.0, "bits": 1232083016640, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091516.5557365, "value": 5.379976749420166, "epoch": 19.0, "bits": 1232083016640, "split": "train"}
+{"name": "perplexity", "time": 1796091516.555777, "value": 219.3116912841797, "epoch": 19.0, "bits": 1232083016640, "split": "train"}
+{"name": "last_perplexity", "time": 1796091516.5558114, "value": 219.3116912841797, "epoch": 19.0, "bits": 1232083016640, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091516.603282, "value": 5.289237022399902, "epoch": 19.0, "bits": 1232083016640, "split": "test"}
+{"name": "last_perplexity", "time": 1796091516.603334, "value": 200.38693237304688, "epoch": 19.0, "bits": 1232083016640, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091516.6526747, "value": 5.415159225463867, "epoch": 19.0, "bits": 1232083016640, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091516.6527257, "value": 227.26998901367188, "epoch": 19.0, "bits": 1232083016640, "split": "test"}
+{"name": "cross_entropy", "time": 1796091518.6583965, "value": 5.319640159606934, "epoch": 20.0, "bits": 1296929491200, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091518.6584656, "value": 5.319640159606934, "epoch": 20.0, "bits": 1296929491200, "split": "train"}
+{"name": "perplexity", "time": 1796091518.6585047, "value": 206.28175354003906, "epoch": 20.0, "bits": 1296929491200, "split": "train"}
+{"name": "last_perplexity", "time": 1796091518.6585388, "value": 206.28175354003906, "epoch": 20.0, "bits": 1296929491200, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091518.7059877, "value": 5.211652755737305, "epoch": 20.0, "bits": 1296929491200, "split": "test"}
+{"name": "last_perplexity", "time": 1796091518.7060392, "value": 185.42893981933594, "epoch": 20.0, "bits": 1296929491200, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091518.7553527, "value": 5.346292972564697, "epoch": 20.0, "bits": 1296929491200, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091518.7554054, "value": 212.09365844726562, "epoch": 20.0, "bits": 1296929491200, "split": "test"}
+{"name": "cross_entropy", "time": 1796091520.7634153, "value": 5.251212120056152, "epoch": 21.0, "bits": 1361775965760, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091520.7635107, "value": 5.251212120056152, "epoch": 21.0, "bits": 1361775965760, "split": "train"}
+{"name": "perplexity", "time": 1796091520.7635503, "value": 192.52224731445312, "epoch": 21.0, "bits": 1361775965760, "split": "train"}
+{"name": "last_perplexity", "time": 1796091520.7635815, "value": 192.52224731445312, "epoch": 21.0, "bits": 1361775965760, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091520.8109841, "value": 5.138290882110596, "epoch": 21.0, "bits": 1361775965760, "split": "test"}
+{"name": "last_perplexity", "time": 1796091520.811039, "value": 172.3617401123047, "epoch": 21.0, "bits": 1361775965760, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091520.860288, "value": 5.279943943023682, "epoch": 21.0, "bits": 1361775965760, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091520.8603783, "value": 198.47091674804688, "epoch": 21.0, "bits": 1361775965760, "split": "test"}
+{"name": "effective_lr", "time": 1796091521.5759616, "epoch": 21.34285714285714, "value": 0.3395300133256678, "weight": "rnn.bias_hh_l0"}
+{"name": "grad_norm", "time": 1796091521.5760725, "epoch": 21.34285714285714, "value": 0.012237033806741238, "weight": "rnn.bias_hh_l0"}
+{"name": "cross_entropy", "time": 1796091522.8642774, "value": 5.262699604034424, "epoch": 22.0, "bits": 1426622440320, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091522.8643444, "value": 5.262699604034424, "epoch": 22.0, "bits": 1426622440320, "split": "train"}
+{"name": "perplexity", "time": 1796091522.8643842, "value": 196.35671997070312, "epoch": 22.0, "bits": 1426622440320, "split": "train"}
+{"name": "last_perplexity", "time": 1796091522.8644187, "value": 196.35671997070312, "epoch": 22.0, "bits": 1426622440320, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091522.9118657, "value": 5.127484321594238, "epoch": 22.0, "bits": 1426622440320, "split": "test"}
+{"name": "last_perplexity", "time": 1796091522.9119177, "value": 170.45965576171875, "epoch": 22.0, "bits": 1426622440320, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091522.9613233, "value": 5.26995849609375, "epoch": 22.0, "bits": 1426622440320, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091522.9613752, "value": 196.631103515625, "epoch": 22.0, "bits": 1426622440320, "split": "test"}
+{"name": "effective_lr", "time": 1796091523.7674215, "epoch": 22.385714285714286, "value": 0.3157167117436531, "weight": "rnn.bias_hh_l0"}
+{"name": "grad_norm", "time": 1796091523.7675397, "epoch": 22.385714285714286, "value": 0.007489697076380253, "weight": "rnn.bias_hh_l0"}
+{"name": "cross_entropy", "time": 1796091524.9687412, "value": 5.135112762451172, "epoch": 23.0, "bits": 1491468914880, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091524.9688017, "value": 5.135112762451172, "epoch": 23.0, "bits": 1491468914880, "split": "train"}
+{"name": "perplexity", "time": 1796091524.968838, "value": 171.48931884765625, "epoch": 23.0, "bits": 1491468914880, "split": "train"}
+{"name": "last_perplexity", "time": 1796091524.9688697, "value": 171.48931884765625, "epoch": 23.0, "bits": 1491468914880, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091525.0163665, "value": 5.01105260848999, "epoch": 23.0, "bits": 1491468914880, "split": "test"}
+{"name": "last_perplexity", "time": 1796091525.0164247, "value": 151.87850952148438, "epoch": 23.0, "bits": 1491468914880, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091525.0658188, "value": 5.164003372192383, "epoch": 23.0, "bits": 1491468914880, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091525.065871, "value": 176.88751220703125, "epoch": 23.0, "bits": 1491468914880, "split": "test"}
+{"name": "timer", "time": 1796091526.8818557, "epoch": 24.0, "value": 0.01490330696105957, "event": "batch.backward"}
+{"name": "cross_entropy", "time": 1796091527.0751703, "value": 5.090928077697754, "epoch": 24.0, "bits": 1556315389440, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091527.0752325, "value": 5.090928077697754, "epoch": 24.0, "bits": 1556315389440, "split": "train"}
+{"name": "perplexity", "time": 1796091527.0752735, "value": 164.1500244140625, "epoch": 24.0, "bits": 1556315389440, "split": "train"}
+{"name": "last_perplexity", "time": 1796091527.075308, "value": 164.1500244140625, "epoch": 24.0, "bits": 1556315389440, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091527.122765, "value": 5.0434794425964355, "epoch": 24.0, "bits": 1556315389440, "split": "test"}
+{"name": "last_perplexity", "time": 1796091527.1228178, "value": 156.94326782226562, "epoch": 24.0, "bits": 1556315389440, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091527.1721425, "value": 5.1992998123168945, "epoch": 24.0, "bits": 1556315389440, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091527.172248, "value": 183.22897338867188, "epoch": 24.0, "bits": 1556315389440, "split": "test"}
+{"name": "effective_lr", "time": 1796091527.1961453, "epoch": 24.0, "value": 0.003649110633697006, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091527.1962688, "epoch": 24.0, "value": 0.11475244164466858, "weight": "rnn.weight_ih_l2"}
+{"name": "cross_entropy", "time": 1796091529.1801958, "value": 5.046413898468018, "epoch": 25.0, "bits": 1621161864000, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091529.1803064, "value": 5.046413898468018, "epoch": 25.0, "bits": 1621161864000, "split": "train"}
+{"name": "perplexity", "time": 1796091529.1803467, "value": 156.924560546875, "epoch": 25.0, "bits": 1621161864000, "split": "train"}
+{"name": "last_perplexity", "time": 1796091529.18038, "value": 156.924560546875, "epoch": 25.0, "bits": 1621161864000, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091529.2278752, "value": 5.037522315979004, "epoch": 25.0, "bits": 1621161864000, "split": "test"}
+{"name": "last_perplexity", "time": 1796091529.227932, "value": 155.87643432617188, "epoch": 25.0, "bits": 1621161864000, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091529.2772787, "value": 5.19376277923584, "epoch": 25.0, "bits": 1621161864000, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091529.2773364, "value": 182.20883178710938, "epoch": 25.0, "bits": 1621161864000, "split": "test"}
+{"name": "timer", "time": 1796091529.537601, "epoch": -1.0, "value": 0.0035347938537597656, "event": "reduce.mean.allreduce"}
+{"name": "cross_entropy", "time": 1796091531.2847662, "value": 4.982227802276611, "epoch": 26.0, "bits": 1686008338560, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091531.2848363, "value": 4.982227802276611, "epoch": 26.0, "bits": 1686008338560, "split": "train"}
+{"name": "perplexity", "time": 1796091531.284876, "value": 147.12953186035156, "epoch": 26.0, "bits": 1686008338560, "split": "train"}
+{"name": "last_perplexity", "time": 1796091531.2849107, "value": 147.12953186035156, "epoch": 26.0, "bits": 1686008338560, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091531.3323238, "value": 4.95333194732666, "epoch": 26.0, "bits": 1686008338560, "split": "test"}
+{"name": "last_perplexity", "time": 1796091531.332376, "value": 143.50869750976562, "epoch": 26.0, "bits": 1686008338560, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091531.3818374, "value": 5.118095397949219, "epoch": 26.0, "bits": 1686008338560, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091531.3818944, "value": 169.06283569335938, "epoch": 26.0, "bits": 1686008338560, "split": "test"}
+{"name": "cross_entropy", "time": 1796091533.3883862, "value": 4.9536614418029785, "epoch": 27.0, "bits": 1750854813120, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091533.3884642, "value": 4.9536614418029785, "epoch": 27.0, "bits": 1750854813120, "split": "train"}
+{"name": "perplexity", "time": 1796091533.3885007, "value": 143.054931640625, "epoch": 27.0, "bits": 1750854813120, "split": "train"}
+{"name": "last_perplexity", "time": 1796091533.3885314, "value": 143.054931640625, "epoch": 27.0, "bits": 1750854813120, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091533.4359922, "value": 4.915651798248291, "epoch": 27.0, "bits": 1750854813120, "split": "test"}
+{"name": "last_perplexity", "time": 1796091533.4360445, "value": 138.28872680664062, "epoch": 27.0, "bits": 1750854813120, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091533.485302, "value": 5.086820602416992, "epoch": 27.0, "bits": 1750854813120, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091533.485354, "value": 164.00628662109375, "epoch": 27.0, "bits": 1750854813120, "split": "test"}
+{"name": "timer", "time": 1796091533.4854076, "epoch": 26.0, "value": 0.049288034439086914, "event": "test.runavg"}
+{"name": "cross_entropy", "time": 1796091535.4904904, "value": 4.917794704437256, "epoch": 28.0, "bits": 1815701287680, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091535.490644, "value": 4.917794704437256, "epoch": 28.0, "bits": 1815701287680, "split": "train"}
+{"name": "perplexity", "time": 1796091535.490687, "value": 138.07418823242188, "epoch": 28.0, "bits": 1815701287680, "split": "train"}
+{"name": "last_perplexity", "time": 1796091535.4907231, "value": 138.07418823242188, "epoch": 28.0, "bits": 1815701287680, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091535.5380983, "value": 5.2682719230651855, "epoch": 28.0, "bits": 1815701287680, "split": "test"}
+{"name": "last_perplexity", "time": 1796091535.5381505, "value": 196.62583923339844, "epoch": 28.0, "bits": 1815701287680, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091535.5874102, "value": 5.446770191192627, "epoch": 28.0, "bits": 1815701287680, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091535.5874631, "value": 234.9238739013672, "epoch": 28.0, "bits": 1815701287680, "split": "test"}
+{"name": "effective_lr", "time": 1796091535.6118615, "epoch": 28.0, "value": 0.03898715448021238, "weight": "rnn.bias_ih_l2"}
+{"name": "grad_norm", "time": 1796091535.611962, "epoch": 28.0, "value": 0.030620243400335312, "weight": "rnn.bias_ih_l2"}
+{"name": "effective_lr", "time": 1796091536.7085977, "epoch": 28.542857142857144, "value": 0.004427287901769591, "weight": "rnn.weight_ih_l0"}
+{"name": "grad_norm", "time": 1796091536.7087152, "epoch": 28.542857142857144, "value": 0.034361496567726135, "weight": "rnn.weight_ih_l0"}
+{"name": "cross_entropy", "time": 1796091537.59671, "value": 4.9388604164123535, "epoch": 29.0, "bits": 1880547762240, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091537.5967922, "value": 4.9388604164123535, "epoch": 29.0, "bits": 1880547762240, "split": "train"}
+{"name": "perplexity", "time": 1796091537.5968304, "value": 143.59695434570312, "epoch": 29.0, "bits": 1880547762240, "split": "train"}
+{"name": "last_perplexity", "time": 1796091537.5968626, "value": 143.59695434570312, "epoch": 29.0, "bits": 1880547762240, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091537.6443217, "value": 4.8622212409973145, "epoch": 29.0, "bits": 1880547762240, "split": "test"}
+{"name": "last_perplexity", "time": 1796091537.6443772, "value": 131.21026611328125, "epoch": 29.0, "bits": 1880547762240, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091537.6936452, "value": 5.0396647453308105, "epoch": 29.0, "bits": 1880547762240, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091537.6936972, "value": 156.5312042236328, "epoch": 29.0, "bits": 1880547762240, "split": "test"}
+{"name": "cross_entropy", "time": 1796091539.7012095, "value": 4.8371076583862305, "epoch": 30.0, "bits": 1945394236800, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091539.7012746, "value": 4.8371076583862305, "epoch": 30.0, "bits": 1945394236800, "split": "train"}
+{"name": "perplexity", "time": 1796091539.7013109, "value": 127.32376861572266, "epoch": 30.0, "bits": 1945394236800, "split": "train"}
+{"name": "last_perplexity", "time": 1796091539.7013419, "value": 127.32376861572266, "epoch": 30.0, "bits": 1945394236800, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091539.7487245, "value": 4.8719964027404785, "epoch": 30.0, "bits": 1945394236800, "split": "test"}
+{"name": "last_perplexity", "time": 1796091539.7487767, "value": 132.44154357910156, "epoch": 30.0, "bits": 1945394236800, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091539.7980704, "value": 5.056317329406738, "epoch": 30.0, "bits": 1945394236800, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091539.7981222, "value": 159.11911010742188, "epoch": 30.0, "bits": 1945394236800, "split": "test"}
+{"name": "effective_lr", "time": 1796091539.8793619, "epoch": 30.02857142857143, "value": 0.21978815276524177, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091539.8794677, "epoch": 30.02857142857143, "value": 0.010957445949316025, "weight": "rnn.bias_ih_l0"}
+{"name": "cross_entropy", "time": 1796091541.8066552, "value": 4.785521984100342, "epoch": 31.0, "bits": 2010240711360, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091541.8067312, "value": 4.785521984100342, "epoch": 31.0, "bits": 2010240711360, "split": "train"}
+{"name": "perplexity", "time": 1796091541.8067715, "value": 120.89228820800781, "epoch": 31.0, "bits": 2010240711360, "split": "train"}
+{"name": "last_perplexity", "time": 1796091541.8068058, "value": 120.89228820800781, "epoch": 31.0, "bits": 2010240711360, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091541.85418, "value": 4.886085510253906, "epoch": 31.0, "bits": 2010240711360, "split": "test"}
+{"name": "last_perplexity", "time": 1796091541.854232, "value": 134.2879638671875, "epoch": 31.0, "bits": 2010240711360, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091541.9035673, "value": 5.073920249938965, "epoch": 31.0, "bits": 2010240711360, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091541.9036195, "value": 161.87266540527344, "epoch": 31.0, "bits": 2010240711360, "split": "test"}
+{"name": "effective_lr", "time": 1796091541.984941, "epoch": 31.02857142857143, "value": 0.038550468666876045, "weight": "rnn.bias_hh_l2"}
+{"name": "grad_norm", "time": 1796091541.9850898, "epoch": 31.02857142857143, "value": 0.016484742984175682, "weight": "rnn.bias_hh_l2"}
+{"name": "timer", "time": 1796091542.5145066, "epoch": 31.285714285714285, "value": 0.028752803802490234, "event": "batch"}
+{"name": "cross_entropy", "time": 1796091543.9141161, "value": 4.773578643798828, "epoch": 32.0, "bits": 2075087185920, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091543.9141767, "value": 4.773578643798828, "epoch": 32.0, "bits": 2075087185920, "split": "train"}
+{"name": "perplexity", "time": 1796091543.9142132, "value": 119.52339935302734, "epoch": 32.0, "bits": 2075087185920, "split": "train"}
+{"name": "last_perplexity", "time": 1796091543.9142447, "value": 119.52339935302734, "epoch": 32.0, "bits": 2075087185920, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091543.9616528, "value": 4.786861419677734, "epoch": 32.0, "bits": 2075087185920, "split": "test"}
+{"name": "last_perplexity", "time": 1796091543.9617035, "value": 121.70467376708984, "epoch": 32.0, "bits": 2075087185920, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091544.0109663, "value": 4.976984024047852, "epoch": 32.0, "bits": 2075087185920, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091544.0110233, "value": 147.00938415527344, "epoch": 32.0, "bits": 2075087185920, "split": "test"}
+{"name": "timer", "time": 1796091544.2773368, "epoch": 33.0, "value": 0.006685018539428711, "event": "batch.forward"}
+{"name": "effective_lr", "time": 1796091544.3219285, "epoch": 32.142857142857146, "value": 0.00021140876224039486, "weight": "encoder.weight"}
+{"name": "grad_norm", "time": 1796091544.322193, "epoch": 32.142857142857146, "value": 0.22323593497276306, "weight": "encoder.weight"}
+{"name": "timer", "time": 1796091545.5056355, "epoch": -1.0, "value": 0.00022983551025390625, "event": "reduce.mean.pack"}
+{"name": "effective_lr", "time": 1796091545.7069328, "epoch": 32.82857142857143, "value": 0.20054543223470092, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091545.7070475, "epoch": 32.82857142857143, "value": 0.013523546978831291, "weight": "rnn.bias_ih_l0"}
+{"name": "cross_entropy", "time": 1796091546.0150537, "value": 4.7229461669921875, "epoch": 33.0, "bits": 2139933660480, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091546.0151153, "value": 4.7229461669921875, "epoch": 33.0, "bits": 2139933660480, "split": "train"}
+{"name": "perplexity", "time": 1796091546.0151546, "value": 113.57902526855469, "epoch": 33.0, "bits": 2139933660480, "split": "train"}
+{"name": "last_perplexity", "time": 1796091546.0151887, "value": 113.57902526855469, "epoch": 33.0, "bits": 2139933660480, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091546.0627239, "value": 4.815563201904297, "epoch": 33.0, "bits": 2139933660480, "split": "test"}
+{"name": "last_perplexity", "time": 1796091546.0628278, "value": 125.25189208984375, "epoch": 33.0, "bits": 2139933660480, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091546.112091, "value": 5.00848388671875, "epoch": 33.0, "bits": 2139933660480, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091546.1121435, "value": 151.77923583984375, "epoch": 33.0, "bits": 2139933660480, "split": "test"}
+{"name": "cross_entropy", "time": 1796091548.1187665, "value": 4.766253471374512, "epoch": 34.0, "bits": 2204780135040, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091548.118888, "value": 4.766253471374512, "epoch": 34.0, "bits": 2204780135040, "split": "train"}
+{"name": "perplexity", "time": 1796091548.11893, "value": 119.47032928466797, "epoch": 34.0, "bits": 2204780135040, "split": "train"}
+{"name": "last_perplexity", "time": 1796091548.1189659, "value": 119.47032928466797, "epoch": 34.0, "bits": 2204780135040, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091548.1662855, "value": 4.897296905517578, "epoch": 34.0, "bits": 2204780135040, "split": "test"}
+{"name": "last_perplexity", "time": 1796091548.1663375, "value": 135.90179443359375, "epoch": 34.0, "bits": 2204780135040, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091548.2155902, "value": 5.087378978729248, "epoch": 34.0, "bits": 2204780135040, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091548.2156417, "value": 164.3136444091797, "epoch": 34.0, "bits": 2204780135040, "split": "test"}
+{"name": "effective_lr", "time": 1796091548.61437, "epoch": 34.18571428571428, "value": 0.09838742480682165, "weight": "rnn.bias_ih_l1"}
+{"name": "grad_norm", "time": 1796091548.6144848, "epoch": 34.18571428571428, "value": 0.012026269920170307, "weight": "rnn.bias_ih_l1"}
+{"name": "effective_lr", "time": 1796091548.9042125, "epoch": 34.32857142857143, "value": 0.003908744248846616, "weight": "rnn.weight_ih_l0"}
+{"name": "grad_norm", "time": 1796091548.9043362, "epoch": 34.32857142857143, "value": 0.03522557392716408, "weight": "rnn.weight_ih_l0"}
+{"name": "cross_entropy", "time": 1796091550.2202456, "value": 4.6882452964782715, "epoch": 35.0, "bits": 2269626609600, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091550.2203517, "value": 4.6882452964782715, "epoch": 35.0, "bits": 2269626609600, "split": "train"}
+{"name": "perplexity", "time": 1796091550.2203915, "value": 109.86282348632812, "epoch": 35.0, "bits": 2269626609600, "split": "train"}
+{"name": "last_perplexity", "time": 1796091550.2204285, "value": 109.86282348632812, "epoch": 35.0, "bits": 2269626609600, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091550.267872, "value": 4.7590203285217285, "epoch": 35.0, "bits": 2269626609600, "split": "test"}
+{"name": "last_perplexity", "time": 1796091550.2679267, "value": 118.46265411376953, "epoch": 35.0, "bits": 2269626609600, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091550.317229, "value": 4.958566665649414, "epoch": 35.0, "bits": 2269626609600, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091550.3172908, "value": 144.5115203857422, "epoch": 35.0, "bits": 2269626609600, "split": "test"}
+{"name": "cross_entropy", "time": 1796091552.322147, "value": 4.6311492919921875, "epoch": 36.0, "bits": 2334473084160, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091552.3222203, "value": 4.6311492919921875, "epoch": 36.0, "bits": 2334473084160, "split": "train"}
+{"name": "perplexity", "time": 1796091552.32226, "value": 103.64295196533203, "epoch": 36.0, "bits": 2334473084160, "split": "train"}
+{"name": "last_perplexity", "time": 1796091552.3222947, "value": 103.64295196533203, "epoch": 36.0, "bits": 2334473084160, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091552.369692, "value": 4.760618209838867, "epoch": 36.0, "bits": 2334473084160, "split": "test"}
+{"name": "last_perplexity", "time": 1796091552.3697433, "value": 118.67617797851562, "epoch": 36.0, "bits": 2334473084160, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091552.419085, "value": 4.968949317932129, "epoch": 36.0, "bits": 2334473084160, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091552.4191365, "value": 146.00234985351562, "epoch": 36.0, "bits": 2334473084160, "split": "test"}
+{"name": "effective_lr", "time": 1796091553.7133102, "epoch": 36.628571428571426, "value": 0.0023002819237422424, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091553.7134295, "epoch": 36.628571428571426, "value": 0.1298750936985016, "weight": "rnn.weight_ih_l2"}
+{"name": "cross_entropy", "time": 1796091554.4260964, "value": 4.613304138183594, "epoch": 37.0, "bits": 2399319558720, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091554.4261553, "value": 4.613304138183594, "epoch": 37.0, "bits": 2399319558720, "split": "train"}
+{"name": "perplexity", "time": 1796091554.426191, "value": 101.87847137451172, "epoch": 37.0, "bits": 2399319558720, "split": "train"}
+{"name": "last_perplexity", "time": 1796091554.4262223, "value": 101.87847137451172, "epoch": 37.0, "bits": 2399319558720, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091554.473655, "value": 4.718874454498291, "epoch": 37.0, "bits": 2399319558720, "split": "test"}
+{"name": "last_perplexity", "time": 1796091554.4737067, "value": 113.80310821533203, "epoch": 37.0, "bits": 2399319558720, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091554.523152, "value": 4.9290618896484375, "epoch": 37.0, "bits": 2399319558720, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091554.5232038, "value": 140.34042358398438, "epoch": 37.0, "bits": 2399319558720, "split": "test"}
+{"name": "effective_lr", "time": 1796091554.8662844, "epoch": 37.15714285714286, "value": 0.1795531051572004, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091554.8664317, "epoch": 37.15714285714286, "value": 0.01052241213619709, "weight": "rnn.bias_ih_l0"}
+{"name": "effective_lr", "time": 1796091555.3288372, "epoch": 37.385714285714286, "value": 0.004029638275907705, "weight": "rnn.weight_ih_l1"}
+{"name": "grad_norm", "time": 1796091555.3289776, "epoch": 37.385714285714286, "value": 0.08099409192800522, "weight": "rnn.weight_ih_l1"}
+{"name": "cross_entropy", "time": 1796091556.5324929, "value": 4.574782848358154, "epoch": 38.0, "bits": 2464166033280, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091556.53256, "value": 4.574782848358154, "epoch": 38.0, "bits": 2464166033280, "split": "train"}
+{"name": "perplexity", "time": 1796091556.5326142, "value": 97.96268463134766, "epoch": 38.0, "bits": 2464166033280, "split": "train"}
+{"name": "last_perplexity", "time": 1796091556.5326686, "value": 97.96268463134766, "epoch": 38.0, "bits": 2464166033280, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091556.5800586, "value": 4.706303596496582, "epoch": 38.0, "bits": 2464166033280, "split": "test"}
+{"name": "last_perplexity", "time": 1796091556.5801177, "value": 112.4288101196289, "epoch": 38.0, "bits": 2464166033280, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091556.629303, "value": 4.923327922821045, "epoch": 38.0, "bits": 2464166033280, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091556.6293635, "value": 139.51956176757812, "epoch": 38.0, "bits": 2464166033280, "split": "test"}
+{"name": "effective_lr", "time": 1796091556.883151, "epoch": 38.114285714285714, "value": 0.09417475797872361, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091556.8832574, "epoch": 38.114285714285714, "value": 0.013655022718012333, "weight": "rnn.bias_hh_l1"}
+{"name": "timer", "time": 1796091557.321367, "epoch": 38.32857142857143, "value": 0.028672456741333008, "event": "batch"}
+{"name": "cross_entropy", "time": 1796091558.633698, "value": 4.563096523284912, "epoch": 39.0, "bits": 2529012507840, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091558.6337636, "value": 4.563096523284912, "epoch": 39.0, "bits": 2529012507840, "split": "train"}
+{"name": "perplexity", "time": 1796091558.6338582, "value": 96.8658218383789, "epoch": 39.0, "bits": 2529012507840, "split": "train"}
+{"name": "last_perplexity", "time": 1796091558.6338983, "value": 96.8658218383789, "epoch": 39.0, "bits": 2529012507840, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091558.6813383, "value": 4.707494735717773, "epoch": 39.0, "bits": 2529012507840, "split": "test"}
+{"name": "last_perplexity", "time": 1796091558.6813898, "value": 112.53440856933594, "epoch": 39.0, "bits": 2529012507840, "split": "test"}
+{"name": "timer", "time": 1796091558.6814437, "epoch": 38.0, "value": 0.04748892784118652, "event": "test.last"}
+{"name": "runavg_cross_entropy", "time": 1796091558.7307074, "value": 4.9259562492370605, "epoch": 39.0, "bits": 2529012507840, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091558.730767, "value": 139.92832946777344, "epoch": 39.0, "bits": 2529012507840, "split": "test"}
+{"name": "effective_lr", "time": 1796091558.8114564, "epoch": 39.02857142857143, "value": 0.09283264339578712, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091558.8115606, "epoch": 39.02857142857143, "value": 0.01699303649365902, "weight": "rnn.bias_hh_l1"}
+{"name": "cross_entropy", "time": 1796091560.739196, "value": 4.527406215667725, "epoch": 40.0, "bits": 2593858982400, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091560.73927, "value": 4.527406215667725, "epoch": 40.0, "bits": 2593858982400, "split": "train"}
+{"name": "perplexity", "time": 1796091560.7393093, "value": 93.45523834228516, "epoch": 40.0, "bits": 2593858982400, "split": "train"}
+{"name": "last_perplexity", "time": 1796091560.7393441, "value": 93.45523834228516, "epoch": 40.0, "bits": 2593858982400, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091560.786765, "value": 4.701309680938721, "epoch": 40.0, "bits": 2593858982400, "split": "test"}
+{"name": "last_perplexity", "time": 1796091560.7868226, "value": 111.91205596923828, "epoch": 40.0, "bits": 2593858982400, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091560.8360891, "value": 4.921919822692871, "epoch": 40.0, "bits": 2593858982400, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091560.8361409, "value": 139.35877990722656, "epoch": 40.0, "bits": 2593858982400, "split": "test"}
+{"name": "timer", "time": 1796091561.5284092, "epoch": 40.32857142857143, "value": 0.0042629241943359375, "event": "batch.reduce"}
+{"name": "effective_lr", "time": 1796091562.2742753, "epoch": 40.7, "value": 0.0034781695332451734, "weight": "rnn.weight_ih_l0"}
+{"name": "grad_norm", "time": 1796091562.2744033, "epoch": 40.7, "value": 0.05674252659082413, "weight": "rnn.weight_ih_l0"}
+{"name": "cross_entropy", "time": 1796091562.8409455, "value": 4.600198745727539, "epoch": 41.0, "bits": 2658705456960, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091562.841003, "value": 4.600198745727539, "epoch": 41.0, "bits": 2658705456960, "split": "train"}
+{"name": "perplexity", "time": 1796091562.8410392, "value": 101.4387435913086, "epoch": 41.0, "bits": 2658705456960, "split": "train"}
+{"name": "last_perplexity", "time": 1796091562.841077, "value": 101.4387435913086, "epoch": 41.0, "bits": 2658705456960, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091562.8884504, "value": 4.7235236167907715, "epoch": 41.0, "bits": 2658705456960, "split": "test"}
+{"name": "last_perplexity", "time": 1796091562.8885021, "value": 114.34944152832031, "epoch": 41.0, "bits": 2658705456960, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091562.9378538, "value": 4.949188232421875, "epoch": 41.0, "bits": 2658705456960, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091562.9379048, "value": 143.09628295898438, "epoch": 41.0, "bits": 2658705456960, "split": "test"}
+{"name": "effective_lr", "time": 1796091563.192121, "epoch": 41.114285714285714, "value": 0.0032511480783679794, "weight": "rnn.weight_hh_l2"}
+{"name": "grad_norm", "time": 1796091563.1922307, "epoch": 41.114285714285714, "value": 0.09567194432020187, "weight": "rnn.weight_hh_l2"}
+{"name": "effective_lr", "time": 1796091564.9364784, "epoch": 41.98571428571429, "value": 0.16357573498248495, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091564.9365942, "epoch": 41.98571428571429, "value": 0.013272405602037907, "weight": "rnn.bias_ih_l0"}
+{"name": "cross_entropy", "time": 1796091564.9432454, "value": 4.478736400604248, "epoch": 42.0, "bits": 2723551931520, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091564.943296, "value": 4.478736400604248, "epoch": 42.0, "bits": 2723551931520, "split": "train"}
+{"name": "perplexity", "time": 1796091564.943332, "value": 89.02030944824219, "epoch": 42.0, "bits": 2723551931520, "split": "train"}
+{"name": "last_perplexity", "time": 1796091564.9433637, "value": 89.02030944824219, "epoch": 42.0, "bits": 2723551931520, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091564.9907901, "value": 4.67481803894043, "epoch": 42.0, "bits": 2723551931520, "split": "test"}
+{"name": "last_perplexity", "time": 1796091564.990842, "value": 108.9854736328125, "epoch": 42.0, "bits": 2723551931520, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091565.0401628, "value": 4.902195930480957, "epoch": 42.0, "bits": 2723551931520, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091565.0402143, "value": 136.66835021972656, "epoch": 42.0, "bits": 2723551931520, "split": "test"}
+{"name": "effective_lr", "time": 1796091565.2088711, "epoch": 42.07142857142857, "value": 0.16466081207483513, "weight": "rnn.bias_hh_l0"}
+{"name": "grad_norm", "time": 1796091565.2089734, "epoch": 42.07142857142857, "value": 0.010143115185201168, "weight": "rnn.bias_hh_l0"}
+{"name": "cross_entropy", "time": 1796091567.0450404, "value": 4.458657264709473, "epoch": 43.0, "bits": 2788398406080, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091567.0451221, "value": 4.458657264709473, "epoch": 43.0, "bits": 2788398406080, "split": "train"}
+{"name": "perplexity", "time": 1796091567.0451627, "value": 87.2605209350586, "epoch": 43.0, "bits": 2788398406080, "split": "train"}
+{"name": "last_perplexity", "time": 1796091567.045198, "value": 87.2605209350586, "epoch": 43.0, "bits": 2788398406080, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091567.092604, "value": 4.671171188354492, "epoch": 43.0, "bits": 2788398406080, "split": "test"}
+{"name": "last_perplexity", "time": 1796091567.0926564, "value": 108.58447265625, "epoch": 43.0, "bits": 2788398406080, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091567.141958, "value": 4.901580810546875, "epoch": 43.0, "bits": 2788398406080, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091567.1420105, "value": 136.53524780273438, "epoch": 43.0, "bits": 2788398406080, "split": "test"}
+{"name": "effective_lr", "time": 1796091567.540952, "epoch": 43.18571428571428, "value": 0.011434573069811183, "weight": "rnn.weight_hh_l0"}
+{"name": "grad_norm", "time": 1796091567.541074, "epoch": 43.18571428571428, "value": 0.06774295121431351, "weight": "rnn.weight_hh_l0"}
+{"name": "cross_entropy", "time": 1796091569.147917, "value": 4.437854766845703, "epoch": 44.0, "bits": 2853244880640, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091569.1479852, "value": 4.437854766845703, "epoch": 44.0, "bits": 2853244880640, "split": "train"}
+{"name": "perplexity", "time": 1796091569.148025, "value": 85.47166442871094, "epoch": 44.0, "bits": 2853244880640, "split": "train"}
+{"name": "last_perplexity", "time": 1796091569.1480598, "value": 85.47166442871094, "epoch": 44.0, "bits": 2853244880640, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091569.1954741, "value": 4.692813873291016, "epoch": 44.0, "bits": 2853244880640, "split": "test"}
+{"name": "last_perplexity", "time": 1796091569.1955256, "value": 111.05082702636719, "epoch": 44.0, "bits": 2853244880640, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091569.2449005, "value": 4.921518325805664, "epoch": 44.0, "bits": 2853244880640, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091569.2449965, "value": 139.36886596679688, "epoch": 44.0, "bits": 2853244880640, "split": "test"}
+{"name": "cross_entropy", "time": 1796091571.2490687, "value": 4.420759201049805, "epoch": 45.0, "bits": 2918091355200, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091571.2491436, "value": 4.420759201049805, "epoch": 45.0, "bits": 2918091355200, "split": "train"}
+{"name": "perplexity", "time": 1796091571.249183, "value": 84.0243148803711, "epoch": 45.0, "bits": 2918091355200, "split": "train"}
+{"name": "last_perplexity", "time": 1796091571.249217, "value": 84.0243148803711, "epoch": 45.0, "bits": 2918091355200, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091571.2965932, "value": 4.658048152923584, "epoch": 45.0, "bits": 2918091355200, "split": "test"}
+{"name": "last_perplexity", "time": 1796091571.296645, "value": 107.19249725341797, "epoch": 45.0, "bits": 2918091355200, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091571.3459296, "value": 4.8932294845581055, "epoch": 45.0, "bits": 2918091355200, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091571.3459814, "value": 135.48727416992188, "epoch": 45.0, "bits": 2918091355200, "split": "test"}
+{"name": "effective_lr", "time": 1796091571.8609476, "epoch": 45.24285714285714, "value": 0.0018539597599261412, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091571.8610673, "epoch": 45.24285714285714, "value": 0.14699476957321167, "weight": "rnn.weight_ih_l2"}
+{"name": "effective_lr", "time": 1796091572.3809264, "epoch": 45.5, "value": 0.08601068294952903, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091572.3810322, "epoch": 45.5, "value": 0.014346281066536903, "weight": "rnn.bias_hh_l1"}
+{"name": "timer", "time": 1796091572.4663632, "epoch": 46.0, "value": 0.01477956771850586, "event": "batch.backward"}
+{"name": "effective_lr", "time": 1796091572.9877255, "epoch": 45.8, "value": 0.00017688104176384704, "weight": "encoder.weight"}
+{"name": "grad_norm", "time": 1796091572.987982, "epoch": 45.8, "value": 0.23738934099674225, "weight": "encoder.weight"}
+{"name": "timer", "time": 1796091572.9938807, "epoch": 45.8, "value": 0.028962135314941406, "event": "batch"}
+{"name": "cross_entropy", "time": 1796091573.3537533, "value": 4.393587589263916, "epoch": 46.0, "bits": 2982937829760, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091573.3538156, "value": 4.393587589263916, "epoch": 46.0, "bits": 2982937829760, "split": "train"}
+{"name": "perplexity", "time": 1796091573.3538547, "value": 81.77719116210938, "epoch": 46.0, "bits": 2982937829760, "split": "train"}
+{"name": "last_perplexity", "time": 1796091573.3538885, "value": 81.77719116210938, "epoch": 46.0, "bits": 2982937829760, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091573.4013495, "value": 4.640011310577393, "epoch": 46.0, "bits": 2982937829760, "split": "test"}
+{"name": "last_perplexity", "time": 1796091573.401401, "value": 105.29907989501953, "epoch": 46.0, "bits": 2982937829760, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091573.4506555, "value": 4.877267837524414, "epoch": 46.0, "bits": 2982937829760, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091573.4507072, "value": 133.46316528320312, "epoch": 46.0, "bits": 2982937829760, "split": "test"}
+{"name": "effective_lr", "time": 1796091574.5994332, "epoch": 46.55714285714286, "value": 0.03625277053454735, "weight": "rnn.bias_hh_l2"}
+{"name": "grad_norm", "time": 1796091574.5995426, "epoch": 46.55714285714286, "value": 0.017700951546430588, "weight": "rnn.bias_hh_l2"}
+{"name": "cross_entropy", "time": 1796091575.4545927, "value": 4.37177038192749, "epoch": 47.0, "bits": 3047784304320, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091575.4546611, "value": 4.37177038192749, "epoch": 47.0, "bits": 3047784304320, "split": "train"}
+{"name": "perplexity", "time": 1796091575.4547007, "value": 79.99907684326172, "epoch": 47.0, "bits": 3047784304320, "split": "train"}
+{"name": "last_perplexity", "time": 1796091575.4547935, "value": 79.99907684326172, "epoch": 47.0, "bits": 3047784304320, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091575.5022633, "value": 4.665449619293213, "epoch": 47.0, "bits": 3047784304320, "split": "test"}
+{"name": "last_perplexity", "time": 1796091575.5023215, "value": 108.0919189453125, "epoch": 47.0, "bits": 3047784304320, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091575.551608, "value": 4.916309356689453, "epoch": 47.0, "bits": 3047784304320, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091575.5516603, "value": 138.64749145507812, "epoch": 47.0, "bits": 3047784304320, "split": "test"}
+{"name": "effective_lr", "time": 1796091575.6619718, "epoch": 47.042857142857144, "value": 0.08415990127513162, "weight": "rnn.bias_ih_l1"}
+{"name": "grad_norm", "time": 1796091575.6620958, "epoch": 47.042857142857144, "value": 0.01699187234044075, "weight": "rnn.bias_ih_l1"}
+{"name": "effective_lr", "time": 1796091575.8074834, "epoch": 47.114285714285714, "value": 0.08448313034443275, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091575.8075843, "epoch": 47.114285714285714, "value": 0.014714601449668407, "weight": "rnn.bias_hh_l1"}
+{"name": "effective_lr", "time": 1796091576.7294786, "epoch": 47.57142857142857, "value": 0.00017300497665967939, "weight": "encoder.weight"}
+{"name": "grad_norm", "time": 1796091576.7297375, "epoch": 47.57142857142857, "value": 0.24961231648921967, "weight": "encoder.weight"}
+{"name": "effective_lr", "time": 1796091577.2197213, "epoch": 47.81428571428572, "value": 0.08411820258296494, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091577.2198231, "epoch": 47.81428571428572, "value": 0.01499415747821331, "weight": "rnn.bias_hh_l1"}
+{"name": "cross_entropy", "time": 1796091577.5565681, "value": 4.355319976806641, "epoch": 48.0, "bits": 3112630778880, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091577.5566232, "value": 4.355319976806641, "epoch": 48.0, "bits": 3112630778880, "split": "train"}
+{"name": "perplexity", "time": 1796091577.5566585, "value": 78.70840454101562, "epoch": 48.0, "bits": 3112630778880, "split": "train"}
+{"name": "last_perplexity", "time": 1796091577.5566897, "value": 78.70840454101562, "epoch": 48.0, "bits": 3112630778880, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091577.6041105, "value": 4.674890518188477, "epoch": 48.0, "bits": 3112630778880, "split": "test"}
+{"name": "last_perplexity", "time": 1796091577.6041634, "value": 109.11534118652344, "epoch": 48.0, "bits": 3112630778880, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091577.6534238, "value": 4.916475296020508, "epoch": 48.0, "bits": 3112630778880, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091577.6534758, "value": 138.73336791992188, "epoch": 48.0, "bits": 3112630778880, "split": "test"}
+{"name": "effective_lr", "time": 1796091579.032494, "epoch": 48.67142857142857, "value": 0.08374341603381366, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091579.0326605, "epoch": 48.67142857142857, "value": 0.015324207954108715, "weight": "rnn.bias_hh_l1"}
+{"name": "effective_lr", "time": 1796091579.0327792, "epoch": 48.67142857142857, "value": 0.03576678863178159, "weight": "rnn.bias_ih_l2"}
+{"name": "grad_norm", "time": 1796091579.0328784, "epoch": 48.67142857142857, "value": 0.019799387082457542, "weight": "rnn.bias_ih_l2"}
+{"name": "cross_entropy", "time": 1796091579.6571884, "value": 4.335875988006592, "epoch": 49.0, "bits": 3177477253440, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091579.6572497, "value": 4.335875988006592, "epoch": 49.0, "bits": 3177477253440, "split": "train"}
+{"name": "perplexity", "time": 1796091579.6572893, "value": 77.24164581298828, "epoch": 49.0, "bits": 3177477253440, "split": "train"}
+{"name": "last_perplexity", "time": 1796091579.6573236, "value": 77.24164581298828, "epoch": 49.0, "bits": 3177477253440, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091579.7047353, "value": 4.639001846313477, "epoch": 49.0, "bits": 3177477253440, "split": "test"}
+{"name": "last_perplexity", "time": 1796091579.704825, "value": 105.32511901855469, "epoch": 49.0, "bits": 3177477253440, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091579.7540886, "value": 4.8881072998046875, "epoch": 49.0, "bits": 3177477253440, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091579.754141, "value": 135.02392578125, "epoch": 49.0, "bits": 3177477253440, "split": "test"}
+{"name": "effective_lr", "time": 1796091581.1927764, "epoch": 49.7, "value": 0.08340228714770664, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091581.1928973, "epoch": 49.7, "value": 0.014129352755844593, "weight": "rnn.bias_hh_l1"}
+{"name": "cross_entropy", "time": 1796091581.7607348, "value": 4.319835662841797, "epoch": 50.0, "bits": 3242323728000, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091581.7607987, "value": 4.319835662841797, "epoch": 50.0, "bits": 3242323728000, "split": "train"}
+{"name": "perplexity", "time": 1796091581.7608378, "value": 75.99075317382812, "epoch": 50.0, "bits": 3242323728000, "split": "train"}
+{"name": "last_perplexity", "time": 1796091581.7608721, "value": 75.99075317382812, "epoch": 50.0, "bits": 3242323728000, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091581.808267, "value": 4.628798007965088, "epoch": 50.0, "bits": 3242323728000, "split": "test"}
+{"name": "last_perplexity", "time": 1796091581.808324, "value": 104.26053619384766, "epoch": 50.0, "bits": 3242323728000, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091581.8576584, "value": 4.879903793334961, "epoch": 50.0, "bits": 3242323728000, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091581.8577166, "value": 133.88525390625, "epoch": 50.0, "bits": 3242323728000, "split": "test"}
+{"name": "cross_entropy", "time": 1796091583.86277, "value": 4.293830871582031, "epoch": 51.0, "bits": 3307170202560, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091583.862887, "value": 4.293830871582031, "epoch": 51.0, "bits": 3307170202560, "split": "train"}
+{"name": "perplexity", "time": 1796091583.8629293, "value": 74.0153579711914, "epoch": 51.0, "bits": 3307170202560, "split": "train"}
+{"name": "last_perplexity", "time": 1796091583.8629642, "value": 74.0153579711914, "epoch": 51.0, "bits": 3307170202560, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091583.9103856, "value": 4.672547340393066, "epoch": 51.0, "bits": 3307170202560, "split": "test"}
+{"name": "last_perplexity", "time": 1796091583.9104376, "value": 108.87345886230469, "epoch": 51.0, "bits": 3307170202560, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091583.9596395, "value": 4.931827545166016, "epoch": 51.0, "bits": 3307170202560, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091583.9596918, "value": 140.8911895751953, "epoch": 51.0, "bits": 3307170202560, "split": "test"}
+{"name": "effective_lr", "time": 1796091584.1274967, "epoch": 51.07142857142857, "value": 0.03592643062233245, "weight": "rnn.bias_hh_l2"}
+{"name": "grad_norm", "time": 1796091584.1276, "epoch": 51.07142857142857, "value": 0.020998984575271606, "weight": "rnn.bias_hh_l2"}
+{"name": "cross_entropy", "time": 1796091585.9668746, "value": 4.277764320373535, "epoch": 52.0, "bits": 3372016677120, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091585.9669433, "value": 4.277764320373535, "epoch": 52.0, "bits": 3372016677120, "split": "train"}
+{"name": "perplexity", "time": 1796091585.9669833, "value": 72.88878631591797, "epoch": 52.0, "bits": 3372016677120, "split": "train"}
+{"name": "last_perplexity", "time": 1796091585.9670186, "value": 72.88878631591797, "epoch": 52.0, "bits": 3372016677120, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091586.014483, "value": 4.597951889038086, "epoch": 52.0, "bits": 3372016677120, "split": "test"}
+{"name": "last_perplexity", "time": 1796091586.014541, "value": 101.06730651855469, "epoch": 52.0, "bits": 3372016677120, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091586.0640607, "value": 4.851613998413086, "epoch": 52.0, "bits": 3372016677120, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091586.0641134, "value": 130.0189208984375, "epoch": 52.0, "bits": 3372016677120, "split": "test"}
+{"name": "effective_lr", "time": 1796091586.262615, "epoch": 52.08571428571429, "value": 0.08256815094263936, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091586.2627404, "epoch": 52.08571428571429, "value": 0.015301652252674103, "weight": "rnn.bias_hh_l1"}
+{"name": "cross_entropy", "time": 1796091588.070901, "value": 4.257828235626221, "epoch": 53.0, "bits": 3436863151680, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091588.0709684, "value": 4.257828235626221, "epoch": 53.0, "bits": 3436863151680, "split": "train"}
+{"name": "perplexity", "time": 1796091588.0710042, "value": 71.43885803222656, "epoch": 53.0, "bits": 3436863151680, "split": "train"}
+{"name": "last_perplexity", "time": 1796091588.0710368, "value": 71.43885803222656, "epoch": 53.0, "bits": 3436863151680, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091588.1184242, "value": 4.6021246910095215, "epoch": 53.0, "bits": 3436863151680, "split": "test"}
+{"name": "last_perplexity", "time": 1796091588.1184835, "value": 101.55532836914062, "epoch": 53.0, "bits": 3436863151680, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091588.1677527, "value": 4.862752914428711, "epoch": 53.0, "bits": 3436863151680, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091588.1678052, "value": 131.55059814453125, "epoch": 53.0, "bits": 3436863151680, "split": "test"}
+{"name": "effective_lr", "time": 1796091589.5486493, "epoch": 53.67142857142857, "value": 0.14474775973958212, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091589.5487623, "epoch": 53.67142857142857, "value": 0.01245900522917509, "weight": "rnn.bias_ih_l0"}
+{"name": "effective_lr", "time": 1796091589.981961, "epoch": 53.885714285714286, "value": 0.00247327657468681, "weight": "rnn.weight_hh_l1"}
+{"name": "grad_norm", "time": 1796091589.9820716, "epoch": 53.885714285714286, "value": 0.09708643704652786, "weight": "rnn.weight_hh_l1"}
+{"name": "cross_entropy", "time": 1796091590.1741512, "value": 4.249726295471191, "epoch": 54.0, "bits": 3501709626240, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091590.1742046, "value": 4.249726295471191, "epoch": 54.0, "bits": 3501709626240, "split": "train"}
+{"name": "perplexity", "time": 1796091590.1742406, "value": 70.87340545654297, "epoch": 54.0, "bits": 3501709626240, "split": "train"}
+{"name": "last_perplexity", "time": 1796091590.1742709, "value": 70.87340545654297, "epoch": 54.0, "bits": 3501709626240, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091590.2217124, "value": 4.6153764724731445, "epoch": 54.0, "bits": 3501709626240, "split": "test"}
+{"name": "last_perplexity", "time": 1796091590.2217634, "value": 102.87286376953125, "epoch": 54.0, "bits": 3501709626240, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091590.2709875, "value": 4.883305549621582, "epoch": 54.0, "bits": 3501709626240, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091590.2710385, "value": 134.18594360351562, "epoch": 54.0, "bits": 3501709626240, "split": "test"}
+{"name": "effective_lr", "time": 1796091590.3519669, "epoch": 54.02857142857143, "value": 0.0001597179589262905, "weight": "encoder.weight"}
+{"name": "grad_norm", "time": 1796091590.352219, "epoch": 54.02857142857143, "value": 0.24831928312778473, "weight": "encoder.weight"}
+{"name": "cross_entropy", "time": 1796091592.276725, "value": 4.236861705780029, "epoch": 55.0, "bits": 3566556100800, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091592.2767975, "value": 4.236861705780029, "epoch": 55.0, "bits": 3566556100800, "split": "train"}
+{"name": "perplexity", "time": 1796091592.2768373, "value": 69.98634338378906, "epoch": 55.0, "bits": 3566556100800, "split": "train"}
+{"name": "last_perplexity", "time": 1796091592.2769678, "value": 69.98634338378906, "epoch": 55.0, "bits": 3566556100800, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091592.3243353, "value": 4.606413841247559, "epoch": 55.0, "bits": 3566556100800, "split": "test"}
+{"name": "last_perplexity", "time": 1796091592.3243866, "value": 101.97754669189453, "epoch": 55.0, "bits": 3566556100800, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091592.3736541, "value": 4.87180757522583, "epoch": 55.0, "bits": 3566556100800, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091592.3737054, "value": 132.77427673339844, "epoch": 55.0, "bits": 3566556100800, "split": "test"}
+{"name": "effective_lr", "time": 1796091593.0599022, "epoch": 55.32857142857143, "value": 0.00015726739216294198, "weight": "encoder.weight"}
+{"name": "grad_norm", "time": 1796091593.0601737, "epoch": 55.32857142857143, "value": 0.2457854449748993, "weight": "encoder.weight"}
+{"name": "cross_entropy", "time": 1796091594.375971, "value": 4.208561420440674, "epoch": 56.0, "bits": 3631402575360, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091594.3760376, "value": 4.208561420440674, "epoch": 56.0, "bits": 3631402575360, "split": "train"}
+{"name": "perplexity", "time": 1796091594.3760774, "value": 67.99100494384766, "epoch": 56.0, "bits": 3631402575360, "split": "train"}
+{"name": "last_perplexity", "time": 1796091594.376111, "value": 67.99100494384766, "epoch": 56.0, "bits": 3631402575360, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091594.423608, "value": 4.599900722503662, "epoch": 56.0, "bits": 3631402575360, "split": "test"}
+{"name": "last_perplexity", "time": 1796091594.423669, "value": 101.30171203613281, "epoch": 56.0, "bits": 3631402575360, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091594.4729917, "value": 4.866415500640869, "epoch": 56.0, "bits": 3631402575360, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091594.4730437, "value": 132.14453125, "epoch": 56.0, "bits": 3631402575360, "split": "test"}
+{"name": "effective_lr", "time": 1796091596.42829, "epoch": 56.957142857142856, "value": 0.14176426389849658, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091596.4284182, "epoch": 56.957142857142856, "value": 0.014222821220755577, "weight": "rnn.bias_ih_l0"}
+{"name": "cross_entropy", "time": 1796091596.4771388, "value": 4.199286460876465, "epoch": 57.0, "bits": 3696249049920, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091596.4771922, "value": 4.199286460876465, "epoch": 57.0, "bits": 3696249049920, "split": "train"}
+{"name": "perplexity", "time": 1796091596.4772313, "value": 67.41146087646484, "epoch": 57.0, "bits": 3696249049920, "split": "train"}
+{"name": "last_perplexity", "time": 1796091596.4772627, "value": 67.41146087646484, "epoch": 57.0, "bits": 3696249049920, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091596.5246887, "value": 4.599273681640625, "epoch": 57.0, "bits": 3696249049920, "split": "test"}
+{"name": "last_perplexity", "time": 1796091596.5247412, "value": 101.26990509033203, "epoch": 57.0, "bits": 3696249049920, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091596.5740101, "value": 4.8723955154418945, "epoch": 57.0, "bits": 3696249049920, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091596.574062, "value": 132.86349487304688, "epoch": 57.0, "bits": 3696249049920, "split": "test"}
+{"name": "effective_lr", "time": 1796091597.9243143, "epoch": 57.65714285714286, "value": 0.03484049102350857, "weight": "rnn.bias_ih_l2"}
+{"name": "grad_norm", "time": 1796091597.924439, "epoch": 57.65714285714286, "value": 0.021147828549146652, "weight": "rnn.bias_ih_l2"}
+{"name": "timer", "time": 1796091598.1607397, "epoch": 57.77142857142857, "value": 0.02837538719177246, "event": "batch"}
+{"name": "cross_entropy", "time": 1796091598.5771358, "value": 4.176571846008301, "epoch": 58.0, "bits": 3761095524480, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091598.5772011, "value": 4.176571846008301, "epoch": 58.0, "bits": 3761095524480, "split": "train"}
+{"name": "perplexity", "time": 1796091598.577296, "value": 65.84434509277344, "epoch": 58.0, "bits": 3761095524480, "split": "train"}
+{"name": "last_perplexity", "time": 1796091598.5773368, "value": 65.84434509277344, "epoch": 58.0, "bits": 3761095524480, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091598.6247976, "value": 4.614543914794922, "epoch": 58.0, "bits": 3761095524480, "split": "test"}
+{"name": "last_perplexity", "time": 1796091598.6248553, "value": 102.855224609375, "epoch": 58.0, "bits": 3761095524480, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091598.6741478, "value": 4.889697551727295, "epoch": 58.0, "bits": 3761095524480, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091598.6742053, "value": 135.16763305664062, "epoch": 58.0, "bits": 3761095524480, "split": "test"}
+{"name": "effective_lr", "time": 1796091599.64785, "epoch": 58.47142857142857, "value": 0.14019399689197504, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091599.6479607, "epoch": 58.47142857142857, "value": 0.013945119455456734, "weight": "rnn.bias_ih_l0"}
+{"name": "cross_entropy", "time": 1796091600.6760473, "value": 4.1604132652282715, "epoch": 59.0, "bits": 3825941999040, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091600.6761143, "value": 4.1604132652282715, "epoch": 59.0, "bits": 3825941999040, "split": "train"}
+{"name": "perplexity", "time": 1796091600.6761546, "value": 64.81273651123047, "epoch": 59.0, "bits": 3825941999040, "split": "train"}
+{"name": "last_perplexity", "time": 1796091600.6761894, "value": 64.81273651123047, "epoch": 59.0, "bits": 3825941999040, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091600.7236857, "value": 4.605739593505859, "epoch": 59.0, "bits": 3825941999040, "split": "test"}
+{"name": "last_perplexity", "time": 1796091600.7237427, "value": 101.90274810791016, "epoch": 59.0, "bits": 3825941999040, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091600.7729754, "value": 4.888980865478516, "epoch": 59.0, "bits": 3825941999040, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091600.7730272, "value": 135.09271240234375, "epoch": 59.0, "bits": 3825941999040, "split": "test"}
+{"name": "cross_entropy", "time": 1796091602.7788804, "value": 4.15010404586792, "epoch": 60.0, "bits": 3890788473600, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091602.7789521, "value": 4.15010404586792, "epoch": 60.0, "bits": 3890788473600, "split": "train"}
+{"name": "perplexity", "time": 1796091602.7789924, "value": 64.16476440429688, "epoch": 60.0, "bits": 3890788473600, "split": "train"}
+{"name": "last_perplexity", "time": 1796091602.7790277, "value": 64.16476440429688, "epoch": 60.0, "bits": 3890788473600, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091602.8264894, "value": 4.58521842956543, "epoch": 60.0, "bits": 3890788473600, "split": "test"}
+{"name": "last_perplexity", "time": 1796091602.8265479, "value": 99.88711547851562, "epoch": 60.0, "bits": 3890788473600, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091602.875738, "value": 4.865604400634766, "epoch": 60.0, "bits": 3890788473600, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091602.8757899, "value": 132.09474182128906, "epoch": 60.0, "bits": 3890788473600, "split": "test"}
+{"name": "timer", "time": 1796091604.5795767, "epoch": 60.82857142857143, "value": 0.02890157699584961, "event": "batch"}
+{"name": "cross_entropy", "time": 1796091604.880669, "value": 4.025398254394531, "epoch": 61.0, "bits": 3955634948160, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091604.8807287, "value": 4.025398254394531, "epoch": 61.0, "bits": 3955634948160, "split": "train"}
+{"name": "perplexity", "time": 1796091604.8807654, "value": 56.72832489013672, "epoch": 61.0, "bits": 3955634948160, "split": "train"}
+{"name": "last_perplexity", "time": 1796091604.8807967, "value": 56.72832489013672, "epoch": 61.0, "bits": 3955634948160, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091604.9283128, "value": 4.538046836853027, "epoch": 61.0, "bits": 3955634948160, "split": "test"}
+{"name": "last_perplexity", "time": 1796091604.9283657, "value": 95.3020248413086, "epoch": 61.0, "bits": 3955634948160, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091604.9776144, "value": 4.8108062744140625, "epoch": 61.0, "bits": 3955634948160, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091604.977668, "value": 125.05652618408203, "epoch": 61.0, "bits": 3955634948160, "split": "test"}
+{"name": "effective_lr", "time": 1796091606.0719254, "epoch": 61.52857142857143, "value": 1.4857929173377515e-05, "weight": "encoder.weight"}
+{"name": "grad_norm", "time": 1796091606.072195, "epoch": 61.52857142857143, "value": 0.24593505263328552, "weight": "encoder.weight"}
+{"name": "effective_lr", "time": 1796091606.6793804, "epoch": 61.82857142857143, "value": 0.00014146160323078976, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091606.6795044, "epoch": 61.82857142857143, "value": 0.15319998562335968, "weight": "rnn.weight_ih_l2"}
+{"name": "effective_lr", "time": 1796091606.7942786, "epoch": 61.885714285714286, "value": 0.0002614977086698895, "weight": "rnn.weight_ih_l0"}
+{"name": "grad_norm", "time": 1796091606.7944007, "epoch": 61.885714285714286, "value": 0.050158873200416565, "weight": "rnn.weight_ih_l0"}
+{"name": "cross_entropy", "time": 1796091606.9872594, "value": 4.010698318481445, "epoch": 62.0, "bits": 4020481422720, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091606.987318, "value": 4.010698318481445, "epoch": 62.0, "bits": 4020481422720, "split": "train"}
+{"name": "perplexity", "time": 1796091606.9873579, "value": 55.87726593017578, "epoch": 62.0, "bits": 4020481422720, "split": "train"}
+{"name": "last_perplexity", "time": 1796091606.9873927, "value": 55.87726593017578, "epoch": 62.0, "bits": 4020481422720, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091607.0348127, "value": 4.534584045410156, "epoch": 62.0, "bits": 4020481422720, "split": "test"}
+{"name": "last_perplexity", "time": 1796091607.034867, "value": 94.98159790039062, "epoch": 62.0, "bits": 4020481422720, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091607.0842564, "value": 4.80264139175415, "epoch": 62.0, "bits": 4020481422720, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091607.0843167, "value": 123.89913940429688, "epoch": 62.0, "bits": 4020481422720, "split": "test"}
+{"name": "effective_lr", "time": 1796091607.2238672, "epoch": 62.05714285714286, "value": 0.000261462261320482, "weight": "rnn.weight_ih_l0"}
+{"name": "grad_norm", "time": 1796091607.2240028, "epoch": 62.05714285714286, "value": 0.05550135299563408, "weight": "rnn.weight_ih_l0"}
+{"name": "effective_lr", "time": 1796091608.8978796, "epoch": 62.885714285714286, "value": 0.000829262975414433, "weight": "rnn.weight_hh_l0"}
+{"name": "grad_norm", "time": 1796091608.8980148, "epoch": 62.885714285714286, "value": 0.06913979351520538, "weight": "rnn.weight_hh_l0"}
+{"name": "cross_entropy", "time": 1796091609.0913835, "value": 4.002216815948486, "epoch": 63.0, "bits": 4085327897280, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091609.0914466, "value": 4.002216815948486, "epoch": 63.0, "bits": 4085327897280, "split": "train"}
+{"name": "perplexity", "time": 1796091609.0914872, "value": 55.397377014160156, "epoch": 63.0, "bits": 4085327897280, "split": "train"}
+{"name": "last_perplexity", "time": 1796091609.0915222, "value": 55.397377014160156, "epoch": 63.0, "bits": 4085327897280, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091609.1389232, "value": 4.5335516929626465, "epoch": 63.0, "bits": 4085327897280, "split": "test"}
+{"name": "last_perplexity", "time": 1796091609.1389782, "value": 94.88780212402344, "epoch": 63.0, "bits": 4085327897280, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091609.1882398, "value": 4.805883407592773, "epoch": 63.0, "bits": 4085327897280, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091609.1883366, "value": 124.46155548095703, "epoch": 63.0, "bits": 4085327897280, "split": "test"}
+{"name": "effective_lr", "time": 1796091611.1456275, "epoch": 63.957142857142856, "value": 0.00014133256496908097, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091611.145752, "epoch": 63.957142857142856, "value": 0.15385262668132782, "weight": "rnn.weight_ih_l2"}
+{"name": "cross_entropy", "time": 1796091611.1942346, "value": 3.9986939430236816, "epoch": 64.0, "bits": 4150174371840, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091611.194293, "value": 3.9986939430236816, "epoch": 64.0, "bits": 4150174371840, "split": "train"}
+{"name": "perplexity", "time": 1796091611.1943328, "value": 55.20183563232422, "epoch": 64.0, "bits": 4150174371840, "split": "train"}
+{"name": "last_perplexity", "time": 1796091611.1943672, "value": 55.20183563232422, "epoch": 64.0, "bits": 4150174371840, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091611.2419744, "value": 4.531951427459717, "epoch": 64.0, "bits": 4150174371840, "split": "test"}
+{"name": "last_perplexity", "time": 1796091611.242031, "value": 94.73516082763672, "epoch": 64.0, "bits": 4150174371840, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091611.2913654, "value": 4.800841331481934, "epoch": 64.0, "bits": 4150174371840, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091611.2914176, "value": 123.76934814453125, "epoch": 64.0, "bits": 4150174371840, "split": "test"}
+{"name": "effective_lr", "time": 1796091611.3723924, "epoch": 64.02857142857142, "value": 0.013982492739267218, "weight": "rnn.bias_ih_l0"}
+{"name": "grad_norm", "time": 1796091611.3724947, "epoch": 64.02857142857142, "value": 0.012529293075203896, "weight": "rnn.bias_ih_l0"}
+{"name": "effective_lr", "time": 1796091611.5449011, "epoch": 64.11428571428571, "value": 0.0002125057414234002, "weight": "rnn.weight_hh_l1"}
+{"name": "grad_norm", "time": 1796091611.5450242, "epoch": 64.11428571428571, "value": 0.10869505256414413, "weight": "rnn.weight_hh_l1"}
+{"name": "cross_entropy", "time": 1796091613.2943852, "value": 3.995806932449341, "epoch": 65.0, "bits": 4215020846400, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091613.294456, "value": 3.995806932449341, "epoch": 65.0, "bits": 4215020846400, "split": "train"}
+{"name": "perplexity", "time": 1796091613.2944958, "value": 55.03583526611328, "epoch": 65.0, "bits": 4215020846400, "split": "train"}
+{"name": "last_perplexity", "time": 1796091613.294531, "value": 55.03583526611328, "epoch": 65.0, "bits": 4215020846400, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091613.3419495, "value": 4.531121253967285, "epoch": 65.0, "bits": 4215020846400, "split": "test"}
+{"name": "last_perplexity", "time": 1796091613.3420022, "value": 94.6582260131836, "epoch": 65.0, "bits": 4215020846400, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091613.391292, "value": 4.806936264038086, "epoch": 65.0, "bits": 4215020846400, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091613.3913448, "value": 124.54041290283203, "epoch": 65.0, "bits": 4215020846400, "split": "test"}
+{"name": "effective_lr", "time": 1796091614.889385, "epoch": 65.72857142857143, "value": 0.0002120223845375948, "weight": "rnn.weight_hh_l1"}
+{"name": "grad_norm", "time": 1796091614.8895693, "epoch": 65.72857142857143, "value": 0.11256520450115204, "weight": "rnn.weight_hh_l1"}
+{"name": "cross_entropy", "time": 1796091615.397376, "value": 3.991227388381958, "epoch": 66.0, "bits": 4279867320960, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091615.3974373, "value": 3.991227388381958, "epoch": 66.0, "bits": 4279867320960, "split": "train"}
+{"name": "perplexity", "time": 1796091615.3974798, "value": 54.78799819946289, "epoch": 66.0, "bits": 4279867320960, "split": "train"}
+{"name": "last_perplexity", "time": 1796091615.3975136, "value": 54.78799819946289, "epoch": 66.0, "bits": 4279867320960, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091615.4449315, "value": 4.530939102172852, "epoch": 66.0, "bits": 4279867320960, "split": "test"}
+{"name": "last_perplexity", "time": 1796091615.445022, "value": 94.6506576538086, "epoch": 66.0, "bits": 4279867320960, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091615.4942148, "value": 4.802316188812256, "epoch": 66.0, "bits": 4279867320960, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091615.4942665, "value": 123.96342468261719, "epoch": 66.0, "bits": 4279867320960, "split": "test"}
+{"name": "cross_entropy", "time": 1796091617.4975858, "value": 3.9872937202453613, "epoch": 67.0, "bits": 4344713795520, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091617.4976563, "value": 3.9872937202453613, "epoch": 67.0, "bits": 4344713795520, "split": "train"}
+{"name": "perplexity", "time": 1796091617.4976964, "value": 54.55937194824219, "epoch": 67.0, "bits": 4344713795520, "split": "train"}
+{"name": "last_perplexity", "time": 1796091617.4977307, "value": 54.55937194824219, "epoch": 67.0, "bits": 4344713795520, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091617.545045, "value": 4.530147075653076, "epoch": 67.0, "bits": 4344713795520, "split": "test"}
+{"name": "last_perplexity", "time": 1796091617.5451038, "value": 94.57286071777344, "epoch": 67.0, "bits": 4344713795520, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091617.5943005, "value": 4.8028364181518555, "epoch": 67.0, "bits": 4344713795520, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091617.5943527, "value": 124.08599853515625, "epoch": 67.0, "bits": 4344713795520, "split": "test"}
+{"name": "cross_entropy", "time": 1796091619.5987327, "value": 3.9847023487091064, "epoch": 68.0, "bits": 4409560270080, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091619.5988073, "value": 3.9847023487091064, "epoch": 68.0, "bits": 4409560270080, "split": "train"}
+{"name": "perplexity", "time": 1796091619.5988476, "value": 54.42869186401367, "epoch": 68.0, "bits": 4409560270080, "split": "train"}
+{"name": "last_perplexity", "time": 1796091619.5988827, "value": 54.42869186401367, "epoch": 68.0, "bits": 4409560270080, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091619.6462464, "value": 4.529693603515625, "epoch": 68.0, "bits": 4409560270080, "split": "test"}
+{"name": "last_perplexity", "time": 1796091619.6462991, "value": 94.53253936767578, "epoch": 68.0, "bits": 4409560270080, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091619.6954777, "value": 4.801730632781982, "epoch": 68.0, "bits": 4409560270080, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091619.6955295, "value": 123.89607238769531, "epoch": 68.0, "bits": 4409560270080, "split": "test"}
+{"name": "effective_lr", "time": 1796091619.7198517, "epoch": 68.0, "value": 0.000179664133006024, "weight": "rnn.weight_hh_l2"}
+{"name": "grad_norm", "time": 1796091619.7199607, "epoch": 68.0, "value": 0.12921921908855438, "weight": "rnn.weight_hh_l2"}
+{"name": "effective_lr", "time": 1796091621.1038406, "epoch": 68.68571428571428, "value": 0.0001795091120801769, "weight": "rnn.weight_hh_l2"}
+{"name": "grad_norm", "time": 1796091621.103973, "epoch": 68.68571428571428, "value": 0.12853887677192688, "weight": "rnn.weight_hh_l2"}
+{"name": "cross_entropy", "time": 1796091621.700592, "value": 3.981726884841919, "epoch": 69.0, "bits": 4474406744640, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091621.70065, "value": 3.981726884841919, "epoch": 69.0, "bits": 4474406744640, "split": "train"}
+{"name": "perplexity", "time": 1796091621.7006855, "value": 54.24908447265625, "epoch": 69.0, "bits": 4474406744640, "split": "train"}
+{"name": "last_perplexity", "time": 1796091621.700717, "value": 54.24908447265625, "epoch": 69.0, "bits": 4474406744640, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091621.7481692, "value": 4.529315948486328, "epoch": 69.0, "bits": 4474406744640, "split": "test"}
+{"name": "last_perplexity", "time": 1796091621.7482204, "value": 94.4973373413086, "epoch": 69.0, "bits": 4474406744640, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091621.7975101, "value": 4.8040971755981445, "epoch": 69.0, "bits": 4474406744640, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091621.7975628, "value": 124.21572875976562, "epoch": 69.0, "bits": 4474406744640, "split": "test"}
+{"name": "effective_lr", "time": 1796091622.7171745, "epoch": 69.44285714285714, "value": 1.4767617821777959e-05, "weight": "encoder.weight"}
+{"name": "grad_norm", "time": 1796091622.7174764, "epoch": 69.44285714285714, "value": 0.25036758184432983, "weight": "encoder.weight"}
+{"name": "effective_lr", "time": 1796091623.4379318, "epoch": 69.8, "value": 0.0035486303198932144, "weight": "rnn.bias_ih_l2"}
+{"name": "grad_norm", "time": 1796091623.4380364, "epoch": 69.8, "value": 0.01796458102762699, "weight": "rnn.bias_ih_l2"}
+{"name": "cross_entropy", "time": 1796091623.8037279, "value": 3.9784793853759766, "epoch": 70.0, "bits": 4539253219200, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091623.803787, "value": 3.9784793853759766, "epoch": 70.0, "bits": 4539253219200, "split": "train"}
+{"name": "perplexity", "time": 1796091623.803823, "value": 54.07252502441406, "epoch": 70.0, "bits": 4539253219200, "split": "train"}
+{"name": "last_perplexity", "time": 1796091623.8038547, "value": 54.07252502441406, "epoch": 70.0, "bits": 4539253219200, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091623.8512468, "value": 4.5288166999816895, "epoch": 70.0, "bits": 4539253219200, "split": "test"}
+{"name": "last_perplexity", "time": 1796091623.8513036, "value": 94.4453125, "epoch": 70.0, "bits": 4539253219200, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091623.9006424, "value": 4.801321029663086, "epoch": 70.0, "bits": 4539253219200, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091623.9006946, "value": 123.79057312011719, "epoch": 70.0, "bits": 4539253219200, "split": "test"}
+{"name": "timer", "time": 1796091624.8552508, "epoch": 70.45714285714286, "value": 0.029217004776000977, "event": "batch"}
+{"name": "cross_entropy", "time": 1796091625.9058795, "value": 3.9764761924743652, "epoch": 71.0, "bits": 4604099693760, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091625.9059467, "value": 3.9764761924743652, "epoch": 71.0, "bits": 4604099693760, "split": "train"}
+{"name": "perplexity", "time": 1796091625.905987, "value": 53.97651290893555, "epoch": 71.0, "bits": 4604099693760, "split": "train"}
+{"name": "last_perplexity", "time": 1796091625.9060218, "value": 53.97651290893555, "epoch": 71.0, "bits": 4604099693760, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091625.953481, "value": 4.528995037078857, "epoch": 71.0, "bits": 4604099693760, "split": "test"}
+{"name": "last_perplexity", "time": 1796091625.953539, "value": 94.4725112915039, "epoch": 71.0, "bits": 4604099693760, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091626.0028236, "value": 4.803618431091309, "epoch": 71.0, "bits": 4604099693760, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091626.0028756, "value": 124.09480285644531, "epoch": 71.0, "bits": 4604099693760, "split": "test"}
+{"name": "effective_lr", "time": 1796091626.6908448, "epoch": 71.32857142857142, "value": 0.00014093146953603558, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091626.6909633, "epoch": 71.32857142857142, "value": 0.15684540569782257, "weight": "rnn.weight_ih_l2"}
+{"name": "cross_entropy", "time": 1796091628.009848, "value": 3.9729678630828857, "epoch": 72.0, "bits": 4668946168320, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091628.0099163, "value": 3.9729678630828857, "epoch": 72.0, "bits": 4668946168320, "split": "train"}
+{"name": "perplexity", "time": 1796091628.0099564, "value": 53.786476135253906, "epoch": 72.0, "bits": 4668946168320, "split": "train"}
+{"name": "last_perplexity", "time": 1796091628.0099907, "value": 53.786476135253906, "epoch": 72.0, "bits": 4668946168320, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091628.0575092, "value": 4.52791690826416, "epoch": 72.0, "bits": 4668946168320, "split": "test"}
+{"name": "last_perplexity", "time": 1796091628.057619, "value": 94.37030792236328, "epoch": 72.0, "bits": 4668946168320, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091628.1068728, "value": 4.804825782775879, "epoch": 72.0, "bits": 4668946168320, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091628.1069245, "value": 124.27383422851562, "epoch": 72.0, "bits": 4668946168320, "split": "test"}
+{"name": "effective_lr", "time": 1796091629.258864, "epoch": 72.55714285714286, "value": 0.007977575375135418, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091629.258991, "epoch": 72.55714285714286, "value": 0.015478959307074547, "weight": "rnn.bias_hh_l1"}
+{"name": "effective_lr", "time": 1796091629.3165212, "epoch": 72.58571428571429, "value": 0.007977213092084042, "weight": "rnn.bias_hh_l1"}
+{"name": "grad_norm", "time": 1796091629.3166218, "epoch": 72.58571428571429, "value": 0.016785793006420135, "weight": "rnn.bias_hh_l1"}
+{"name": "cross_entropy", "time": 1796091630.114438, "value": 3.9705867767333984, "epoch": 73.0, "bits": 4733792642880, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091630.1145022, "value": 3.9705867767333984, "epoch": 73.0, "bits": 4733792642880, "split": "train"}
+{"name": "perplexity", "time": 1796091630.114541, "value": 53.66154098510742, "epoch": 73.0, "bits": 4733792642880, "split": "train"}
+{"name": "last_perplexity", "time": 1796091630.1145754, "value": 53.66154098510742, "epoch": 73.0, "bits": 4733792642880, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091630.1619725, "value": 4.5272722244262695, "epoch": 73.0, "bits": 4733792642880, "split": "test"}
+{"name": "last_perplexity", "time": 1796091630.1620247, "value": 94.30960083007812, "epoch": 73.0, "bits": 4733792642880, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091630.2112806, "value": 4.804691314697266, "epoch": 73.0, "bits": 4733792642880, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091630.2113318, "value": 124.29166412353516, "epoch": 73.0, "bits": 4733792642880, "split": "test"}
+{"name": "effective_lr", "time": 1796091630.437002, "epoch": 73.1, "value": 0.00014083258048293532, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091630.4371321, "epoch": 73.1, "value": 0.16438303887844086, "weight": "rnn.weight_ih_l2"}
+{"name": "effective_lr", "time": 1796091630.5232635, "epoch": 73.14285714285714, "value": 0.014034640208102009, "weight": "rnn.bias_hh_l0"}
+{"name": "grad_norm", "time": 1796091630.5233707, "epoch": 73.14285714285714, "value": 0.012496630661189556, "weight": "rnn.bias_hh_l0"}
+{"name": "effective_lr", "time": 1796091630.9570727, "epoch": 73.35714285714286, "value": 0.00027157627030832487, "weight": "rnn.weight_ih_l1"}
+{"name": "grad_norm", "time": 1796091630.9571984, "epoch": 73.35714285714286, "value": 0.10370934754610062, "weight": "rnn.weight_ih_l1"}
+{"name": "cross_entropy", "time": 1796091632.2168622, "value": 3.9679203033447266, "epoch": 74.0, "bits": 4798639117440, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091632.2169294, "value": 3.9679203033447266, "epoch": 74.0, "bits": 4798639117440, "split": "train"}
+{"name": "perplexity", "time": 1796091632.216969, "value": 53.50709915161133, "epoch": 74.0, "bits": 4798639117440, "split": "train"}
+{"name": "last_perplexity", "time": 1796091632.2170033, "value": 53.50709915161133, "epoch": 74.0, "bits": 4798639117440, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091632.264344, "value": 4.527227878570557, "epoch": 74.0, "bits": 4798639117440, "split": "test"}
+{"name": "last_perplexity", "time": 1796091632.2643962, "value": 94.30091857910156, "epoch": 74.0, "bits": 4798639117440, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091632.313622, "value": 4.804479122161865, "epoch": 74.0, "bits": 4798639117440, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091632.3136754, "value": 124.29003143310547, "epoch": 74.0, "bits": 4798639117440, "split": "test"}
+{"name": "cross_entropy", "time": 1796091634.3173556, "value": 3.966060161590576, "epoch": 75.0, "bits": 4863485592000, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091634.31743, "value": 3.966060161590576, "epoch": 75.0, "bits": 4863485592000, "split": "train"}
+{"name": "perplexity", "time": 1796091634.3174706, "value": 53.40712356567383, "epoch": 75.0, "bits": 4863485592000, "split": "train"}
+{"name": "last_perplexity", "time": 1796091634.3175054, "value": 53.40712356567383, "epoch": 75.0, "bits": 4863485592000, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091634.36513, "value": 4.526677131652832, "epoch": 75.0, "bits": 4863485592000, "split": "test"}
+{"name": "last_perplexity", "time": 1796091634.3651855, "value": 94.25823974609375, "epoch": 75.0, "bits": 4863485592000, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091634.414464, "value": 4.802842140197754, "epoch": 75.0, "bits": 4863485592000, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091634.4145162, "value": 124.00032043457031, "epoch": 75.0, "bits": 4863485592000, "split": "test"}
+{"name": "effective_lr", "time": 1796091634.870242, "epoch": 75.21428571428571, "value": 0.00018445278570192088, "weight": "decoder.bias"}
+{"name": "grad_norm", "time": 1796091634.870366, "epoch": 75.21428571428571, "value": 0.022955207154154778, "weight": "decoder.bias"}
+{"name": "effective_lr", "time": 1796091636.0811367, "epoch": 75.81428571428572, "value": 0.00027150641047673585, "weight": "rnn.weight_ih_l1"}
+{"name": "grad_norm", "time": 1796091636.0812552, "epoch": 75.81428571428572, "value": 0.0997445359826088, "weight": "rnn.weight_ih_l1"}
+{"name": "cross_entropy", "time": 1796091636.4185572, "value": 3.962904691696167, "epoch": 76.0, "bits": 4928332066560, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091636.4186192, "value": 3.962904691696167, "epoch": 76.0, "bits": 4928332066560, "split": "train"}
+{"name": "perplexity", "time": 1796091636.4186592, "value": 53.24459457397461, "epoch": 76.0, "bits": 4928332066560, "split": "train"}
+{"name": "last_perplexity", "time": 1796091636.4186957, "value": 53.24459457397461, "epoch": 76.0, "bits": 4928332066560, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091636.4661136, "value": 4.526439666748047, "epoch": 76.0, "bits": 4928332066560, "split": "test"}
+{"name": "last_perplexity", "time": 1796091636.4661705, "value": 94.23435974121094, "epoch": 76.0, "bits": 4928332066560, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091636.5154078, "value": 4.802392959594727, "epoch": 76.0, "bits": 4928332066560, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091636.5154595, "value": 123.99769592285156, "epoch": 76.0, "bits": 4928332066560, "split": "test"}
+{"name": "cross_entropy", "time": 1796091638.5205855, "value": 3.9597530364990234, "epoch": 77.0, "bits": 4993178541120, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091638.5206842, "value": 3.9597530364990234, "epoch": 77.0, "bits": 4993178541120, "split": "train"}
+{"name": "perplexity", "time": 1796091638.5207257, "value": 53.074310302734375, "epoch": 77.0, "bits": 4993178541120, "split": "train"}
+{"name": "last_perplexity", "time": 1796091638.5207608, "value": 53.074310302734375, "epoch": 77.0, "bits": 4993178541120, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091638.5681458, "value": 4.52625036239624, "epoch": 77.0, "bits": 4993178541120, "split": "test"}
+{"name": "last_perplexity", "time": 1796091638.568202, "value": 94.21621704101562, "epoch": 77.0, "bits": 4993178541120, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091638.6174116, "value": 4.807740211486816, "epoch": 77.0, "bits": 4993178541120, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091638.6174643, "value": 124.57084655761719, "epoch": 77.0, "bits": 4993178541120, "split": "test"}
+{"name": "effective_lr", "time": 1796091639.101855, "epoch": 77.22857142857143, "value": 0.003595760785089106, "weight": "rnn.bias_hh_l2"}
+{"name": "grad_norm", "time": 1796091639.1020265, "epoch": 77.22857142857143, "value": 0.019774585962295532, "weight": "rnn.bias_hh_l2"}
+{"name": "timer", "time": 1796091640.459652, "epoch": 77.9, "value": 0.004696369171142578, "event": "batch.reduce"}
+{"name": "cross_entropy", "time": 1796091640.6192825, "value": 3.9586145877838135, "epoch": 78.0, "bits": 5058025015680, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091640.6193378, "value": 3.9586145877838135, "epoch": 78.0, "bits": 5058025015680, "split": "train"}
+{"name": "perplexity", "time": 1796091640.6193738, "value": 53.01573181152344, "epoch": 78.0, "bits": 5058025015680, "split": "train"}
+{"name": "last_perplexity", "time": 1796091640.6194046, "value": 53.01573181152344, "epoch": 78.0, "bits": 5058025015680, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091640.666821, "value": 4.525496959686279, "epoch": 78.0, "bits": 5058025015680, "split": "test"}
+{"name": "last_perplexity", "time": 1796091640.666873, "value": 94.14334869384766, "epoch": 78.0, "bits": 5058025015680, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091640.7160406, "value": 4.805130958557129, "epoch": 78.0, "bits": 5058025015680, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091640.7160928, "value": 124.35352325439453, "epoch": 78.0, "bits": 5058025015680, "split": "test"}
+{"name": "effective_lr", "time": 1796091642.1537008, "epoch": 78.7, "value": 0.0008110393438873662, "weight": "rnn.weight_hh_l0"}
+{"name": "grad_norm", "time": 1796091642.1538365, "epoch": 78.7, "value": 0.07203309237957001, "weight": "rnn.weight_hh_l0"}
+{"name": "cross_entropy", "time": 1796091642.7213726, "value": 3.956857681274414, "epoch": 79.0, "bits": 5122871490240, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091642.721429, "value": 3.956857681274414, "epoch": 79.0, "bits": 5122871490240, "split": "train"}
+{"name": "perplexity", "time": 1796091642.721465, "value": 52.91716003417969, "epoch": 79.0, "bits": 5122871490240, "split": "train"}
+{"name": "last_perplexity", "time": 1796091642.7214966, "value": 52.91716003417969, "epoch": 79.0, "bits": 5122871490240, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091642.7691183, "value": 4.525213241577148, "epoch": 79.0, "bits": 5122871490240, "split": "test"}
+{"name": "last_perplexity", "time": 1796091642.7691758, "value": 94.11913299560547, "epoch": 79.0, "bits": 5122871490240, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091642.8185024, "value": 4.800928115844727, "epoch": 79.0, "bits": 5122871490240, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091642.8185542, "value": 123.70289611816406, "epoch": 79.0, "bits": 5122871490240, "split": "test"}
+{"name": "effective_lr", "time": 1796091644.803253, "epoch": 79.97142857142858, "value": 0.007953422873538596, "weight": "rnn.bias_ih_l1"}
+{"name": "grad_norm", "time": 1796091644.8034253, "epoch": 79.97142857142858, "value": 0.016230367124080658, "weight": "rnn.bias_ih_l1"}
+{"name": "cross_entropy", "time": 1796091644.8229349, "value": 3.953227996826172, "epoch": 80.0, "bits": 5187717964800, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091644.8229957, "value": 3.953227996826172, "epoch": 80.0, "bits": 5187717964800, "split": "train"}
+{"name": "perplexity", "time": 1796091644.8230388, "value": 52.73396682739258, "epoch": 80.0, "bits": 5187717964800, "split": "train"}
+{"name": "last_perplexity", "time": 1796091644.8230746, "value": 52.73396682739258, "epoch": 80.0, "bits": 5187717964800, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091644.8704455, "value": 4.525143146514893, "epoch": 80.0, "bits": 5187717964800, "split": "test"}
+{"name": "last_perplexity", "time": 1796091644.8705041, "value": 94.11405944824219, "epoch": 80.0, "bits": 5187717964800, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091644.9197953, "value": 4.800310134887695, "epoch": 80.0, "bits": 5187717964800, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091644.9198472, "value": 123.7640151977539, "epoch": 80.0, "bits": 5187717964800, "split": "test"}
+{"name": "cross_entropy", "time": 1796091646.92569, "value": 3.947697162628174, "epoch": 81.0, "bits": 5252564439360, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091646.925755, "value": 3.947697162628174, "epoch": 81.0, "bits": 5252564439360, "split": "train"}
+{"name": "perplexity", "time": 1796091646.925791, "value": 52.451805114746094, "epoch": 81.0, "bits": 5252564439360, "split": "train"}
+{"name": "last_perplexity", "time": 1796091646.925822, "value": 52.451805114746094, "epoch": 81.0, "bits": 5252564439360, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091646.9732728, "value": 4.523721694946289, "epoch": 81.0, "bits": 5252564439360, "split": "test"}
+{"name": "last_perplexity", "time": 1796091646.9733307, "value": 93.9827651977539, "epoch": 81.0, "bits": 5252564439360, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091647.0226543, "value": 4.80094051361084, "epoch": 81.0, "bits": 5252564439360, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091647.0227118, "value": 123.73393249511719, "epoch": 81.0, "bits": 5252564439360, "split": "test"}
+{"name": "cross_entropy", "time": 1796091649.029092, "value": 3.9480526447296143, "epoch": 82.0, "bits": 5317410913920, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091649.0291677, "value": 3.9480526447296143, "epoch": 82.0, "bits": 5317410913920, "split": "train"}
+{"name": "perplexity", "time": 1796091649.0292084, "value": 52.46327590942383, "epoch": 82.0, "bits": 5317410913920, "split": "train"}
+{"name": "last_perplexity", "time": 1796091649.029249, "value": 52.46327590942383, "epoch": 82.0, "bits": 5317410913920, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091649.0765789, "value": 4.52306604385376, "epoch": 82.0, "bits": 5317410913920, "split": "test"}
+{"name": "last_perplexity", "time": 1796091649.0766306, "value": 93.9200210571289, "epoch": 82.0, "bits": 5317410913920, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091649.1259055, "value": 4.800551414489746, "epoch": 82.0, "bits": 5317410913920, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091649.125957, "value": 123.74068450927734, "epoch": 82.0, "bits": 5317410913920, "split": "test"}
+{"name": "cross_entropy", "time": 1796091651.1315894, "value": 3.9473607540130615, "epoch": 83.0, "bits": 5382257388480, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091651.13166, "value": 3.9473607540130615, "epoch": 83.0, "bits": 5382257388480, "split": "train"}
+{"name": "perplexity", "time": 1796091651.1316998, "value": 52.43815231323242, "epoch": 83.0, "bits": 5382257388480, "split": "train"}
+{"name": "last_perplexity", "time": 1796091651.131736, "value": 52.43815231323242, "epoch": 83.0, "bits": 5382257388480, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091651.179081, "value": 4.5229105949401855, "epoch": 83.0, "bits": 5382257388480, "split": "test"}
+{"name": "last_perplexity", "time": 1796091651.1791332, "value": 93.90504455566406, "epoch": 83.0, "bits": 5382257388480, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091651.228385, "value": 4.807546138763428, "epoch": 83.0, "bits": 5382257388480, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091651.2284372, "value": 124.70618438720703, "epoch": 83.0, "bits": 5382257388480, "split": "test"}
+{"name": "effective_lr", "time": 1796091652.6964135, "epoch": 83.71428571428571, "value": 1.404506878569821e-05, "weight": "rnn.weight_ih_l2"}
+{"name": "grad_norm", "time": 1796091652.6965384, "epoch": 83.71428571428571, "value": 0.1565350890159607, "weight": "rnn.weight_ih_l2"}
+{"name": "effective_lr", "time": 1796091653.1864746, "epoch": 83.95714285714286, "value": 2.7138264085657998e-05, "weight": "rnn.weight_ih_l1"}
+{"name": "grad_norm", "time": 1796091653.186601, "epoch": 83.95714285714286, "value": 0.10737395286560059, "weight": "rnn.weight_ih_l1"}
+{"name": "cross_entropy", "time": 1796091653.2349641, "value": 3.9465293884277344, "epoch": 84.0, "bits": 5447103863040, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091653.2350872, "value": 3.9465293884277344, "epoch": 84.0, "bits": 5447103863040, "split": "train"}
+{"name": "perplexity", "time": 1796091653.2351255, "value": 52.39006042480469, "epoch": 84.0, "bits": 5447103863040, "split": "train"}
+{"name": "last_perplexity", "time": 1796091653.235157, "value": 52.39006042480469, "epoch": 84.0, "bits": 5447103863040, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091653.2826, "value": 4.522670269012451, "epoch": 84.0, "bits": 5447103863040, "split": "test"}
+{"name": "last_perplexity", "time": 1796091653.282652, "value": 93.88204956054688, "epoch": 84.0, "bits": 5447103863040, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091653.3318558, "value": 4.801205635070801, "epoch": 84.0, "bits": 5447103863040, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091653.331909, "value": 123.92678833007812, "epoch": 84.0, "bits": 5447103863040, "split": "test"}
+{"name": "cross_entropy", "time": 1796091655.3405356, "value": 3.9473671913146973, "epoch": 85.0, "bits": 5511950337600, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091655.3406057, "value": 3.9473671913146973, "epoch": 85.0, "bits": 5511950337600, "split": "train"}
+{"name": "perplexity", "time": 1796091655.3406415, "value": 52.42086410522461, "epoch": 85.0, "bits": 5511950337600, "split": "train"}
+{"name": "last_perplexity", "time": 1796091655.3406725, "value": 52.42086410522461, "epoch": 85.0, "bits": 5511950337600, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091655.3880584, "value": 4.522538661956787, "epoch": 85.0, "bits": 5511950337600, "split": "test"}
+{"name": "last_perplexity", "time": 1796091655.3881104, "value": 93.86872100830078, "epoch": 85.0, "bits": 5511950337600, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091655.4373732, "value": 4.798863887786865, "epoch": 85.0, "bits": 5511950337600, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091655.4374251, "value": 123.4971923828125, "epoch": 85.0, "bits": 5511950337600, "split": "test"}
+{"name": "effective_lr", "time": 1796091657.1657217, "epoch": 85.84285714285714, "value": 0.00035971419230763007, "weight": "rnn.bias_ih_l2"}
+{"name": "grad_norm", "time": 1796091657.165903, "epoch": 85.84285714285714, "value": 0.01967291720211506, "weight": "rnn.bias_ih_l2"}
+{"name": "cross_entropy", "time": 1796091657.4446645, "value": 3.946566343307495, "epoch": 86.0, "bits": 5576796812160, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091657.4447224, "value": 3.946566343307495, "epoch": 86.0, "bits": 5576796812160, "split": "train"}
+{"name": "perplexity", "time": 1796091657.444758, "value": 52.383934020996094, "epoch": 86.0, "bits": 5576796812160, "split": "train"}
+{"name": "last_perplexity", "time": 1796091657.4447887, "value": 52.383934020996094, "epoch": 86.0, "bits": 5576796812160, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091657.4921563, "value": 4.522542953491211, "epoch": 86.0, "bits": 5576796812160, "split": "test"}
+{"name": "last_perplexity", "time": 1796091657.492211, "value": 93.8678970336914, "epoch": 86.0, "bits": 5576796812160, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091657.5414424, "value": 4.801217555999756, "epoch": 86.0, "bits": 5576796812160, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091657.5414946, "value": 123.84597778320312, "epoch": 86.0, "bits": 5576796812160, "split": "test"}
+{"name": "cross_entropy", "time": 1796091659.5445797, "value": 3.946171283721924, "epoch": 87.0, "bits": 5641643286720, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091659.5446522, "value": 3.946171283721924, "epoch": 87.0, "bits": 5641643286720, "split": "train"}
+{"name": "perplexity", "time": 1796091659.5446892, "value": 52.361507415771484, "epoch": 87.0, "bits": 5641643286720, "split": "train"}
+{"name": "last_perplexity", "time": 1796091659.5447206, "value": 52.361507415771484, "epoch": 87.0, "bits": 5641643286720, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091659.5921474, "value": 4.522451400756836, "epoch": 87.0, "bits": 5641643286720, "split": "test"}
+{"name": "last_perplexity", "time": 1796091659.5922003, "value": 93.8603744506836, "epoch": 87.0, "bits": 5641643286720, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091659.641358, "value": 4.800675868988037, "epoch": 87.0, "bits": 5641643286720, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091659.641411, "value": 123.73961639404297, "epoch": 87.0, "bits": 5641643286720, "split": "test"}
+{"name": "cross_entropy", "time": 1796091661.6485023, "value": 3.944840431213379, "epoch": 88.0, "bits": 5706489761280, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091661.6485708, "value": 3.944840431213379, "epoch": 88.0, "bits": 5706489761280, "split": "train"}
+{"name": "perplexity", "time": 1796091661.648607, "value": 52.29005813598633, "epoch": 88.0, "bits": 5706489761280, "split": "train"}
+{"name": "last_perplexity", "time": 1796091661.6486378, "value": 52.29005813598633, "epoch": 88.0, "bits": 5706489761280, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091661.6960042, "value": 4.522418022155762, "epoch": 88.0, "bits": 5706489761280, "split": "test"}
+{"name": "last_perplexity", "time": 1796091661.6960561, "value": 93.85809326171875, "epoch": 88.0, "bits": 5706489761280, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091661.7452245, "value": 4.797516822814941, "epoch": 88.0, "bits": 5706489761280, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091661.745277, "value": 123.35372924804688, "epoch": 88.0, "bits": 5706489761280, "split": "test"}
+{"name": "cross_entropy", "time": 1796091663.7505941, "value": 3.945560932159424, "epoch": 89.0, "bits": 5771336235840, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091663.7506683, "value": 3.945560932159424, "epoch": 89.0, "bits": 5771336235840, "split": "train"}
+{"name": "perplexity", "time": 1796091663.750709, "value": 52.33140182495117, "epoch": 89.0, "bits": 5771336235840, "split": "train"}
+{"name": "last_perplexity", "time": 1796091663.7507439, "value": 52.33140182495117, "epoch": 89.0, "bits": 5771336235840, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091663.798095, "value": 4.522331237792969, "epoch": 89.0, "bits": 5771336235840, "split": "test"}
+{"name": "last_perplexity", "time": 1796091663.798147, "value": 93.8500747680664, "epoch": 89.0, "bits": 5771336235840, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091663.8474257, "value": 4.802830219268799, "epoch": 89.0, "bits": 5771336235840, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091663.8474813, "value": 124.08049011230469, "epoch": 89.0, "bits": 5771336235840, "split": "test"}
+{"name": "cross_entropy", "time": 1796091665.8550284, "value": 3.944880485534668, "epoch": 90.0, "bits": 5836182710400, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091665.855097, "value": 3.944880485534668, "epoch": 90.0, "bits": 5836182710400, "split": "train"}
+{"name": "perplexity", "time": 1796091665.8551326, "value": 52.29323196411133, "epoch": 90.0, "bits": 5836182710400, "split": "train"}
+{"name": "last_perplexity", "time": 1796091665.8551638, "value": 52.29323196411133, "epoch": 90.0, "bits": 5836182710400, "split": "train"}
+{"name": "last_cross_entropy", "time": 1796091665.902545, "value": 4.522336959838867, "epoch": 90.0, "bits": 5836182710400, "split": "test"}
+{"name": "last_perplexity", "time": 1796091665.9025962, "value": 93.85118103027344, "epoch": 90.0, "bits": 5836182710400, "split": "test"}
+{"name": "runavg_cross_entropy", "time": 1796091665.9518604, "value": 4.801535606384277, "epoch": 90.0, "bits": 5836182710400, "split": "test"}
+{"name": "runavg_perplexity", "time": 1796091665.9519126, "value": 123.87100219726562, "epoch": 90.0, "bits": 5836182710400, "split": "test"}
