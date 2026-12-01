@@ -228,7 +228,8 @@ by 45x (tp 2) and 32x (tp 4) (`results/nanogpt_tp/README.md`, second results bul
 - Total: about 24 node-hours (9.2 + 1.8 + 0.21 + 7.7 + 5.27, taking 4 GPUs per node for the two batches given in
   GPU-hours).
 - Source: `results/EXPERIMENTS.md`, "Compute used".
-- Caveat: **elapsed, not charged.** Charged hours from Iris are recorded per user up to before the Nov 30 batch.
+- Caveat: **elapsed, not charged.** Charged hours from Iris (2026-12-01, after the Nov 30 batch) are per user, not per
+  batch: Aaron 27 of 50, Nayan 26 of 100 (`results/EXPERIMENTS.md`, "Compute used"). The slide shows elapsed only.
 
 ### Not run (say so on the summary or outlook slide)
 - Real fp8 (A100 has none); the spaCy LSTM for methods other than SGD; a real slow network.
