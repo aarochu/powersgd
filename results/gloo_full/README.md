@@ -71,7 +71,7 @@ From each run's `timer_summary.json`; mean of 3 seeds (per seed in `per_run.md`)
 - Compute (forward + backward) is the same for both methods on both backends, about 14 ms. The whole difference is in
   communication. For Rank 2, `batch.reduce` includes the compression work as well as the smaller all-reduce.
 - Rank 2 is 42% faster per batch but only 28% faster to 93%, because the run time also includes evaluation (about
-  0.37 s per epoch for the two test passes, the same for both methods) and startup.
+  0.4 s per epoch for the two test passes, 0.37-0.45 s across the six runs) and startup.
 - Data sent: SGD 2,574.5 billion bits per run, Rank 2 18.95 billion (`bits` in `metrics.jsonl`), a ratio of 135.8x, the
   same as in Table 3 and the 10-epoch Gloo runs. MB = 10^6 bytes; these are the logical bytes handed to all-reduce per
   GPU, not wire traffic.

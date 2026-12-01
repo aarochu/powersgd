@@ -64,12 +64,12 @@ exact script, commit, Slurm jobs and caveats. Single seed unless stated.
 | Tensor parallelism | Splitting the model 2 or 4 ways moves 28x to 56x more data than data parallelism; PowerSGD only shrinks the gradient part | activation traffic stays on NVLink inside a node; tp 4 uses 12 heads | [`nanogpt_tp/`](results/nanogpt_tp) |
 | Paper code under Gloo, 300 epochs | Rank 2 reaches 93% on CIFAR-10 in **0.72x** SGD's time (236 vs 329 s), in all 3 seeds; on NCCL it takes 1.04x. Rank 2 is 42% faster per batch | 3 seeds, 16 GPUs; Gloo is a slower software backend on a fast network, not a slow link | [`gloo_full/`](results/gloo_full) |
 | Scaling grid, NCCL and Gloo, 1-16 GPUs | With NCCL, Rank 2 is slower per batch at every size (+34% on 1 GPU to +4.5% on 16); with Gloo it is 41-50% faster from 2 GPUs up | 10 epochs; 1 seed except Gloo at 8 and 16 GPUs (3 seeds) | [`scaling_grid/`](results/scaling_grid) |
-| LSTM with the original spaCy tokenizer | SGD test perplexity 93.9 (whitespace 99.6, paper 91): the tokenizer explains about 5.7 of the 8.6-point gap | 1 seed, SGD only | [`table3_results.md`](results/paper_reproduction/table3_results.md) |
+| LSTM with the original spaCy tokenizer | SGD test perplexity 93.9 (whitespace 99.6, paper 91): the tokenizer cuts SGD's gap to the paper from 8.6 to 2.9 points | 1 seed, SGD only | [`table3_results.md`](results/paper_reproduction/table3_results.md) |
 | Paper code under Gloo, 10 epochs (first runs) | Rank 2 about half the time per batch of SGD (-50% at 8 GPUs, -47% at 16) | 10 epochs, seed 1; superseded by the two rows above | [`gloo_scaling/`](results/gloo_scaling) |
 
 ### Takeaway
 
-PowerSGD cuts gradient traffic by 59-243x in every setting we ran. On Perlmutter's fast network (NCCL), communication is
+PowerSGD cuts gradient traffic by 59-310x in every data-parallel setting we ran. On Perlmutter's fast network (NCCL), communication is
 a small share of each step, so PowerSGD is slower per step and no faster to accuracy: on CIFAR-10 with 16 GPUs, Rank 2
 reaches 93% in 1.04x SGD's time. When communication is slow, compression pays off: with the slower Gloo backend on the same
 16 GPUs, Rank 2 takes 42% less time per batch and reaches 93% in 0.72x SGD's time, in all 3 seeds. For NanoGPT on a modeled

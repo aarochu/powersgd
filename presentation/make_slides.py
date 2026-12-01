@@ -324,7 +324,7 @@ slide = new_slide(
 bottom = picture(slide, os.path.join(FIG, "fig3_gap_to_sgd.png"), 1.7, 12.0, 4.3)
 bullets(slide, 0.6, bottom + 0.1, 12.0, 1.1, [
     "**The LSTM's +8-9 perplexity offset also affects SGD, **so it does not come from PowerSGD. With the original "
-    "spaCy tokenizer, SGD reaches 93.9 (1 seed): the tokenizer explains about 5.7 of the 8.6 points."
+    "spaCy tokenizer, SGD reaches 93.9 (1 seed): the gap to the paper falls from 8.6 to 2.9 points."
     if FINAL else
     "**The LSTM's +8-9 perplexity offset also affects SGD, **so it most likely comes from the data "
     "pipeline (we replaced the original spaCy tokenizer; not tested directly), not from PowerSGD.",
@@ -426,7 +426,8 @@ table(slide, 0.6, 1.85, 12.1, [
     ["Speedup, ResNet18", "−23% per batch (Rank 2)", "+13% per batch", "✗ No"],
     ["Speedup, LSTM", "−55% per batch (Rank 4)", "−3% per batch", "✗ Mostly not"],
 ] + ([["Speedup with slow communication (Gloo)", "−23% per batch (Rank 2)",
-       "−42% per batch; 0.72× SGD's time to 93%", "✓ Yes"]] if FINAL else []),
+       "−42% per batch; 0.72× SGD's time to 93%", "✓ Qualitatively (Gloo, not the paper's network)"]]
+      if FINAL else []),
     col_widths=[3.9, 3.0, 3.1, 2.1], size=16 if not FINAL else 15, row_height=0.58 if not FINAL else 0.52)
 
 # 14. Takeaways and next steps (midterm deck only; the final deck has its own summary)
@@ -522,7 +523,7 @@ if FINAL:
 
     slide = new_slide(
         "Larger models: the overhead shrinks",
-        "Rank 4's extra time per step falls from +12.0% (10.8M) to +7.3% (25M) and +3.7% (85M).",
+        "Rank 4's extra time per step falls from +12% (10.8M) to +7.3% (25M) and +3.7% (85M).",
         "At 16 GPUs the 85M model's gradient all-reduce is 13.3 ms, 2.5% of GPU kernel time in the profiled step, "
         "so there is little left to save.",
     )
@@ -565,7 +566,7 @@ if FINAL:
     bottom = picture(slide, os.path.join(R, "scaling_grid", "scaling_grid.png"), 1.6, 11.0, 3.4)
     table(slide, 0.6, bottom + 0.05, 12.1, [
         ["Rank 2 vs SGD, ms per batch", "1 GPU", "2", "4", "8", "16"],
-        ["NCCL", "+34%", "+19%", "+19%", "+16%", "+4.5%"],
+        ["NCCL", "+34%", "+20%", "+19%", "+16%", "+4.5%"],
         ["Gloo", "+28%", "−41%", "−46%", "−50%", "−48%"],
     ], col_widths=[3.6, 1.7, 1.7, 1.7, 1.7, 1.7], size=13, row_height=0.36)
     text_box(slide, 0.6, 6.4, 12.1, 0.4,
@@ -594,7 +595,7 @@ if FINAL:
         "The LSTM gap: mostly the tokenizer",
         "With the original spaCy tokenizer, SGD's perplexity is 93.9 instead of 99.6 (paper: 91).",
         "We had replaced the original spaCy tokenization with whitespace splitting. Restoring it gives the original "
-        "vocabulary of 28,869 tokens and closes about 5.7 of the 8.6 points.",
+        "vocabulary of 28,869 tokens and cuts the gap to the paper from 8.6 to 2.9 points.",
     )
     table(slide, 0.6, 1.9, 12.1, [
         ["SGD, 16 GPUs, 90 epochs", "Vocabulary", "Test perplexity", "Seeds"],
@@ -603,7 +604,7 @@ if FINAL:
         ["Paper", "-", "91", "-"],
     ], col_widths=[4.6, 2.3, 3.2, 2.0], size=17, row_height=0.55)
     bullets(slide, 0.6, 4.4, 12.0, 2.2, [
-        "**The tokenizer explains about 5.7 of the 8.6 points; **about 2.9 points remain unexplained.",
+        "**The gap to the paper falls from 8.6 to 2.9 points, **about two thirds; the remaining 2.9 are unexplained.",
         "**1 seed, SGD only. **The other methods were not rerun with spaCy.",
     ], size=17)
 
@@ -612,7 +613,7 @@ if FINAL:
         notes="This is the README's Takeaway paragraph, verbatim.",
     )
     bullets(slide, 0.6, 1.2, 12.1, 4.8, [
-        "**PowerSGD cuts gradient traffic by 59-243× **in every setting we ran.",
+        "**PowerSGD cuts gradient traffic by 59-310× **in every data-parallel setting we ran.",
         "**On Perlmutter's fast network (NCCL), **communication is a small share of each step, so PowerSGD is slower "
         "per step and no faster to accuracy: on CIFAR-10 with 16 GPUs, Rank 2 reaches 93% in 1.04× SGD's time.",
         "**When communication is slow, compression pays off: **with the slower Gloo backend on the same 16 GPUs, "

@@ -82,7 +82,7 @@ Every number is in the named folder's README (or `results/paper_reproduction/tab
 
 - [ ] Each row is on a slide or deliberately left out.
 - [ ] The takeaway is the same everywhere: the README's "Takeaway" paragraph, copied into `presentation/FINAL_FACTS.md`
-      and the summary slide. PowerSGD cuts gradient traffic by 59-243x; on NCCL it is slower per step and no faster to
+      and the summary slide. PowerSGD cuts gradient traffic by 59-310x; on NCCL it is slower per step and no faster to
       accuracy (1.04x); under the slower Gloo backend it reaches 93% in 0.72x SGD's time; a real slow network and larger
       models remain the outlook.
 

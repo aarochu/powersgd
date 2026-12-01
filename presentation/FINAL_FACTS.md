@@ -9,7 +9,7 @@ Written 2026-11-30 from `master` plus the Nov 30 batch (#16, #17, #20). The deck
 
 ## Summary sentence (README "Takeaway"; the summary slide says exactly this)
 
-> PowerSGD cuts gradient traffic by 59-243x in every setting we ran. On Perlmutter's fast network (NCCL), communication is
+> PowerSGD cuts gradient traffic by 59-310x in every data-parallel setting we ran. On Perlmutter's fast network (NCCL), communication is
 > a small share of each step, so PowerSGD is slower per step and no faster to accuracy: on CIFAR-10 with 16 GPUs, Rank 2
 > reaches 93% in 1.04x SGD's time. When communication is slow, compression pays off: with the slower Gloo backend on the
 > same 16 GPUs, Rank 2 takes 42% less time per batch and reaches 93% in 0.72x SGD's time, in all 3 seeds. For NanoGPT on
@@ -17,9 +17,10 @@ Written 2026-11-30 from `master` plus the Nov 30 batch (#16, #17, #20). The deck
 > model needs more PowerSGD steps. Gloo on Perlmutter is a slower software backend, not a slow network; a real slow
 > network and larger models remain the outlook.
 
-Source: `README.md`, section "Takeaway". 59x: NanoGPT rank 4 (`results/RESULTS.md`, row `gpt_powersgd_r4_1node`); 243x:
-ResNet-18 rank 1 (`results/resnet18_ddp/README.md`, results table; Table 3 also gives 243x, `table3_results.md`
-finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 42%: same file, "Time per batch".
+Source: `README.md`, section "Takeaway". 59x: NanoGPT rank 4 (`results/RESULTS.md`, row `gpt_powersgd_r4_1node`); 310x:
+Table 3 LSTM Rank 1 (`table3_results.md`, finding 2). Under tensor parallelism PowerSGD shrinks only the gradient part,
+by 45x (tp 2) and 32x (tp 4) (`results/nanogpt_tp/README.md`, second results bullet), which is why the range says
+"data-parallel". 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 42%: same file, "Time per batch".
 
 ---
 
@@ -59,6 +60,7 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
 - Numbers: CIFAR-10 SGD 94.1 [94.1, 94.1], Rank 1 93.3, Rank 2 94.4, Rank 4 94.5 (paper 94.3, 93.6, 94.4, 94.5). LSTM
   SGD 99.6 [99.4, 99.9], Rank 1 111.2, Rank 2 101.4, Rank 4 98.9 (paper 91, 102, 93, 91).
 - Source: `table3_results.md`, both tables. Figure: `presentation/figures/fig2_quality.png`.
+- "8-9 points" higher LSTM perplexity for every method (slides 6 and 9): `table3_results.md`, finding 3.
 - Caveat: 3 seeds, mean [min, max]. "Within 0.3 points of the paper" (CIFAR-10): largest difference is Rank 1, 93.3 vs
   93.6, and SGD, 94.1 vs 94.3.
 - Deck fix: the LSTM offset now has a measured explanation (see "LSTM tokenizer" in Part 2).
@@ -74,7 +76,7 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
 ### The key comparison: PowerSGD relative to SGD
 - Figure: `presentation/figures/fig3_gap_to_sgd.png`.
 - Deck fix: replace "most likely comes from the data pipeline (... not tested directly)" with the measured result:
-  "with the original spaCy tokenizer SGD reaches 93.9 (1 seed), so the tokenizer explains about 5.7 of the 8.6 points".
+  "with the original spaCy tokenizer SGD reaches 93.9 (1 seed), which cuts the gap to the paper from 8.6 to 2.9 points".
   Source: `table3_results.md`, finding 3 and section "LSTM with the original spaCy tokenizer".
 
 ### Claim 2: 100x or more less communication ✓
@@ -103,6 +105,9 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
 ### GPU usage
 - Numbers: ResNet-18 GPU busy 43-48%; LSTM 95-96%; memory 2.5-4.2 GB.
 - Source: `table3_results.md`, introduction; per job `results/paper_reproduction/gpu_usage.txt`.
+- Per-method table on the slide, from `gpu_usage.txt`: ResNet-18 GPU busy SGD 43-48%, Rank 1 44-45%, Rank 2 46%,
+  Rank 4 46-48%; memory SGD 2.6 GB, Ranks 1/2/4 2.5 GB. LSTM GPU busy SGD 96% (2 of 3 seeds; Slurm has no GPU record
+  for seed 3), Ranks 1/2 96%, Rank 4 95%; memory SGD 4.2 GB, Rank 1 4.1 GB, Rank 2 4.2 GB, Rank 4 4.1 GB.
 - Caveat: Slurm utilization counts communication kernels as busy. "128 small images per GPU": `optimizer_batch_size`
   128 for CIFAR-10 in `paper-code/hyperparameters.md`.
 
@@ -110,13 +115,14 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
 - Every value (accuracy and perplexity mean [min, max], MB/epoch ours and paper, ms/batch ours and the paper's: CIFAR-10
   312 / 229 / 239 / 260, LSTM 300 / 131 / 141 / 134; ranges CIFAR-10 Rank 1 [93.1, 93.4], Rank 2 [94.3, 94.4], Rank 4
   [94.3, 94.7]; LSTM Rank 1 [110.5, 112.0], Rank 2 [100.9, 102.1], Rank 4 [98.3, 99.3], SGD [99.4, 99.9]; LSTM Rank 2
-  39 MB/epoch) is in `results/paper_reproduction/summary.md`, lines 5-8 and
+  39 MB/epoch, paper 38) is in `results/paper_reproduction/summary.md`, lines 5-8 and
   14-17. The footnote (SGD seeds 94.075, 94.075, 94.083; steps of 1/12,000; epoch-1 train accuracy 12.3% vs 14.7%) is
   `table3_results.md`, finding 6.
 
 ### Scorecard
-- Same numbers as the claim slides above; add a row "Speedup when communication is slow (Gloo)": Rank 2 0.72x SGD's
-  time to 93% (`results/gloo_full/README.md`).
+- Same numbers as the claim slides above; add a row "Speedup when communication is slow (Gloo)": Rank 2 -42% per batch
+  and 0.72x SGD's time to 93% (`results/gloo_full/README.md`), marked "Qualitatively (Gloo, not the paper's network)",
+  since the paper's -23% was on 10 Gbit/s Ethernet.
 
 ---
 
@@ -126,7 +132,8 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
 - Claim: PowerSGD sends 59-156x fewer bytes but is 4-13% slower per step inside an NVLink node.
 - Numbers: DDP 43,183,104 bytes per step per rank (43.18 MB); rank 1 / 2 / 4: 156x / 100x / 59x less; median step time
   vs DDP **+4.0% / +6.8% / +12.6%**.
-- Source: `results/RESULTS.md`, rows `gpt_powersgd_r1_1node`, `_r2_`, `_r4_` (and `README.md`, NanoGPT table).
+- Source: `results/RESULTS.md`, rows `gpt_powersgd_r1_1node`, `_r2_`, `_r4_` (and `README.md`, NanoGPT table); the byte
+  count 43,183,104 is in `results/nanogpt_precision/README.md`, results table, and the root `README.md` NanoGPT table.
 - Caveat: **1 seed**; 1 node of 4 A100-80GB; 10.8M parameters.
 - Figure: `figures/step_time_and_comm.png`.
 - Deck fix: NanoGPT's gradient is "**about the same as ResNet-18 (43 MB vs 45 MB)**", not "the same": 43.18 vs 44.70 MB
@@ -156,7 +163,7 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
 
 ### Larger models
 - Claim: compression overhead shrinks with model size; at 16 GPUs the gradient all-reduce is 2.5% of GPU time.
-- Numbers: rank 4 per-step overhead +12.0% (10.8M), +7.3% (25M), +3.7% (85M); 85M at 16 GPUs: rank 2 +2.5%, rank 4
+- Numbers: rank 4 per-step overhead +12% (10.8M; +12.0-12.2% in the table), +7.3% (25M), +3.7% (85M); 85M at 16 GPUs: rank 2 +2.5%, rank 4
   +4.1%; profiled step: NCCL all-reduce 13.3 ms, 2.5% of GPU kernel time.
 - Source: `results/nanogpt_large/README.md`, "Step time and data per step" and "The profiled step".
 - Caveat: **1 seed**; the models overfit Shakespeare; the profile is one step on one rank.
@@ -181,7 +188,7 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
 ### Scaling grid: NCCL vs Gloo, 1-16 GPUs (#16)
 - Claim: with NCCL, Rank 2 is slower per batch at every GPU count; with the slower Gloo backend it is 41-50% faster from
   2 GPUs up.
-- Numbers (ms per batch, SGD → Rank 2): NCCL 1 GPU 18.9 → 25.3 (+34%), 2: 21.8 → 26.1 (+19%), 4: 22.1 → 26.4 (+19%),
+- Numbers (ms per batch, SGD → Rank 2): NCCL 1 GPU 18.9 → 25.3 (+34%), 2: 21.8 → 26.1 (+20%), 4: 22.1 → 26.4 (+19%),
   8: 23.2 → 26.9 (+16%), 16: 28.6 → 29.8 (+4.5%). Gloo 1: 19.7 → 25.2 (+28%), 2: 45.8 → 27.1 (-41%), 4: 53.4 → 28.9
   (-46%), 8: 64.3 → 31.9 (-50%), 16: 71.7 → 37.6 (-48%). Gloo makes SGD 2.1-2.8x slower than NCCL, Rank 2 only
   1.04-1.26x.
@@ -199,13 +206,14 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
   also in `results/paper_reproduction/table3_results.md`, "Time to accuracy".
 - Caveat: **3 seeds, 16 GPUs; Gloo is a slower software backend on a fast network, not the paper's 10 Gbit/s
   Ethernet**. Both methods reach 93% at epochs 151-154, right after the learning-rate drop. Rank 2 seed 1 had a
-  one-off 35 s stall in epoch 1. Use 93%, not 94% (94% is near the final accuracy).
+  one-off stall in epoch 1 (first test record at 36.3 s, against 1.1-1.2 s for the other seeds). Use 93%, not 94% (94% is near the final accuracy).
 - Figure: `results/gloo_full/curves_gloo16_full_cifar.png`.
 
 ### LSTM tokenizer (#20)
 - Claim: most of the LSTM's perplexity gap to the paper is the tokenizer.
 - Numbers: SGD test perplexity with spaCy 93.9 (93.85), whitespace 99.6 [99.4, 99.9], paper 91; vocabulary 28,869 (as
-  in the original) vs 28,913; the tokenizer explains about 5.7 of 8.6 points, about 2.9 remain.
+  in the original) vs 28,913; the gap to the paper falls from 8.6 to 2.9 points, about two thirds (99.624 - 93.851 =
+  5.77 of 8.62).
 - Source: `results/paper_reproduction/table3_results.md`, "LSTM with the original spaCy tokenizer".
 - Caveat: **1 seed**, SGD only; other methods not rerun.
 - Figure: none (a two-row table).
@@ -216,6 +224,7 @@ finding 2). 1.04x and 0.72x: `results/gloo_full/README.md`, "Time to accuracy". 
 ### Compute used
 - Numbers (elapsed): Table 3 36.9 GPU-hours; first NanoGPT round 7.2 GPU-hours; Gloo 10-epoch 0.21 node-hours;
   Nov 25-26 batch about 7.7 node-hours; Nov 30 batch 5.27 node-hours (#16 0.93, #17 4.07, #20 0.26).
+- Job counts on the slide (24, 5, 5, 13, 31): `results/EXPERIMENTS.md`, "Compute used".
 - Total: about 24 node-hours (9.2 + 1.8 + 0.21 + 7.7 + 5.27, taking 4 GPUs per node for the two batches given in
   GPU-hours).
 - Source: `results/EXPERIMENTS.md`, "Compute used".
