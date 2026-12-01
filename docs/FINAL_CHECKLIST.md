@@ -52,8 +52,8 @@ Ask Aaron before submitting anything over 2 node-hours.
       SGD's time, all 3 seeds, so the takeaway now says compression pays off under Gloo.
 - [x] **#20** LSTM tokenizer: 1 job, 0.26 node-hours; SGD 93.9 with spaCy (1 seed), in
       `results/paper_reproduction/table3_results.md`. The deck's "not tested directly" must change to the measured result.
-- [ ] **#21** charged hours and remaining allocation: check Iris. Recorded so far in `results/EXPERIMENTS.md`
-      ("Compute used"): charged 22 (Aaron) and 26 (Nayan) before the Nov 30 batch; still needed: the figures after it.
+- [x] **#21** charged hours and remaining allocation, from Iris on 2026-12-01, in `results/EXPERIMENTS.md` ("Compute
+      used"): charged 27 (Aaron, 22 before the Nov 30 batch) and 26 (Nayan); 23 of 50 and 74 of 100 left per user.
       Elapsed (`sacct`): Table 3 36.9 GPU-hours; first NanoGPT round 7.2 GPU-hours; Gloo 0.21 node-hours; Nov 25-26 batch
       about 7.7 node-hours; Nov 30 batch 5.27 node-hours.
 - [x] Anything new: bundle with `perlmutter/bundle_results.sh`, add a folder with a README (as in `results/gloo_scaling/`)

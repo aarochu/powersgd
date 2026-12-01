@@ -35,5 +35,14 @@ per node with its own factors; they were read per user, not per batch.
 | Nov 25-26 batch (smoke tests, #12-#15, #18, #19) | 13 | about 7.7 node-hours |
 | Nov 30 batch: #16 (0.93), #17 (4.07), #20 (0.26) | 31 | 5.27 node-hours |
 
-Charged, from Iris on 2026-11-30, before the Nov 30 batch ran: 22 GPU node-hours charged to Aaron and 26 to Nayan; the
-project had 1,661 GPU node-hours left. The Nov 30 batch is not included in those figures.
+Charged, from Iris (per-user GPU allocations, last updated 2026-12-01, after the Nov 30 batch):
+
+| User | Charged GPU node-hours | Before the Nov 30 batch | User allocation | Left |
+|---|---|---|---|---|
+| Aaron | 27 | 22 | 50 | 23 |
+| Nayan | 26 | 26 | 100 | 74 |
+
+Iris lists a charge factor of 1 for both and shows whole node-hours. The Nov 30 batch (all submitted by Aaron) raised
+Aaron's charge by 5, in line with its 5.27 elapsed node-hours; Nayan's is unchanged. Charged hours were read per user,
+so the earlier batches cannot be split out of these totals. The project had 1,661 GPU node-hours left on 2026-11-30,
+before the Nov 30 batch; the project total after it was not read.
