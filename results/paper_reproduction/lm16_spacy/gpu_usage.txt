@@ -1,0 +1,10 @@
+# GPU usage per job step from Slurm accounting (TRESUsageInAve). gpuutil = average % of time a GPU kernel ran;
+# gpumem = average GPU memory used. The .batch step is the launcher and reports 0. Jobs started by
+# perlmutter/run.sbatch with GPU_MONITOR=1 have the monitor as step .0 and training as step .1.
+# Coarse sampling makes this unreliable for jobs of a minute or two; prefer the nvidia-smi CSVs when present.
+# Rows below: jobs in this folder only (split from the bundle's combined file).
+62321105|lm16_spacy_lm_sgd_w16_nccl_s1|
+62321105.batch|batch|cpu=00:00:01,energy=263636,fs/disk=4348299,gres/gpumem=0,gres/gpuutil=0,mem=49736K,pages=14,vmem=0
+62321105.extern|extern|energy=268854
+62321105.0|python|cpu=00:03:41,energy=67891,fs/disk=47057449,gres/gpumem=4414M,gres/gpuutil=96,mem=2329580288,pages=457,vmem=0
+62321105.1|bash|cpu=00:00:00,energy=271566,fs/disk=346794,gres/gpumem=0,gres/gpuutil=0,mem=19154K,pages=1,vmem=0

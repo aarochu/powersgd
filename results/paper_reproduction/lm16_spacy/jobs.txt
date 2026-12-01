@@ -1,0 +1,2 @@
+JobID|JobName|Elapsed|State|NNodes|ExitCode|Start|End
+62321105|lm16_spacy_lm_sgd_w16_nccl_s1|00:03:56|COMPLETED|4|0:0|2026-11-30T18:17:14|2026-11-30T18:21:10

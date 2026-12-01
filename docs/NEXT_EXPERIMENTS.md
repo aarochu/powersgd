@@ -4,7 +4,7 @@ Code for the deck's next steps and the gaps in the current results. Costs in the
 before running, from earlier jobs or time-limit caps. Anything that could exceed 2 node-hours is marked: agree on it
 before submitting.
 
-## Status (2026-11-28)
+## Status (2026-11-30)
 
 | # | Status | Results | Used (node-hours, elapsed) |
 |---|---|---|---|
@@ -12,13 +12,14 @@ before submitting.
 | 2 | done | [`results/nanogpt_precision/`](../results/nanogpt_precision) | 0.37 |
 | 3 | done (10 Gbit/s only) | [`results/nanogpt_slowlink/`](../results/nanogpt_slowlink) | 0.36 |
 | 4 | done: medium and large on 1 node, large on 2 and 4 nodes, step 100 profiled at 16 GPUs | [`results/nanogpt_large/`](../results/nanogpt_large) | 4.18 |
-| 5 | **not run** (issue #16) | - | - |
-| 6 | **not run** (issue #16) | - | - |
-| 7 | **not run** (issue #16) | - | - |
-| 8 | **not run** (issue #17; about 3.6 node-hours, needs agreement) | - | - |
+| 5 | done (issue #16) | [`results/scaling_grid/`](../results/scaling_grid) | 0.93 for 5-7 |
+| 6 | done (issue #16) | [`results/scaling_grid/`](../results/scaling_grid) | (in 5) |
+| 7 | done (issue #16) | [`results/scaling_grid/`](../results/scaling_grid) | (in 5) |
+| 8 | done, 3 seeds (issue #17; agreed) | [`results/gloo_full/`](../results/gloo_full) | 4.07 |
 | 9 | done (write-up, with the measured numbers from 11) | [`tensor_parallelism.md`](tensor_parallelism.md) | - |
 | 10 | done (30 epochs, 1 node) | [`results/resnet18_ddp/`](../results/resnet18_ddp) | 0.14 |
 | 11 | done (tp 2 on 1 node, tp 4 with 12 heads on 2 nodes) | [`results/nanogpt_tp/`](../results/nanogpt_tp) | 0.81 |
+| LSTM tokenizer | done, SGD, 1 seed (issue #20) | [`results/paper_reproduction/table3_results.md`](../results/paper_reproduction/table3_results.md) | 0.26 |
 
 The smoke tests ran first (job 62006046, 0.49 node-hours) and found two bugs, both fixed before the batch jobs:
 [`results/smoke_tests/`](../results/smoke_tests). Every job and its cost is in
@@ -173,10 +174,10 @@ to Table 3 (16 GPUs, NCCL, 90 epochs, seed 1):
 
 ```bash
 module load pytorch
-export PYTHONUSERBASE=$SCRATCH/powersgd/pyuser_spacy        # keeps spaCy out of ~/.local; sbatch passes it on
+export PYTHONUSERBASE=$SCRATCH/powersgd/pyuser_spacy        # keeps spaCy out of ~/.local
 pip install --user spacy "numpy==$(python -c 'import numpy; print(numpy.__version__)')"   # don't upgrade numpy
+export PYTHONPATH=$SCRATCH/powersgd/pyuser_spacy/lib/python3.12/site-packages   # how the jobs find spaCy; sbatch passes it on
 source perlmutter/env.sh                                    # what every job runs; also sets DATA, which the check reads
-echo $PYTHONUSERBASE                                        # must still end in pyuser_spacy, or the job won't see spaCy
 (cd paper-code && LM_TOKENIZER=spacy python -c "import os; from tasks.language_modeling import _get_dataset; \
   t = _get_dataset('wikitext2', os.path.join(os.environ['DATA'], 'data', 'wikitext2'))[0]; \
   print(len(set(t) - {'<unk>', '<pad>'}) + 2)")             # must print 28869
@@ -186,7 +187,12 @@ LM_TOKENIZER=spacy GROUP=lm16_spacy TASK=lm PRESETS=SGD BACKENDS=nccl WORKERS=16
 
 The job log prints `LM tokenizer: spacy` and `LM vocabulary: 28869 tokens` once per rank; check both, and `scancel` the
 job if either is wrong. Run this from `$SCRATCH/powersgd`, and submit any other jobs (the scaling runs) from a shell where
-`PYTHONUSERBASE` and `LM_TOKENIZER` are not set.
+`PYTHONPATH` and `LM_TOKENIZER` are not set.
+
+`PYTHONUSERBASE` alone is not enough: `module load pytorch` (inside `perlmutter/env.sh`, which every job sources) resets
+it, so the job does not find spaCy. `env.sh` keeps an existing `PYTHONPATH`, which is why the commands above set it to the
+`site-packages` folder (Python 3.12 in the current module). This is how job 62321105 ran; the result is in
+`results/paper_reproduction/table3_results.md`.
 
 ## 10. ResNet-18 with our own trainer
 

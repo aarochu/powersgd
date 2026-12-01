@@ -55,6 +55,31 @@ difference comes from accuracy, not communication, so 93% is the threshold to co
 
 ![WikiText-2 curves](curves_lm16_lm.png)
 
+### LSTM with the original spaCy tokenizer (issue #20)
+
+One SGD run with `LM_TOKENIZER=spacy`, otherwise identical to the Table 3 LSTM runs (16 GPUs, NCCL, 90 epochs,
+seed 1): job 62321105, 2026-11-30, 4 nodes, 00:03:56 elapsed (0.26 node-hours by elapsed time; charged hours may
+differ), COMPLETED with exit code 0. Every rank's log prints `LM tokenizer: spacy` and
+`LM vocabulary: 28869 tokens, 2127402 training tokens`, the original vocabulary size. Files:
+[`lm16_spacy/`](lm16_spacy/).
+
+| Tokenizer | Seeds | Test perplexity (`last_perplexity`, epoch 90) | Paper | ms/batch | Batches | MB/epoch |
+|---|---|---|---|---|---|---|
+| whitespace (Table 3 above) | 3 | 99.6 [99.4, 99.9] | 91 | 28.8 | 6,119 | 7882 |
+| spaCy | **1** | **93.9** (93.85) | 91 | 28.6 | 6,299 | 8106 |
+
+- spaCy closes about two thirds of the gap: SGD is 2.9 points above the paper instead of 8.6. The remaining 2.9 points
+  are not explained; from one seed we cannot tell how much of it is seed noise (the three whitespace seeds span 0.5).
+- Perplexities from different tokenizations are not strictly comparable, because the vocabulary and token stream
+  differ. The spaCy run is the one comparable with the paper, which used spaCy.
+- spaCy produces about 3% more tokens, so an epoch has 6,299 batches instead of 6,119 and sends 3% more data per epoch.
+  Time per batch is the same (28.6 vs 28.8 ms).
+- Only SGD was rerun. The other methods were not rerun with spaCy, so whether their offsets shrink by the same amount
+  is not tested.
+- The log ends with `TCPStore` "recvValue failed" warnings from ranks on other nodes at 18:21:07, after epoch 90 was
+  logged and `DONE` was written: rank 0 shut its store down first. It is a shutdown message, not a failure; the job
+  exited with code 0.
+
 ## Findings
 
 1. **Accuracy reproduces.** On CIFAR-10, Rank 2 and Rank 4 match the paper exactly and equal or beat
@@ -66,7 +91,9 @@ difference comes from accuracy, not communication, so 93% is the threshold to co
    Because the offset is the same for all methods, it most likely comes from the data pipeline rather
    than from PowerSGD. The original code tokenized with spaCy (removed here together with the legacy
    torchtext API), which gives a slightly different vocabulary (28,869 vs our 28,913 tokens) and
-   token stream.
+   token stream. **Tested afterwards (issue #20, 1 seed): with spaCy tokenization, SGD reaches 93.9,
+   so the tokenizer accounts for about 5.7 of SGD's 8.6-point gap; about 2.9 points remain.** See
+   "LSTM with the original spaCy tokenizer" above.
 4. **The wall-clock speedups do not reproduce.** The paper ran on 16 Titan X GPUs connected by a
    10 Gbit/s network, where communication dominated. On Perlmutter (NVLink within a node, Slingshot
    between nodes) the full SGD gradient all-reduce takes only 6.4 ms of a 26 ms CIFAR step and 4.4 ms

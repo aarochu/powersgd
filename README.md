@@ -27,9 +27,11 @@ Full tables, per-run values and curves: [`results/paper_reproduction/table3_resu
 | Rank 4 | 94.5 / 94.5 | 98.9 / 91 | 15 / 65 | +27% / -3% (paper -16% / -55%) |
 
 - CIFAR-10 accuracy matches the paper. LSTM perplexity is 8 to 9 points worse than the paper for every method, SGD included.
+  Most of that is the tokenizer: with the original spaCy tokenizer, SGD reaches 93.9 against the paper's 91 (1 seed, issue #20).
 - The data sent drops by two orders of magnitude, but **the paper's wall-clock speedups did not reproduce** on Perlmutter. CIFAR-10 steps were slower with compression;
   the LSTM was only a few percent faster.
-- Our reading, not tested here: Perlmutter's interconnect is fast enough that communication is not the bottleneck, so the compression overhead is not repaid.
+- Perlmutter's interconnect is fast enough that communication is not the bottleneck, so the compression overhead is not repaid.
+  The Gloo runs below test this: with a slower communication backend on the same GPUs, compression does pay off.
 
 ### NanoGPT (10.8M parameters, seed 1, fp32, 1 node of 4 A100-80GB)
 
@@ -60,21 +62,27 @@ exact script, commit, Slurm jobs and caveats. Single seed unless stated.
 | Larger models, 4-16 GPUs | Rank 4's overhead falls from +12% (10.8M) to +7.3% (25M) and +3.7% (85M); at 16 GPUs the gradient all-reduce is 2.5% of GPU kernel time | the models overfit Shakespeare; the profile is one step on one rank | [`nanogpt_large/`](results/nanogpt_large) |
 | ResNet-18 in `train_ddp.py` | DDP 92.54%, rank 4 91.88%, rank 2 91.09%, rank 1 87.33%; PowerSGD 15-46% slower per step; rank 2 sends 135.8x less, as in Table 3 | 30 epochs, not comparable with Table 3 | [`resnet18_ddp/`](results/resnet18_ddp) |
 | Tensor parallelism | Splitting the model 2 or 4 ways moves 28x to 56x more data than data parallelism; PowerSGD only shrinks the gradient part | activation traffic stays on NVLink inside a node; tp 4 uses 12 heads | [`nanogpt_tp/`](results/nanogpt_tp) |
-| Paper code under Gloo | Rank 2 takes about half the time per batch of SGD (-50% at 8 GPUs, -47% at 16) | 10 epochs; a slower software backend, not a slow link; no matched NCCL baseline | [`gloo_scaling/`](results/gloo_scaling) |
+| Paper code under Gloo, 300 epochs | Rank 2 reaches 93% on CIFAR-10 in **0.72x** SGD's time (236 vs 329 s), in all 3 seeds; on NCCL it takes 1.04x. Rank 2 is 42% faster per batch | 3 seeds, 16 GPUs; Gloo is a slower software backend on a fast network, not a slow link | [`gloo_full/`](results/gloo_full) |
+| Scaling grid, NCCL and Gloo, 1-16 GPUs | With NCCL, Rank 2 is slower per batch at every size (+34% on 1 GPU to +4.5% on 16); with Gloo it is 41-50% faster from 2 GPUs up | 10 epochs; 1 seed except Gloo at 8 and 16 GPUs (3 seeds) | [`scaling_grid/`](results/scaling_grid) |
+| LSTM with the original spaCy tokenizer | SGD test perplexity 93.9 (whitespace 99.6, paper 91): the tokenizer explains about 5.7 of the 8.6-point gap | 1 seed, SGD only | [`table3_results.md`](results/paper_reproduction/table3_results.md) |
+| Paper code under Gloo, 10 epochs (first runs) | Rank 2 about half the time per batch of SGD (-50% at 8 GPUs, -47% at 16) | 10 epochs, seed 1; superseded by the two rows above | [`gloo_scaling/`](results/gloo_scaling) |
 
 ### Takeaway
 
-PowerSGD cuts gradient traffic by 59-243x in every setting we ran. On Perlmutter's fast network, communication is a small
-share of each step, so PowerSGD is slower per step, and even on a modeled 10 Gbit/s link DDP reaches its best loss sooner
-for this model. Where compression would pay off (slower networks, larger models, more traffic between nodes) is the
-outlook, not a measured result.
+PowerSGD cuts gradient traffic by 59-243x in every setting we ran. On Perlmutter's fast network (NCCL), communication is
+a small share of each step, so PowerSGD is slower per step and no faster to accuracy: on CIFAR-10 with 16 GPUs, Rank 2
+reaches 93% in 1.04x SGD's time. When communication is slow, compression pays off: with the slower Gloo backend on the same
+16 GPUs, Rank 2 takes 42% less time per batch and reaches 93% in 0.72x SGD's time, in all 3 seeds. For NanoGPT on a modeled
+10 Gbit/s link, PowerSGD's steps are faster but DDP still reaches its best loss sooner, because this small model needs more
+PowerSGD steps. Gloo on Perlmutter is a slower software backend, not a slow network; a real slow network and larger models
+remain the outlook.
 
 ### Caveats
 
 - `comm_bytes_per_step` is the logical payload given to `dist.all_reduce` on each rank, not bytes on the wire.
 - 1-node NanoGPT jobs ran on A100-80GB and 2-node jobs on A100-40GB, so compare step times only within one setup.
 - The NanoGPT learning rate is not scaled with world size, so 1-node (global batch 256) and 2-node (512) losses are not comparable.
-- Not run: real FP8 (A100 has none; fp8 above is emulated), a matched NCCL baseline and the rest of the scaling grid for the Gloo runs, 300-epoch runs under Gloo (time to accuracy), and a test of the LSTM tokenizer.
+- Not run: real FP8 (A100 has none; fp8 above is emulated); the LSTM with spaCy for methods other than SGD; a real slow network (Gloo on Perlmutter and the modeled 10 Gbit/s link stand in for it).
 
 ## Repository layout
 
